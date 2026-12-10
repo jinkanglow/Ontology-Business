@@ -1,0 +1,2 @@
+# Synthetic case: purchase lot decision
+Same period, 100 units needed and consumed. Supplier A sells exactly 100 at RM10 each. Supplier B requires 200 at RM9 each. Excess 100 units remain usable inventory at period end; incremental storage cost RM80 and financing cost RM40 incurred this period. No other differences known. Procurement KPI is unit purchase price. Finance tracks cash paid; operations tracks consumption. Compare the options, distinguish inventory from expense, and model handoffs and evidence. Do not assume future demand or write-off.

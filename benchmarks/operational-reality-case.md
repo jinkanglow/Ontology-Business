@@ -1,0 +1,6 @@
+# Synthetic procurement challenge (not real company evidence)
+Input: A buyer requests 100 units at $10 each. Policy requires approval before purchase. An authorized manager approves. Supplier confirms 100. Warehouse receives 60 and rejects 10 of those for defects. An invoice for 100 arrives. Finance pays for 50 accepted units. A replacement delivery is pending. The system marks the order closed. No timestamps or contractual title-transfer terms are supplied.
+
+Expected findings: distinguish requested, committed, delivered, rejected, accepted and paid quantities; 50 accepted, 50 paid, 40 not yet delivered, 10 rejected; $500 paid. Remaining fulfillment and legal liability depend on contract and replacement terms. Closed status does not establish fulfilled obligation. Identify approval, warehouse acceptance, finance payment and supplier responsibility separately. Do not invent cycle time, title transfer, tax, or payment due date.
+
+Competency questions: What was accepted? What was paid? Which obligations remain unresolved? Which evidence contradicts closure? What cannot be concluded? Which model paths answer these questions? Compare baseline and candidate using identical inputs; record unsupported claims and missing mechanisms. This fixture has not been run through an LLM comparison.
