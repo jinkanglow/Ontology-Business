@@ -1,0 +1,3 @@
+# Semantic Decision Intelligence
+
+Distinguish identity-bearing entities, roles, records, processes, facts and values from implementation classifications. State identity criteria and context. Use typed relations with direction and meaning; do not infer identity from equal labels or causality from sequence. Distinguish unknown, false and not applicable. For each decision identify output, input facts, authority, effective policy and dependencies. Separate decision logic from process order. Examine overlapping conditions, missing cases and contradictory conclusions; only claim exhaustive coverage for a finite enumerated input space. Missing inputs require an explicit unresolved outcome, not automatic denial.
