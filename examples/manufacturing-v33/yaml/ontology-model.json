@@ -1,0 +1,2629 @@
+{
+  "meta": {
+    "title": "Shift flow · 本体知识网络",
+    "domain": "Shift flow",
+    "generatedAt": "2026-12-10 11:33:37",
+    "generator": "ontology_viewer.py",
+    "sourceFiles": [
+      "m1-object-model.yaml",
+      "m2-behavior-model.yaml",
+      "m3-rule-model.yaml",
+      "m4-scenario-model.yaml",
+      "m7-report-model.yaml",
+      "me-event-model.yaml"
+    ],
+    "counts": {
+      "aggregates": 4,
+      "associations": 3,
+      "dictionaries": 0,
+      "behaviors": 5,
+      "rules": 5,
+      "events": 4,
+      "scenarios": 1,
+      "reports": 1
+    }
+  },
+  "categories": [
+    {
+      "key": "object",
+      "name": "对象",
+      "color": "#3B6FE0"
+    },
+    {
+      "key": "behavior",
+      "name": "行为",
+      "color": "#E4573D"
+    },
+    {
+      "key": "rule",
+      "name": "规则",
+      "color": "#E8A33D"
+    },
+    {
+      "key": "event",
+      "name": "事件",
+      "color": "#8E5CD9"
+    },
+    {
+      "key": "scenario",
+      "name": "场景",
+      "color": "#17A673"
+    },
+    {
+      "key": "report",
+      "name": "报表",
+      "color": "#5B6472"
+    }
+  ],
+  "edgeTypes": [
+    {
+      "key": "assoc",
+      "name": "聚合关联",
+      "color": "#A8B7CE"
+    },
+    {
+      "key": "owner",
+      "name": "作用于对象",
+      "color": "#E4573D"
+    },
+    {
+      "key": "applies",
+      "name": "引用规则",
+      "color": "#E8A33D"
+    },
+    {
+      "key": "produces",
+      "name": "产生事件",
+      "color": "#8E5CD9"
+    },
+    {
+      "key": "consumes",
+      "name": "订阅事件",
+      "color": "#B995E6"
+    },
+    {
+      "key": "binds",
+      "name": "查询绑定",
+      "color": "#7FA6D9"
+    },
+    {
+      "key": "source",
+      "name": "数据来源",
+      "color": "#5B6472"
+    },
+    {
+      "key": "scope",
+      "name": "涉及对象",
+      "color": "#17A673"
+    },
+    {
+      "key": "step",
+      "name": "流程编排",
+      "color": "#17A673"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "OBJ-SHIFT",
+      "name": "Shift demand",
+      "type": "object",
+      "category": 0,
+      "degree": 7,
+      "group": "",
+      "alias": "SHIFT",
+      "summary": "Shift-level observed quantity, not capacity.",
+      "missing": false
+    },
+    {
+      "id": "OBJ-MAKE",
+      "name": "Production output",
+      "type": "object",
+      "category": 0,
+      "degree": 4,
+      "group": "",
+      "alias": "MAKE",
+      "summary": "Shift-level observed quantity, not capacity.",
+      "missing": false
+    },
+    {
+      "id": "OBJ-ACCEPT",
+      "name": "Inspection acceptance",
+      "type": "object",
+      "category": 0,
+      "degree": 4,
+      "group": "",
+      "alias": "ACCEPT",
+      "summary": "Shift-level observed quantity, not capacity.",
+      "missing": false
+    },
+    {
+      "id": "OBJ-SHIP",
+      "name": "Shipment",
+      "type": "object",
+      "category": 0,
+      "degree": 4,
+      "group": "",
+      "alias": "SHIP",
+      "summary": "Shift-level observed quantity, not capacity.",
+      "missing": false
+    },
+    {
+      "id": "BHV-SHIFT",
+      "name": "Record Shift demand",
+      "type": "behavior",
+      "category": 1,
+      "degree": 3,
+      "group": "命令",
+      "alias": "",
+      "summary": "Record observed quantity; do not infer capacity or causal responsibility.",
+      "missing": false
+    },
+    {
+      "id": "BHV-MAKE",
+      "name": "Record Production output",
+      "type": "behavior",
+      "category": 1,
+      "degree": 3,
+      "group": "命令",
+      "alias": "",
+      "summary": "Record observed quantity; do not infer capacity or causal responsibility.",
+      "missing": false
+    },
+    {
+      "id": "BHV-ACCEPT",
+      "name": "Record Inspection acceptance",
+      "type": "behavior",
+      "category": 1,
+      "degree": 3,
+      "group": "命令",
+      "alias": "",
+      "summary": "Record observed quantity; do not infer capacity or causal responsibility.",
+      "missing": false
+    },
+    {
+      "id": "BHV-SHIP",
+      "name": "Record Shipment",
+      "type": "behavior",
+      "category": 1,
+      "degree": 3,
+      "group": "命令",
+      "alias": "",
+      "summary": "Record observed quantity; do not infer capacity or causal responsibility.",
+      "missing": false
+    },
+    {
+      "id": "BHV-QUERY-FLOW",
+      "name": "Reconcile shift flow",
+      "type": "behavior",
+      "category": 1,
+      "degree": 3,
+      "group": "查询",
+      "alias": "",
+      "summary": "Compare quantities at common shift and product grain; do not infer bottleneck. Compare production bonus measurement basis with shipment fulfillment; no payout o",
+      "missing": false
+    },
+    {
+      "id": "RULE-SHIFT",
+      "name": "Validate Shift demand quantity",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "VALIDATION",
+      "alias": "",
+      "summary": "Proposed data validation, not company policy.",
+      "missing": false
+    },
+    {
+      "id": "RULE-MAKE",
+      "name": "Validate Production output quantity",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "VALIDATION",
+      "alias": "",
+      "summary": "Proposed data validation, not company policy.",
+      "missing": false
+    },
+    {
+      "id": "RULE-ACCEPT",
+      "name": "Validate Inspection acceptance quantity",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "VALIDATION",
+      "alias": "",
+      "summary": "Proposed data validation, not company policy.",
+      "missing": false
+    },
+    {
+      "id": "RULE-SHIP",
+      "name": "Validate Shipment quantity",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "VALIDATION",
+      "alias": "",
+      "summary": "Proposed data validation, not company policy.",
+      "missing": false
+    },
+    {
+      "id": "RULE-BONUS-BASIS",
+      "name": "Production bonus measurement basis",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "DERIVATION",
+      "alias": "",
+      "summary": "Source states bonus is based on units made; rate, eligibility, thresholds and actual payout unknown.",
+      "missing": false
+    },
+    {
+      "id": "EVT-SHIFT",
+      "name": "Shift demand recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 2,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "EVT-MAKE",
+      "name": "Production output recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 1,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "EVT-ACCEPT",
+      "name": "Inspection acceptance recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 1,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "EVT-SHIP",
+      "name": "Shipment recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 1,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "SCN-FLOW",
+      "name": "Trace shift flow",
+      "type": "scenario",
+      "category": 4,
+      "degree": 5,
+      "group": "端到端场景",
+      "alias": "",
+      "summary": "Conceptual handoff, not observed timestamps or proven causal order. The production incentive is measured on made units, while shipment measures fulfillment; cau",
+      "missing": false
+    },
+    {
+      "id": "QR-FLOW",
+      "name": "Shift flow reconciliation",
+      "type": "report",
+      "category": 5,
+      "degree": 5,
+      "group": "DETAIL_QUERY",
+      "alias": "FLOW",
+      "summary": "Compare recorded quantities, not capacity.",
+      "missing": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "OBJ-MAKE|OBJ-SHIFT|assoc",
+      "source": "OBJ-MAKE",
+      "target": "OBJ-SHIFT",
+      "type": "assoc",
+      "label": "关联",
+      "weight": 1
+    },
+    {
+      "id": "OBJ-ACCEPT|OBJ-SHIFT|assoc",
+      "source": "OBJ-ACCEPT",
+      "target": "OBJ-SHIFT",
+      "type": "assoc",
+      "label": "关联",
+      "weight": 1
+    },
+    {
+      "id": "OBJ-SHIP|OBJ-SHIFT|assoc",
+      "source": "OBJ-SHIP",
+      "target": "OBJ-SHIFT",
+      "type": "assoc",
+      "label": "关联",
+      "weight": 1
+    },
+    {
+      "id": "BHV-SHIFT|OBJ-SHIFT|owner",
+      "source": "BHV-SHIFT",
+      "target": "OBJ-SHIFT",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-SHIFT|RULE-SHIFT|applies",
+      "source": "BHV-SHIFT",
+      "target": "RULE-SHIFT",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-SHIFT|EVT-SHIFT|produces",
+      "source": "BHV-SHIFT",
+      "target": "EVT-SHIFT",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-MAKE|OBJ-MAKE|owner",
+      "source": "BHV-MAKE",
+      "target": "OBJ-MAKE",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-MAKE|RULE-MAKE|applies",
+      "source": "BHV-MAKE",
+      "target": "RULE-MAKE",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-MAKE|EVT-MAKE|produces",
+      "source": "BHV-MAKE",
+      "target": "EVT-MAKE",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-ACCEPT|OBJ-ACCEPT|owner",
+      "source": "BHV-ACCEPT",
+      "target": "OBJ-ACCEPT",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-ACCEPT|RULE-ACCEPT|applies",
+      "source": "BHV-ACCEPT",
+      "target": "RULE-ACCEPT",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-ACCEPT|EVT-ACCEPT|produces",
+      "source": "BHV-ACCEPT",
+      "target": "EVT-ACCEPT",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-SHIP|OBJ-SHIP|owner",
+      "source": "BHV-SHIP",
+      "target": "OBJ-SHIP",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-SHIP|RULE-SHIP|applies",
+      "source": "BHV-SHIP",
+      "target": "RULE-SHIP",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-SHIP|EVT-SHIP|produces",
+      "source": "BHV-SHIP",
+      "target": "EVT-SHIP",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-QUERY-FLOW|OBJ-SHIFT|owner",
+      "source": "BHV-QUERY-FLOW",
+      "target": "OBJ-SHIFT",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-QUERY-FLOW|RULE-BONUS-BASIS|applies",
+      "source": "BHV-QUERY-FLOW",
+      "target": "RULE-BONUS-BASIS",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-QUERY-FLOW|QR-FLOW|binds",
+      "source": "BHV-QUERY-FLOW",
+      "target": "QR-FLOW",
+      "type": "binds",
+      "label": "查询绑定",
+      "weight": 2
+    },
+    {
+      "id": "SCN-FLOW|OBJ-SHIFT|scope",
+      "source": "SCN-FLOW",
+      "target": "OBJ-SHIFT",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-FLOW|OBJ-MAKE|scope",
+      "source": "SCN-FLOW",
+      "target": "OBJ-MAKE",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-FLOW|OBJ-ACCEPT|scope",
+      "source": "SCN-FLOW",
+      "target": "OBJ-ACCEPT",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-FLOW|OBJ-SHIP|scope",
+      "source": "SCN-FLOW",
+      "target": "OBJ-SHIP",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-FLOW|EVT-SHIFT|scope",
+      "source": "SCN-FLOW",
+      "target": "EVT-SHIFT",
+      "type": "scope",
+      "label": "触发",
+      "weight": 1
+    },
+    {
+      "id": "QR-FLOW|OBJ-SHIFT|source",
+      "source": "QR-FLOW",
+      "target": "OBJ-SHIFT",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-FLOW|OBJ-MAKE|source",
+      "source": "QR-FLOW",
+      "target": "OBJ-MAKE",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-FLOW|OBJ-ACCEPT|source",
+      "source": "QR-FLOW",
+      "target": "OBJ-ACCEPT",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-FLOW|OBJ-SHIP|source",
+      "source": "QR-FLOW",
+      "target": "OBJ-SHIP",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SCN-FLOW",
+      "name": "Trace shift flow",
+      "description": "Conceptual handoff, not observed timestamps or proven causal order. The production incentive is measured on made units, while shipment measures fulfillment; causal effect is unverified.",
+      "triggerEventId": "EVT-SHIFT",
+      "triggerEventName": "Shift demand recorded",
+      "sourceObjectId": "OBJ-SHIFT",
+      "sourceObjectName": "Shift demand",
+      "targets": [
+        {
+          "id": "OBJ-MAKE",
+          "name": "Production output"
+        },
+        {
+          "id": "OBJ-ACCEPT",
+          "name": "Inspection acceptance"
+        },
+        {
+          "id": "OBJ-SHIP",
+          "name": "Shipment"
+        }
+      ],
+      "preconditions": [],
+      "postconditions": [],
+      "stats": {
+        "steps": 3,
+        "objects": 4,
+        "behaviors": 3,
+        "rules": 0,
+        "events": 0
+      },
+      "sequence": [
+        {
+          "index": "S1",
+          "stepType": "BEHAVIOR_CALL",
+          "typeName": "行为",
+          "refType": "behavior",
+          "refId": "BHV-MAKE",
+          "refName": "Record Production output",
+          "objectId": "OBJ-MAKE",
+          "objectName": "Production output",
+          "detail": "Record observed quantity; do not infer capacity or causal responsibility.",
+          "refs": [
+            "BHV-MAKE"
+          ],
+          "seqNo": "S01",
+          "sourceStepId": "S1"
+        },
+        {
+          "index": "S2",
+          "stepType": "BEHAVIOR_CALL",
+          "typeName": "行为",
+          "refType": "behavior",
+          "refId": "BHV-ACCEPT",
+          "refName": "Record Inspection acceptance",
+          "objectId": "OBJ-ACCEPT",
+          "objectName": "Inspection acceptance",
+          "detail": "Record observed quantity; do not infer capacity or causal responsibility.",
+          "refs": [
+            "BHV-ACCEPT"
+          ],
+          "seqNo": "S02",
+          "sourceStepId": "S2"
+        },
+        {
+          "index": "S3",
+          "stepType": "BEHAVIOR_CALL",
+          "typeName": "行为",
+          "refType": "behavior",
+          "refId": "BHV-SHIP",
+          "refName": "Record Shipment",
+          "objectId": "OBJ-SHIP",
+          "objectName": "Shipment",
+          "detail": "Record observed quantity; do not infer capacity or causal responsibility.",
+          "refs": [
+            "BHV-SHIP"
+          ],
+          "seqNo": "S03",
+          "sourceStepId": "S3"
+        }
+      ],
+      "focus": [
+        "BHV-ACCEPT",
+        "BHV-MAKE",
+        "BHV-SHIP",
+        "EVT-SHIFT",
+        "OBJ-ACCEPT",
+        "OBJ-MAKE",
+        "OBJ-SHIFT",
+        "OBJ-SHIP",
+        "SCN-FLOW"
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "id": "QR-FLOW",
+      "name": "Shift flow reconciliation",
+      "alias": "FLOW",
+      "objectType": "DETAIL_QUERY",
+      "description": "Compare recorded quantities, not capacity.",
+      "behaviorId": "BHV-QUERY-FLOW",
+      "behaviorName": "Reconcile shift flow",
+      "sources": [
+        {
+          "id": "OBJ-SHIFT",
+          "name": "Shift demand",
+          "alias": "shift",
+          "primary": true
+        },
+        {
+          "id": "OBJ-MAKE",
+          "name": "Production output",
+          "alias": "make",
+          "primary": false
+        },
+        {
+          "id": "OBJ-ACCEPT",
+          "name": "Inspection acceptance",
+          "alias": "accept",
+          "primary": false
+        },
+        {
+          "id": "OBJ-SHIP",
+          "name": "Shipment",
+          "alias": "ship",
+          "primary": false
+        }
+      ],
+      "joins": [],
+      "parameters": [],
+      "conditions": [],
+      "groupBy": [],
+      "having": [],
+      "columns": [
+        {
+          "name": "productionLessAcceptance",
+          "label": "productionLessAcceptance",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "make.madeQuantity - accept.acceptedQuantity",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "unshippedDemand",
+          "label": "unshippedDemand",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "shift.demandQuantity - ship.shippedQuantity",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "bonusBasisUnits",
+          "label": "Production bonus basis (units made)",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "make.madeQuantity",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "shippedUnits",
+          "label": "Shipped units",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "ship.shippedQuantity",
+          "sortable": false,
+          "nullable": false
+        }
+      ],
+      "metrics": [
+        {
+          "key": "productionLessAcceptance",
+          "label": "productionLessAcceptance",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "make.madeQuantity - accept.acceptedQuantity",
+          "mermaid": "graph TD\n  R0[\"报表 · Shift flow reconciliation\"]\n  R0 --> M0[\"指标 · productionLessAcceptance\"]\n  M0 --> F0[\"make.madeQuantity\"]\n  F0 --> O0[\"来源 · make\"]\n  M0 --> F1[\"accept.acceptedQuantity\"]\n  F1 --> O1[\"来源 · accept\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+        },
+        {
+          "key": "unshippedDemand",
+          "label": "unshippedDemand",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "shift.demandQuantity - ship.shippedQuantity",
+          "mermaid": "graph TD\n  R0[\"报表 · Shift flow reconciliation\"]\n  R0 --> M0[\"指标 · unshippedDemand\"]\n  M0 --> F0[\"shift.demandQuantity\"]\n  F0 --> O0[\"来源 · shift\"]\n  M0 --> F1[\"ship.shippedQuantity\"]\n  F1 --> O1[\"来源 · ship\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+        },
+        {
+          "key": "bonusBasisUnits",
+          "label": "Production bonus basis (units made)",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "make.madeQuantity",
+          "mermaid": "graph TD\n  R0[\"报表 · Shift flow reconciliation\"]\n  R0 --> M0[\"指标 · Production bonus basis (…\"]\n  M0 --> F0[\"make.madeQuantity\"]\n  F0 --> O0[\"来源 · make\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+        },
+        {
+          "key": "shippedUnits",
+          "label": "Shipped units",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "ship.shippedQuantity",
+          "mermaid": "graph TD\n  R0[\"报表 · Shift flow reconciliation\"]\n  R0 --> M0[\"指标 · Shipped units\"]\n  M0 --> F0[\"ship.shippedQuantity\"]\n  F0 --> O0[\"来源 · ship\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+        }
+      ],
+      "focus": [
+        "BHV-ACCEPT",
+        "BHV-MAKE",
+        "BHV-QUERY-FLOW",
+        "BHV-SHIFT",
+        "BHV-SHIP",
+        "EVT-ACCEPT",
+        "EVT-MAKE",
+        "EVT-SHIFT",
+        "EVT-SHIP",
+        "OBJ-ACCEPT",
+        "OBJ-MAKE",
+        "OBJ-SHIFT",
+        "OBJ-SHIP",
+        "QR-FLOW",
+        "RULE-ACCEPT",
+        "RULE-BONUS-BASIS",
+        "RULE-MAKE",
+        "RULE-SHIFT",
+        "RULE-SHIP"
+      ]
+    }
+  ],
+  "panels": {
+    "OBJ-SHIFT": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Shift demand",
+      "subtitle": "OBJ-SHIFT",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-SHIFT"
+            ],
+            [
+              "别名",
+              "SHIFT"
+            ],
+            [
+              "说明",
+              "Shift-level observed quantity, not capacity."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "7"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（1）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "demandQuantity",
+              "demandQuantity",
+              "Integer",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（3）",
+          "items": [
+            "← Production output（MANY_TO_ONE，Candidate shift linkage; verify product and unit scope.）",
+            "← Inspection acceptance（MANY_TO_ONE，Candidate shift linkage; verify product and unit scope.）",
+            "← Shipment（MANY_TO_ONE，Candidate shift linkage; verify product and unit scope.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（2）",
+          "items": [
+            "BHV-SHIFT Record Shift demand",
+            "BHV-QUERY-FLOW Reconcile shift flow"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-FLOW Trace shift flow"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（1）",
+          "items": [
+            "QR-FLOW Shift flow reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Shift and source record identity; common product/unit scope requires confirmation."
+            ],
+            [
+              "contextName",
+              "Shift flow"
+            ]
+          ]
+        }
+      ]
+    },
+    "OBJ-MAKE": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Production output",
+      "subtitle": "OBJ-MAKE",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-MAKE"
+            ],
+            [
+              "别名",
+              "MAKE"
+            ],
+            [
+              "说明",
+              "Shift-level observed quantity, not capacity."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "4"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（1）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "madeQuantity",
+              "madeQuantity",
+              "Integer",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（1）",
+          "items": [
+            "→ Shift demand（MANY_TO_ONE，Candidate shift linkage; verify product and unit scope.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（1）",
+          "items": [
+            "BHV-MAKE Record Production output"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-FLOW Trace shift flow"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（1）",
+          "items": [
+            "QR-FLOW Shift flow reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Shift and source record identity; common product/unit scope requires confirmation."
+            ],
+            [
+              "contextName",
+              "Shift flow"
+            ]
+          ]
+        }
+      ]
+    },
+    "OBJ-ACCEPT": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Inspection acceptance",
+      "subtitle": "OBJ-ACCEPT",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-ACCEPT"
+            ],
+            [
+              "别名",
+              "ACCEPT"
+            ],
+            [
+              "说明",
+              "Shift-level observed quantity, not capacity."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "4"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（1）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "acceptedQuantity",
+              "acceptedQuantity",
+              "Integer",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（1）",
+          "items": [
+            "→ Shift demand（MANY_TO_ONE，Candidate shift linkage; verify product and unit scope.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（1）",
+          "items": [
+            "BHV-ACCEPT Record Inspection acceptance"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-FLOW Trace shift flow"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（1）",
+          "items": [
+            "QR-FLOW Shift flow reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Shift and source record identity; common product/unit scope requires confirmation."
+            ],
+            [
+              "contextName",
+              "Shift flow"
+            ]
+          ]
+        }
+      ]
+    },
+    "OBJ-SHIP": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Shipment",
+      "subtitle": "OBJ-SHIP",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-SHIP"
+            ],
+            [
+              "别名",
+              "SHIP"
+            ],
+            [
+              "说明",
+              "Shift-level observed quantity, not capacity."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "4"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（1）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "shippedQuantity",
+              "shippedQuantity",
+              "Integer",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（1）",
+          "items": [
+            "→ Shift demand（MANY_TO_ONE，Candidate shift linkage; verify product and unit scope.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（1）",
+          "items": [
+            "BHV-SHIP Record Shipment"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-FLOW Trace shift flow"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（1）",
+          "items": [
+            "QR-FLOW Shift flow reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Shift and source record identity; common product/unit scope requires confirmation."
+            ],
+            [
+              "contextName",
+              "Shift flow"
+            ]
+          ]
+        }
+      ]
+    },
+    "BHV-SHIFT": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Shift demand",
+      "subtitle": "BHV-SHIFT",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-SHIFT"
+            ],
+            [
+              "所属对象",
+              "OBJ-SHIFT Shift demand"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Record observed quantity; do not infer capacity or causal responsibility."
+        },
+        {
+          "type": "list",
+          "title": "引用规则（1）",
+          "items": [
+            "RULE-SHIFT Validate Shift demand quantity"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-SHIFT Shift demand recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-MAKE": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Production output",
+      "subtitle": "BHV-MAKE",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-MAKE"
+            ],
+            [
+              "所属对象",
+              "OBJ-MAKE Production output"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "Trace shift flow"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Record observed quantity; do not infer capacity or causal responsibility."
+        },
+        {
+          "type": "list",
+          "title": "引用规则（1）",
+          "items": [
+            "RULE-MAKE Validate Production output quantity"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-MAKE Production output recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-ACCEPT": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Inspection acceptance",
+      "subtitle": "BHV-ACCEPT",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-ACCEPT"
+            ],
+            [
+              "所属对象",
+              "OBJ-ACCEPT Inspection acceptance"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "Trace shift flow"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Record observed quantity; do not infer capacity or causal responsibility."
+        },
+        {
+          "type": "list",
+          "title": "引用规则（1）",
+          "items": [
+            "RULE-ACCEPT Validate Inspection acceptance quantity"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-ACCEPT Inspection acceptance recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-SHIP": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Shipment",
+      "subtitle": "BHV-SHIP",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-SHIP"
+            ],
+            [
+              "所属对象",
+              "OBJ-SHIP Shipment"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "Trace shift flow"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Record observed quantity; do not infer capacity or causal responsibility."
+        },
+        {
+          "type": "list",
+          "title": "引用规则（1）",
+          "items": [
+            "RULE-SHIP Validate Shipment quantity"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-SHIP Shipment recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-QUERY-FLOW": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Reconcile shift flow",
+      "subtitle": "BHV-QUERY-FLOW",
+      "chips": [
+        {
+          "label": "QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "USER_ACTION",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-QUERY-FLOW"
+            ],
+            [
+              "所属对象",
+              "OBJ-SHIFT Shift demand"
+            ],
+            [
+              "行为类型",
+              "QUERY"
+            ],
+            [
+              "触发方式",
+              "USER_ACTION"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Compare quantities at common shift and product grain; do not infer bottleneck. Compare production bonus measurement basis with shipment fulfillment; no payout or causal attribution."
+        },
+        {
+          "type": "list",
+          "title": "引用规则（1）",
+          "items": [
+            "RULE-BONUS-BASIS Production bonus measurement basis"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "绑定报表",
+          "rows": [
+            [
+              "报表",
+              "QR-FLOW Shift flow reconciliation"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ]
+          ]
+        }
+      ]
+    },
+    "RULE-SHIFT": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Validate Shift demand quantity",
+      "subtitle": "RULE-SHIFT",
+      "chips": [
+        {
+          "label": "VALIDATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-SHIFT"
+            ],
+            [
+              "规则类型",
+              "VALIDATION"
+            ],
+            [
+              "输出类型",
+              "Boolean"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Proposed data validation, not company policy."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "demandQuantity is nonnegative"
+        },
+        {
+          "type": "table",
+          "title": "输入参数（1）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "demandQuantity",
+              "Integer",
+              "OBJ-SHIFT.demandQuantity",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-SHIFT Record Shift demand"
+          ]
+        }
+      ]
+    },
+    "RULE-MAKE": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Validate Production output quantity",
+      "subtitle": "RULE-MAKE",
+      "chips": [
+        {
+          "label": "VALIDATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-MAKE"
+            ],
+            [
+              "规则类型",
+              "VALIDATION"
+            ],
+            [
+              "输出类型",
+              "Boolean"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Proposed data validation, not company policy."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "madeQuantity is nonnegative"
+        },
+        {
+          "type": "table",
+          "title": "输入参数（1）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "madeQuantity",
+              "Integer",
+              "OBJ-MAKE.madeQuantity",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-MAKE Record Production output"
+          ]
+        }
+      ]
+    },
+    "RULE-ACCEPT": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Validate Inspection acceptance quantity",
+      "subtitle": "RULE-ACCEPT",
+      "chips": [
+        {
+          "label": "VALIDATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-ACCEPT"
+            ],
+            [
+              "规则类型",
+              "VALIDATION"
+            ],
+            [
+              "输出类型",
+              "Boolean"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Proposed data validation, not company policy."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "acceptedQuantity is nonnegative"
+        },
+        {
+          "type": "table",
+          "title": "输入参数（1）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "acceptedQuantity",
+              "Integer",
+              "OBJ-ACCEPT.acceptedQuantity",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-ACCEPT Record Inspection acceptance"
+          ]
+        }
+      ]
+    },
+    "RULE-SHIP": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Validate Shipment quantity",
+      "subtitle": "RULE-SHIP",
+      "chips": [
+        {
+          "label": "VALIDATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-SHIP"
+            ],
+            [
+              "规则类型",
+              "VALIDATION"
+            ],
+            [
+              "输出类型",
+              "Boolean"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Proposed data validation, not company policy."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "shippedQuantity is nonnegative"
+        },
+        {
+          "type": "table",
+          "title": "输入参数（1）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "shippedQuantity",
+              "Integer",
+              "OBJ-SHIP.shippedQuantity",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-SHIP Record Shipment"
+          ]
+        }
+      ]
+    },
+    "RULE-BONUS-BASIS": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Production bonus measurement basis",
+      "subtitle": "RULE-BONUS-BASIS",
+      "chips": [
+        {
+          "label": "DERIVATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-BONUS-BASIS"
+            ],
+            [
+              "规则类型",
+              "DERIVATION"
+            ],
+            [
+              "输出类型",
+              "Integer"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Source states bonus is based on units made; rate, eligibility, thresholds and actual payout unknown."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "madeQuantity"
+        },
+        {
+          "type": "table",
+          "title": "输入参数（1）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "madeQuantity",
+              "Integer",
+              "OBJ-MAKE.madeQuantity",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-QUERY-FLOW Reconcile shift flow"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "decisionPurpose",
+              "Identify local incentive measurement basis, not bonus amount."
+            ],
+            [
+              "unknownInputHandling",
+              "Do not calculate payout or infer causal effect."
+            ]
+          ]
+        }
+      ]
+    },
+    "EVT-SHIFT": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Shift demand recorded",
+      "subtitle": "EVT-SHIFT",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-SHIFT"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-SHIFT Record Shift demand"
+            ],
+            [
+              "所属对象",
+              "OBJ-SHIFT Shift demand"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（1）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "demandQuantity",
+              "Integer",
+              "",
+              "OBJ-SHIFT.demandQuantity",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Recorded shift quantity, not evidence of maximum capacity."
+            ]
+          ]
+        }
+      ]
+    },
+    "EVT-MAKE": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Production output recorded",
+      "subtitle": "EVT-MAKE",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-MAKE"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-MAKE Record Production output"
+            ],
+            [
+              "所属对象",
+              "OBJ-MAKE Production output"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（1）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "madeQuantity",
+              "Integer",
+              "",
+              "OBJ-MAKE.madeQuantity",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Recorded shift quantity, not evidence of maximum capacity."
+            ]
+          ]
+        }
+      ]
+    },
+    "EVT-ACCEPT": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Inspection acceptance recorded",
+      "subtitle": "EVT-ACCEPT",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-ACCEPT"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-ACCEPT Record Inspection acceptance"
+            ],
+            [
+              "所属对象",
+              "OBJ-ACCEPT Inspection acceptance"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（1）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "acceptedQuantity",
+              "Integer",
+              "",
+              "OBJ-ACCEPT.acceptedQuantity",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Recorded shift quantity, not evidence of maximum capacity."
+            ]
+          ]
+        }
+      ]
+    },
+    "EVT-SHIP": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Shipment recorded",
+      "subtitle": "EVT-SHIP",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-SHIP"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-SHIP Record Shipment"
+            ],
+            [
+              "所属对象",
+              "OBJ-SHIP Shipment"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（1）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "shippedQuantity",
+              "Integer",
+              "",
+              "OBJ-SHIP.shippedQuantity",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Recorded shift quantity, not evidence of maximum capacity."
+            ]
+          ]
+        }
+      ]
+    },
+    "SCN-FLOW": {
+      "kind": "scenario",
+      "badge": "场景",
+      "title": "Trace shift flow",
+      "subtitle": "SCN-FLOW",
+      "chips": [
+        {
+          "label": "3 个阶段",
+          "kind": "stage"
+        },
+        {
+          "label": "端到端",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "场景概览",
+          "rows": [
+            [
+              "场景 ID",
+              "SCN-FLOW"
+            ],
+            [
+              "触发事件",
+              "EVT-SHIFT Shift demand recorded"
+            ],
+            [
+              "源对象",
+              "Shift demand"
+            ],
+            [
+              "目标对象",
+              "Production output、Inspection acceptance、Shipment"
+            ],
+            [
+              "步骤数",
+              "3"
+            ],
+            [
+              "覆盖行为 / 规则 / 事件",
+              "3 / 0 / 0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "业务目标",
+          "text": "Conceptual handoff, not observed timestamps or proven causal order. The production incentive is measured on made units, while shipment measures fulfillment; causal effect is unverified."
+        },
+        {
+          "type": "steps",
+          "title": "流程阶段（每一步即一个阶段）",
+          "items": [
+            {
+              "index": "S1",
+              "stepType": "BEHAVIOR_CALL",
+              "typeName": "行为",
+              "refType": "behavior",
+              "refId": "BHV-MAKE",
+              "refName": "Record Production output",
+              "objectId": "OBJ-MAKE",
+              "objectName": "Production output",
+              "detail": "Record observed quantity; do not infer capacity or causal responsibility.",
+              "refs": [
+                "BHV-MAKE"
+              ],
+              "seqNo": "S01",
+              "sourceStepId": "S1"
+            },
+            {
+              "index": "S2",
+              "stepType": "BEHAVIOR_CALL",
+              "typeName": "行为",
+              "refType": "behavior",
+              "refId": "BHV-ACCEPT",
+              "refName": "Record Inspection acceptance",
+              "objectId": "OBJ-ACCEPT",
+              "objectName": "Inspection acceptance",
+              "detail": "Record observed quantity; do not infer capacity or causal responsibility.",
+              "refs": [
+                "BHV-ACCEPT"
+              ],
+              "seqNo": "S02",
+              "sourceStepId": "S2"
+            },
+            {
+              "index": "S3",
+              "stepType": "BEHAVIOR_CALL",
+              "typeName": "行为",
+              "refType": "behavior",
+              "refId": "BHV-SHIP",
+              "refName": "Record Shipment",
+              "objectId": "OBJ-SHIP",
+              "objectName": "Shipment",
+              "detail": "Record observed quantity; do not infer capacity or causal responsibility.",
+              "refs": [
+                "BHV-SHIP"
+              ],
+              "seqNo": "S03",
+              "sourceStepId": "S3"
+            }
+          ]
+        }
+      ]
+    },
+    "QR-FLOW": {
+      "kind": "report",
+      "badge": "报表",
+      "title": "Shift flow reconciliation",
+      "subtitle": "QR-FLOW",
+      "chips": [
+        {
+          "label": "DETAIL_QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "4 个指标",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "报表概览",
+          "rows": [
+            [
+              "报表 ID",
+              "QR-FLOW"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ],
+            [
+              "别名",
+              "FLOW"
+            ],
+            [
+              "查询行为",
+              "BHV-QUERY-FLOW Reconcile shift flow"
+            ],
+            [
+              "主数据源",
+              "Shift demand"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "指标口径说明",
+          "text": "Compare recorded quantities, not capacity."
+        },
+        {
+          "type": "metrics",
+          "title": "指标口径与归因树（三层：指标 → 口径/字段 → 来源对象）",
+          "items": [
+            {
+              "key": "productionLessAcceptance",
+              "label": "productionLessAcceptance",
+              "dataType": "Integer",
+              "agg": "NONE",
+              "formula": "make.madeQuantity - accept.acceptedQuantity",
+              "mermaid": "graph TD\n  R0[\"报表 · Shift flow reconciliation\"]\n  R0 --> M0[\"指标 · productionLessAcceptance\"]\n  M0 --> F0[\"make.madeQuantity\"]\n  F0 --> O0[\"来源 · make\"]\n  M0 --> F1[\"accept.acceptedQuantity\"]\n  F1 --> O1[\"来源 · accept\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+            },
+            {
+              "key": "unshippedDemand",
+              "label": "unshippedDemand",
+              "dataType": "Integer",
+              "agg": "NONE",
+              "formula": "shift.demandQuantity - ship.shippedQuantity",
+              "mermaid": "graph TD\n  R0[\"报表 · Shift flow reconciliation\"]\n  R0 --> M0[\"指标 · unshippedDemand\"]\n  M0 --> F0[\"shift.demandQuantity\"]\n  F0 --> O0[\"来源 · shift\"]\n  M0 --> F1[\"ship.shippedQuantity\"]\n  F1 --> O1[\"来源 · ship\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+            },
+            {
+              "key": "bonusBasisUnits",
+              "label": "Production bonus basis (units made)",
+              "dataType": "Integer",
+              "agg": "NONE",
+              "formula": "make.madeQuantity",
+              "mermaid": "graph TD\n  R0[\"报表 · Shift flow reconciliation\"]\n  R0 --> M0[\"指标 · Production bonus basis (…\"]\n  M0 --> F0[\"make.madeQuantity\"]\n  F0 --> O0[\"来源 · make\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+            },
+            {
+              "key": "shippedUnits",
+              "label": "Shipped units",
+              "dataType": "Integer",
+              "agg": "NONE",
+              "formula": "ship.shippedQuantity",
+              "mermaid": "graph TD\n  R0[\"报表 · Shift flow reconciliation\"]\n  R0 --> M0[\"指标 · Shipped units\"]\n  M0 --> F0[\"ship.shippedQuantity\"]\n  F0 --> O0[\"来源 · ship\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "数据源（4）",
+          "head": [
+            "对象",
+            "别名",
+            "主源"
+          ],
+          "rows": [
+            [
+              "Shift demand",
+              "shift",
+              "是"
+            ],
+            [
+              "Production output",
+              "make",
+              ""
+            ],
+            [
+              "Inspection acceptance",
+              "accept",
+              ""
+            ],
+            [
+              "Shipment",
+              "ship",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "结果列（4）",
+          "head": [
+            "列",
+            "名称",
+            "类型",
+            "聚合",
+            "表达式"
+          ],
+          "rows": [
+            [
+              "productionLessAcceptance",
+              "productionLessAcceptance",
+              "Integer",
+              "NONE",
+              "make.madeQuantity - accept.acceptedQuantity"
+            ],
+            [
+              "unshippedDemand",
+              "unshippedDemand",
+              "Integer",
+              "NONE",
+              "shift.demandQuantity - ship.shippedQuantity"
+            ],
+            [
+              "bonusBasisUnits",
+              "Production bonus basis (units made)",
+              "Integer",
+              "NONE",
+              "make.madeQuantity"
+            ],
+            [
+              "shippedUnits",
+              "Shipped units",
+              "Integer",
+              "NONE",
+              "ship.shippedQuantity"
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "decisionPurpose",
+              "Investigate local production incentive versus shipment outcome."
+            ],
+            [
+              "metricDefinition",
+              "Differences are not proven inventory or capacity; missing adjustments must be investigated. Bonus basis is units made, not payout; shipment comparison is descriptive, not causal."
+            ],
+            [
+              "measurementGrain",
+              "One shift, common product and unit; aggregate independently."
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 6,
+    "items": [
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-SHIFT 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-MAKE 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-ACCEPT 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-SHIP 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "BUDGET",
+        "message": "场景数量 1 不在建议区间 4-8（硬上限 10）"
+      },
+      {
+        "level": "warn",
+        "code": "M4_TRIGGER_EXTERNAL",
+        "message": "SCN-FLOW 的触发事件 EVT-SHIFT 未在本场景步骤中产生（作为外部前置事件）"
+      }
+    ]
+  }
+}

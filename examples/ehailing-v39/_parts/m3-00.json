@@ -1,0 +1,101 @@
+{
+  "model": "RULE",
+  "collections": {
+    "rules": [
+      {
+        "id": "RULE-ORIGINAL",
+        "name": "Original driver entitlement",
+        "ruleType": "DERIVATION",
+        "description": "Before refund; assumes fare less original commission defines original driver entitlement.",
+        "inputParams": [
+          {
+            "name": "fare",
+            "type": "Decimal",
+            "sourceField": "OBJ-TRIP.fare"
+          },
+          {
+            "name": "commission",
+            "type": "Decimal",
+            "sourceField": "OBJ-FEE.commission"
+          }
+        ],
+        "outputType": "Decimal",
+        "expression": "fare - commission",
+        "reusedBy": [
+          "BHV-RECON"
+        ],
+        "version": "1.0"
+      },
+      {
+        "id": "RULE-ALLOCATION",
+        "name": "Refund allocation evidence gate",
+        "ruleType": "VALIDATION",
+        "description": "Do not infer bearer from passenger refund or app closure.",
+        "inputParams": [
+          {
+            "name": "refund",
+            "type": "Decimal",
+            "sourceField": "OBJ-REFUND.refund"
+          }
+        ],
+        "outputType": "Boolean",
+        "expression": "Require verified refund allocation and commission adjustment terms before final entitlement calculation",
+        "reusedBy": [
+          "BHV-RECON"
+        ],
+        "version": "1.0",
+        "unknownInputHandling": "Final entitlement and outstanding settlement remain unknown."
+      },
+      {
+        "id": "RULE-DISCHARGE",
+        "name": "Discharge evidence gate",
+        "ruleType": "VALIDATION",
+        "description": "Proposed review criterion, not a verified contractual policy.",
+        "inputParams": [
+          {
+            "name": "closed",
+            "type": "Boolean",
+            "sourceField": "OBJ-TRIP.closed"
+          },
+          {
+            "name": "paid",
+            "type": "Decimal",
+            "sourceField": "OBJ-PAY.paid"
+          }
+        ],
+        "outputType": "Boolean",
+        "expression": "Require verified obligation, authorized allocation, complete settlement evidence and applicable discharge terms; app closure alone is insufficient.",
+        "unknownInputHandling": "Discharge remains unknown; do not infer open dispute or unpaid legal liability.",
+        "reusedBy": [
+          "BHV-RECON"
+        ],
+        "version": "1.0"
+      },
+      {
+        "id": "RULE-RECOVERY",
+        "name": "Recovery evidence gate",
+        "ruleType": "VALIDATION",
+        "description": "Proposed review rule; distinguish cash reversal from correction, compensation and cancellation.",
+        "inputParams": [
+          {
+            "name": "paid",
+            "type": "Decimal",
+            "sourceField": "OBJ-PAY.paid"
+          },
+          {
+            "name": "reversal",
+            "type": "Decimal",
+            "sourceField": "OBJ-PAY.reversalAmount"
+          }
+        ],
+        "outputType": "Boolean",
+        "expression": "Require original record linkage, distinct adjustment identity, effective and recorded times, authority and cash evidence before classifying reversal; preserve original fact.",
+        "unknownInputHandling": "Net cash and recovery remain unknown if adjustment completeness or linkage is missing; no inferred discharge.",
+        "reusedBy": [
+          "BHV-RECON"
+        ],
+        "version": "1.0"
+      }
+    ]
+  }
+}

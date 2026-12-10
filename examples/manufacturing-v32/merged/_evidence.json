@@ -1,0 +1,17 @@
+{
+  "note": "节点级旁挂信息（能力归属/文档证据），不进入 YAML",
+  "nodes": {
+    "OBJ-SHIFT": {
+      "_evidence": "source.md"
+    },
+    "OBJ-MAKE": {
+      "_evidence": "source.md"
+    },
+    "OBJ-ACCEPT": {
+      "_evidence": "source.md"
+    },
+    "OBJ-SHIP": {
+      "_evidence": "source.md"
+    }
+  }
+}

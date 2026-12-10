@@ -1,0 +1,94 @@
+{
+  "domain": "Shift flow",
+  "nodes": [
+    {
+      "id": "OBJ-SHIFT",
+      "kind": "aggregates"
+    },
+    {
+      "id": "OBJ-MAKE",
+      "kind": "aggregates"
+    },
+    {
+      "id": "OBJ-ACCEPT",
+      "kind": "aggregates"
+    },
+    {
+      "id": "OBJ-SHIP",
+      "kind": "aggregates"
+    },
+    {
+      "id": "ASSOC-MAKE",
+      "kind": "aggregate_associations"
+    },
+    {
+      "id": "ASSOC-ACCEPT",
+      "kind": "aggregate_associations"
+    },
+    {
+      "id": "ASSOC-SHIP",
+      "kind": "aggregate_associations"
+    },
+    {
+      "id": "BHV-SHIFT",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-MAKE",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-ACCEPT",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-SHIP",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-QUERY-FLOW",
+      "kind": "behaviors"
+    },
+    {
+      "id": "RULE-SHIFT",
+      "kind": "rules"
+    },
+    {
+      "id": "RULE-MAKE",
+      "kind": "rules"
+    },
+    {
+      "id": "RULE-ACCEPT",
+      "kind": "rules"
+    },
+    {
+      "id": "RULE-SHIP",
+      "kind": "rules"
+    },
+    {
+      "id": "EVT-SHIFT",
+      "kind": "events"
+    },
+    {
+      "id": "EVT-MAKE",
+      "kind": "events"
+    },
+    {
+      "id": "EVT-ACCEPT",
+      "kind": "events"
+    },
+    {
+      "id": "EVT-SHIP",
+      "kind": "events"
+    },
+    {
+      "id": "SCN-FLOW",
+      "kind": "event_scenarios"
+    },
+    {
+      "id": "QR-FLOW",
+      "kind": "query_reports"
+    }
+  ],
+  "capabilities": []
+}

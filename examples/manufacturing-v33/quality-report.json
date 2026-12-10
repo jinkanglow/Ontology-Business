@@ -1,0 +1,195 @@
+{
+  "generatedAt": "2026-12-10 11:33:35",
+  "summary": {
+    "scopeReviewCandidates": 12,
+    "nonScopeWarnings": 0,
+    "scopeReviewStatus": "PENDING",
+    "scopeReviewItems": [
+      {
+        "code": "BUDGET_LOW",
+        "message": "aggregates=4 低于建议下限 15（模型可能过度简化）",
+        "disposition": "REVIEW_REQUIRED"
+      },
+      {
+        "code": "BUDGET_LOW",
+        "message": "aggregate_associations=3 低于建议下限 15（模型可能过度简化）",
+        "disposition": "REVIEW_REQUIRED"
+      },
+      {
+        "code": "BUDGET_LOW",
+        "message": "behaviors=5 低于建议下限 25（模型可能过度简化）",
+        "disposition": "REVIEW_REQUIRED"
+      },
+      {
+        "code": "BUDGET_LOW",
+        "message": "rules=5 低于建议下限 10（模型可能过度简化）",
+        "disposition": "REVIEW_REQUIRED"
+      },
+      {
+        "code": "BUDGET_LOW",
+        "message": "events=4 低于建议下限 8（模型可能过度简化）",
+        "disposition": "REVIEW_REQUIRED"
+      },
+      {
+        "code": "BUDGET_LOW",
+        "message": "event_scenarios=1 低于建议下限 4（模型可能过度简化）",
+        "disposition": "REVIEW_REQUIRED"
+      },
+      {
+        "code": "BUDGET_LOW",
+        "message": "query_reports=1 低于建议下限 10（模型可能过度简化）",
+        "disposition": "REVIEW_REQUIRED"
+      },
+      {
+        "code": "AP_SCN_SHORT",
+        "message": "场景 SCN-FLOW 只有 3 步，端到端感不足",
+        "disposition": "REVIEW_REQUIRED"
+      },
+      {
+        "code": "COV_EVENT_NO_SUB",
+        "message": "事件 EVT-SHIFT 没有订阅者",
+        "disposition": "REVIEW_REQUIRED"
+      },
+      {
+        "code": "COV_EVENT_NO_SUB",
+        "message": "事件 EVT-MAKE 没有订阅者",
+        "disposition": "REVIEW_REQUIRED"
+      },
+      {
+        "code": "COV_EVENT_NO_SUB",
+        "message": "事件 EVT-ACCEPT 没有订阅者",
+        "disposition": "REVIEW_REQUIRED"
+      },
+      {
+        "code": "COV_EVENT_NO_SUB",
+        "message": "事件 EVT-SHIP 没有订阅者",
+        "disposition": "REVIEW_REQUIRED"
+      }
+    ],
+    "businessQualification": "NOT_VERIFIED",
+    "score": 76,
+    "errors": 0,
+    "warnings": 12,
+    "counts": {
+      "aggregates": 4,
+      "aggregate_associations": 3,
+      "data_dictionaries": 0,
+      "behaviors": 5,
+      "rules": 5,
+      "events": 4,
+      "event_scenarios": 1,
+      "query_reports": 1
+    },
+    "evidenceNodes": 4,
+    "capabilities": {
+      "total": 0,
+      "covered": 0
+    }
+  },
+  "items": [
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "aggregates=4 低于建议下限 15（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "aggregate_associations=3 低于建议下限 15（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "behaviors=5 低于建议下限 25（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "rules=5 低于建议下限 10（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "events=4 低于建议下限 8（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "event_scenarios=1 低于建议下限 4（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "query_reports=1 低于建议下限 10（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_SCN_SHORT",
+      "message": "场景 SCN-FLOW 只有 3 步，端到端感不足",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "COV_EVENT_NO_SUB",
+      "message": "事件 EVT-SHIFT 没有订阅者",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "COV_EVENT_NO_SUB",
+      "message": "事件 EVT-MAKE 没有订阅者",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "COV_EVENT_NO_SUB",
+      "message": "事件 EVT-ACCEPT 没有订阅者",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "COV_EVENT_NO_SUB",
+      "message": "事件 EVT-SHIP 没有订阅者",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "info",
+      "code": "EVIDENCE",
+      "message": "4/4 个节点带文档证据锚点",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "model": "RULE",
+  "collections": {
+    "rules": [
+      {
+        "id": "RULE-SHIFT",
+        "name": "Validate Shift demand quantity",
+        "ruleType": "VALIDATION",
+        "description": "Proposed data validation, not company policy.",
+        "inputParams": [
+          {
+            "name": "demandQuantity",
+            "type": "Integer",
+            "sourceField": "OBJ-SHIFT.demandQuantity"
+          }
+        ],
+        "outputType": "Boolean",
+        "expression": "demandQuantity is nonnegative",
+        "reusedBy": [
+          "BHV-SHIFT"
+        ],
+        "version": "1.0"
+      },
+      {
+        "id": "RULE-MAKE",
+        "name": "Validate Production output quantity",
+        "ruleType": "VALIDATION",
+        "description": "Proposed data validation, not company policy.",
+        "inputParams": [
+          {
+            "name": "madeQuantity",
+            "type": "Integer",
+            "sourceField": "OBJ-MAKE.madeQuantity"
+          }
+        ],
+        "outputType": "Boolean",
+        "expression": "madeQuantity is nonnegative",
+        "reusedBy": [
+          "BHV-MAKE"
+        ],
+        "version": "1.0"
+      },
+      {
+        "id": "RULE-ACCEPT",
+        "name": "Validate Inspection acceptance quantity",
+        "ruleType": "VALIDATION",
+        "description": "Proposed data validation, not company policy.",
+        "inputParams": [
+          {
+            "name": "acceptedQuantity",
+            "type": "Integer",
+            "sourceField": "OBJ-ACCEPT.acceptedQuantity"
+          }
+        ],
+        "outputType": "Boolean",
+        "expression": "acceptedQuantity is nonnegative",
+        "reusedBy": [
+          "BHV-ACCEPT"
+        ],
+        "version": "1.0"
+      },
+      {
+        "id": "RULE-SHIP",
+        "name": "Validate Shipment quantity",
+        "ruleType": "VALIDATION",
+        "description": "Proposed data validation, not company policy.",
+        "inputParams": [
+          {
+            "name": "shippedQuantity",
+            "type": "Integer",
+            "sourceField": "OBJ-SHIP.shippedQuantity"
+          }
+        ],
+        "outputType": "Boolean",
+        "expression": "shippedQuantity is nonnegative",
+        "reusedBy": [
+          "BHV-SHIP"
+        ],
+        "version": "1.0"
+      },
+      {
+        "id": "RULE-BONUS-BASIS",
+        "name": "Production bonus measurement basis",
+        "ruleType": "DERIVATION",
+        "description": "Source states bonus is based on units made; rate, eligibility, thresholds and actual payout unknown.",
+        "inputParams": [
+          {
+            "name": "madeQuantity",
+            "type": "Integer",
+            "sourceField": "OBJ-MAKE.madeQuantity"
+          }
+        ],
+        "outputType": "Integer",
+        "expression": "madeQuantity",
+        "reusedBy": [
+          "BHV-QUERY-FLOW"
+        ],
+        "version": "1.0",
+        "decisionPurpose": "Identify local incentive measurement basis, not bonus amount.",
+        "unknownInputHandling": "Do not calculate payout or infer causal effect."
+      }
+    ]
+  }
+}

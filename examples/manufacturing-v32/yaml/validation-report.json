@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-10 11:30:35",
+    "sourceDir": "/mnt/data/ontology-business-map-v3.2/examples/manufacturing-v32/yaml",
+    "sourceFiles": [
+      "m1-object-model.yaml",
+      "m2-behavior-model.yaml",
+      "m3-rule-model.yaml",
+      "m4-scenario-model.yaml",
+      "m7-report-model.yaml",
+      "me-event-model.yaml"
+    ]
+  },
+  "summary": {
+    "errors": 0,
+    "warnings": 6,
+    "counts": {
+      "aggregates": 4,
+      "associations": 3,
+      "dictionaries": 0,
+      "behaviors": 5,
+      "rules": 4,
+      "events": 4,
+      "scenarios": 1,
+      "reports": 1
+    }
+  },
+  "items": [
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-SHIFT 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-SHIFT"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-MAKE 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-MAKE"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-ACCEPT 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-ACCEPT"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-SHIP 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-SHIP"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET",
+      "message": "场景数量 1 不在建议区间 4-8（硬上限 10）",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "M4_TRIGGER_EXTERNAL",
+      "message": "SCN-FLOW 的触发事件 EVT-SHIFT 未在本场景步骤中产生（作为外部前置事件）",
+      "refs": [
+        "SCN-FLOW"
+      ]
+    }
+  ]
+}

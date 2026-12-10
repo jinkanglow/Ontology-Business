@@ -1,0 +1,71 @@
+{
+  "model": "REPORT",
+  "collections": {
+    "query_reports": [
+      {
+        "id": "QR-FLOW",
+        "name": "Shift flow reconciliation",
+        "alias": "FLOW",
+        "objectType": "DETAIL_QUERY",
+        "description": "Compare recorded quantities, not capacity.",
+        "behaviorRef": "BHV-QUERY-FLOW",
+        "sourceObjects": [
+          {
+            "objectRef": "OBJ-SHIFT",
+            "alias": "shift",
+            "primary": true
+          },
+          {
+            "objectRef": "OBJ-MAKE",
+            "alias": "make",
+            "primary": false
+          },
+          {
+            "objectRef": "OBJ-ACCEPT",
+            "alias": "accept",
+            "primary": false
+          },
+          {
+            "objectRef": "OBJ-SHIP",
+            "alias": "ship",
+            "primary": false
+          }
+        ],
+        "resultColumns": [
+          {
+            "name": "productionLessAcceptance",
+            "label": "productionLessAcceptance",
+            "dataType": "Integer",
+            "sourceExpression": "make.madeQuantity - accept.acceptedQuantity",
+            "aggregateFunction": "NONE"
+          },
+          {
+            "name": "unshippedDemand",
+            "label": "unshippedDemand",
+            "dataType": "Integer",
+            "sourceExpression": "shift.demandQuantity - ship.shippedQuantity",
+            "aggregateFunction": "NONE"
+          },
+          {
+            "name": "bonusBasisUnits",
+            "label": "Production bonus basis (units made)",
+            "dataType": "Integer",
+            "sourceExpression": "make.madeQuantity",
+            "aggregateFunction": "NONE"
+          },
+          {
+            "name": "shippedUnits",
+            "label": "Shipped units",
+            "dataType": "Integer",
+            "sourceExpression": "ship.shippedQuantity",
+            "aggregateFunction": "NONE"
+          }
+        ],
+        "version": "1.0",
+        "measurementGrain": "One shift, common product and unit; aggregate independently.",
+        "decisionPurpose": "Investigate local production incentive versus shipment outcome.",
+        "metricDefinition": "Differences are not proven inventory or capacity; missing adjustments must be investigated. Bonus basis is units made, not payout; shipment comparison is descriptive, not causal."
+      }
+    ]
+  }
+}

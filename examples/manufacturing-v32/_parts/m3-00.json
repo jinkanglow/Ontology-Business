@@ -1,0 +1,83 @@
+{
+  "model": "RULE",
+  "collections": {
+    "rules": [
+      {
+        "id": "RULE-SHIFT",
+        "name": "Validate Shift demand quantity",
+        "ruleType": "VALIDATION",
+        "description": "Proposed data validation, not company policy.",
+        "inputParams": [
+          {
+            "name": "demandQuantity",
+            "type": "Integer",
+            "sourceField": "OBJ-SHIFT.demandQuantity"
+          }
+        ],
+        "outputType": "Boolean",
+        "expression": "demandQuantity is nonnegative",
+        "reusedBy": [
+          "BHV-SHIFT"
+        ],
+        "version": "1.0"
+      },
+      {
+        "id": "RULE-MAKE",
+        "name": "Validate Production output quantity",
+        "ruleType": "VALIDATION",
+        "description": "Proposed data validation, not company policy.",
+        "inputParams": [
+          {
+            "name": "madeQuantity",
+            "type": "Integer",
+            "sourceField": "OBJ-MAKE.madeQuantity"
+          }
+        ],
+        "outputType": "Boolean",
+        "expression": "madeQuantity is nonnegative",
+        "reusedBy": [
+          "BHV-MAKE"
+        ],
+        "version": "1.0"
+      },
+      {
+        "id": "RULE-ACCEPT",
+        "name": "Validate Inspection acceptance quantity",
+        "ruleType": "VALIDATION",
+        "description": "Proposed data validation, not company policy.",
+        "inputParams": [
+          {
+            "name": "acceptedQuantity",
+            "type": "Integer",
+            "sourceField": "OBJ-ACCEPT.acceptedQuantity"
+          }
+        ],
+        "outputType": "Boolean",
+        "expression": "acceptedQuantity is nonnegative",
+        "reusedBy": [
+          "BHV-ACCEPT"
+        ],
+        "version": "1.0"
+      },
+      {
+        "id": "RULE-SHIP",
+        "name": "Validate Shipment quantity",
+        "ruleType": "VALIDATION",
+        "description": "Proposed data validation, not company policy.",
+        "inputParams": [
+          {
+            "name": "shippedQuantity",
+            "type": "Integer",
+            "sourceField": "OBJ-SHIP.shippedQuantity"
+          }
+        ],
+        "outputType": "Boolean",
+        "expression": "shippedQuantity is nonnegative",
+        "reusedBy": [
+          "BHV-SHIP"
+        ],
+        "version": "1.0"
+      }
+    ]
+  }
+}

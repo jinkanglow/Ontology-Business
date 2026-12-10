@@ -1,0 +1,51 @@
+model_type: BEHAVIOR
+version: '1.0'
+domain: Shift flow
+behaviors:
+- id: BHV-SHIFT
+  name: Record Shift demand
+  ownerEntity: OBJ-SHIFT
+  behaviorType: COMMAND
+  triggerType: EXTERNAL
+  operationSteps: Record observed quantity; do not infer capacity or causal responsibility.
+  appliedRules:
+  - RULE-SHIFT
+  producedEvents:
+  - EVT-SHIFT
+- id: BHV-MAKE
+  name: Record Production output
+  ownerEntity: OBJ-MAKE
+  behaviorType: COMMAND
+  triggerType: EXTERNAL
+  operationSteps: Record observed quantity; do not infer capacity or causal responsibility.
+  appliedRules:
+  - RULE-MAKE
+  producedEvents:
+  - EVT-MAKE
+- id: BHV-ACCEPT
+  name: Record Inspection acceptance
+  ownerEntity: OBJ-ACCEPT
+  behaviorType: COMMAND
+  triggerType: EXTERNAL
+  operationSteps: Record observed quantity; do not infer capacity or causal responsibility.
+  appliedRules:
+  - RULE-ACCEPT
+  producedEvents:
+  - EVT-ACCEPT
+- id: BHV-SHIP
+  name: Record Shipment
+  ownerEntity: OBJ-SHIP
+  behaviorType: COMMAND
+  triggerType: EXTERNAL
+  operationSteps: Record observed quantity; do not infer capacity or causal responsibility.
+  appliedRules:
+  - RULE-SHIP
+  producedEvents:
+  - EVT-SHIP
+- id: BHV-QUERY-FLOW
+  name: Reconcile shift flow
+  ownerEntity: OBJ-SHIFT
+  behaviorType: QUERY
+  triggerType: USER_ACTION
+  operationSteps: Compare quantities at common shift and product grain; do not infer bottleneck.
+  queryReportRef: QR-FLOW

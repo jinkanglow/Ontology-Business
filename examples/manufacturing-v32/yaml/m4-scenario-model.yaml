@@ -1,0 +1,28 @@
+model_type: SCENARIO
+version: '4.0'
+domain: Shift flow
+event_scenarios:
+- id: SCN-FLOW
+  name: Trace shift flow
+  description: Conceptual handoff, not observed timestamps or proven causal order.
+  sourceObjectRef: OBJ-SHIFT
+  targetObjectRefs:
+  - OBJ-MAKE
+  - OBJ-ACCEPT
+  - OBJ-SHIP
+  triggerEventRef: EVT-SHIFT
+  steps:
+  - stepId: S1
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-MAKE
+    nextSteps:
+    - S2
+  - stepId: S2
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-ACCEPT
+    nextSteps:
+    - S3
+  - stepId: S3
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-SHIP
+    nextSteps: []

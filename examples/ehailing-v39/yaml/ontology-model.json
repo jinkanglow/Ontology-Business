@@ -1,0 +1,3089 @@
+{
+  "meta": {
+    "title": "Trip economic reconciliation · 本体知识网络",
+    "domain": "Trip economic reconciliation",
+    "generatedAt": "2026-12-10 17:45:04",
+    "generator": "ontology_viewer.py",
+    "sourceFiles": [
+      "m1-object-model.yaml",
+      "m2-behavior-model.yaml",
+      "m3-rule-model.yaml",
+      "m4-scenario-model.yaml",
+      "m7-report-model.yaml",
+      "me-event-model.yaml"
+    ],
+    "counts": {
+      "aggregates": 5,
+      "associations": 4,
+      "dictionaries": 0,
+      "behaviors": 6,
+      "rules": 4,
+      "events": 5,
+      "scenarios": 1,
+      "reports": 1
+    }
+  },
+  "categories": [
+    {
+      "key": "object",
+      "name": "对象",
+      "color": "#3B6FE0"
+    },
+    {
+      "key": "behavior",
+      "name": "行为",
+      "color": "#E4573D"
+    },
+    {
+      "key": "rule",
+      "name": "规则",
+      "color": "#E8A33D"
+    },
+    {
+      "key": "event",
+      "name": "事件",
+      "color": "#8E5CD9"
+    },
+    {
+      "key": "scenario",
+      "name": "场景",
+      "color": "#17A673"
+    },
+    {
+      "key": "report",
+      "name": "报表",
+      "color": "#5B6472"
+    }
+  ],
+  "edgeTypes": [
+    {
+      "key": "assoc",
+      "name": "聚合关联",
+      "color": "#A8B7CE"
+    },
+    {
+      "key": "owner",
+      "name": "作用于对象",
+      "color": "#E4573D"
+    },
+    {
+      "key": "applies",
+      "name": "引用规则",
+      "color": "#E8A33D"
+    },
+    {
+      "key": "produces",
+      "name": "产生事件",
+      "color": "#8E5CD9"
+    },
+    {
+      "key": "consumes",
+      "name": "订阅事件",
+      "color": "#B995E6"
+    },
+    {
+      "key": "binds",
+      "name": "查询绑定",
+      "color": "#7FA6D9"
+    },
+    {
+      "key": "source",
+      "name": "数据来源",
+      "color": "#5B6472"
+    },
+    {
+      "key": "scope",
+      "name": "涉及对象",
+      "color": "#17A673"
+    },
+    {
+      "key": "step",
+      "name": "流程编排",
+      "color": "#17A673"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "OBJ-TRIP",
+      "name": "Trip",
+      "type": "object",
+      "category": 0,
+      "degree": 8,
+      "group": "",
+      "alias": "TRIP",
+      "summary": "Completed service and app closure are distinct from financial discharge.",
+      "missing": false
+    },
+    {
+      "id": "OBJ-FEE",
+      "name": "Original commission",
+      "type": "object",
+      "category": 0,
+      "degree": 4,
+      "group": "",
+      "alias": "FEE",
+      "summary": "Original platform fee; later adjustments unknown.",
+      "missing": false
+    },
+    {
+      "id": "OBJ-PAY",
+      "name": "Driver payment",
+      "type": "object",
+      "category": 0,
+      "degree": 4,
+      "group": "",
+      "alias": "PAY",
+      "summary": "Recorded cash paid, not entitlement.",
+      "missing": false
+    },
+    {
+      "id": "OBJ-REFUND",
+      "name": "Passenger refund",
+      "type": "object",
+      "category": 0,
+      "degree": 4,
+      "group": "",
+      "alias": "REFUND",
+      "summary": "Refund occurrence does not establish economic bearer.",
+      "missing": false
+    },
+    {
+      "id": "OBJ-FUEL",
+      "name": "Driver fuel cost",
+      "type": "object",
+      "category": 0,
+      "degree": 4,
+      "group": "",
+      "alias": "FUEL",
+      "summary": "Fuel only; not total operating expense.",
+      "missing": false
+    },
+    {
+      "id": "BHV-TRIP",
+      "name": "Record Trip",
+      "type": "behavior",
+      "category": 1,
+      "degree": 2,
+      "group": "命令",
+      "alias": "",
+      "summary": "Capture source fact; preserve unknown allocation and timing.",
+      "missing": false
+    },
+    {
+      "id": "BHV-FEE",
+      "name": "Record Original commission",
+      "type": "behavior",
+      "category": 1,
+      "degree": 2,
+      "group": "命令",
+      "alias": "",
+      "summary": "Capture source fact; preserve unknown allocation and timing.",
+      "missing": false
+    },
+    {
+      "id": "BHV-PAY",
+      "name": "Record Driver payment",
+      "type": "behavior",
+      "category": 1,
+      "degree": 2,
+      "group": "命令",
+      "alias": "",
+      "summary": "Capture source fact; preserve unknown allocation and timing.",
+      "missing": false
+    },
+    {
+      "id": "BHV-REFUND",
+      "name": "Record Passenger refund",
+      "type": "behavior",
+      "category": 1,
+      "degree": 2,
+      "group": "命令",
+      "alias": "",
+      "summary": "Capture source fact; preserve unknown allocation and timing.",
+      "missing": false
+    },
+    {
+      "id": "BHV-FUEL",
+      "name": "Record Driver fuel cost",
+      "type": "behavior",
+      "category": 1,
+      "degree": 2,
+      "group": "命令",
+      "alias": "",
+      "summary": "Capture source fact; preserve unknown allocation and timing.",
+      "missing": false
+    },
+    {
+      "id": "BHV-RECON",
+      "name": "Reconcile trip economics",
+      "type": "behavior",
+      "category": 1,
+      "degree": 6,
+      "group": "查询",
+      "alias": "",
+      "summary": "Aggregate each source independently at trip and currency grain. Compare original entitlement and paid cash; withhold final entitlement until allocation evidence",
+      "missing": false
+    },
+    {
+      "id": "RULE-ORIGINAL",
+      "name": "Original driver entitlement",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "DERIVATION",
+      "alias": "",
+      "summary": "Before refund; assumes fare less original commission defines original driver entitlement.",
+      "missing": false
+    },
+    {
+      "id": "RULE-ALLOCATION",
+      "name": "Refund allocation evidence gate",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "VALIDATION",
+      "alias": "",
+      "summary": "Do not infer bearer from passenger refund or app closure.",
+      "missing": false
+    },
+    {
+      "id": "RULE-DISCHARGE",
+      "name": "Discharge evidence gate",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "VALIDATION",
+      "alias": "",
+      "summary": "Proposed review criterion, not a verified contractual policy.",
+      "missing": false
+    },
+    {
+      "id": "RULE-RECOVERY",
+      "name": "Recovery evidence gate",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "VALIDATION",
+      "alias": "",
+      "summary": "Proposed review rule; distinguish cash reversal from correction, compensation and cancellation.",
+      "missing": false
+    },
+    {
+      "id": "EVT-TRIP",
+      "name": "Trip recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 1,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "EVT-FEE",
+      "name": "Original commission recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 1,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "EVT-PAY",
+      "name": "Driver payment recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 1,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "EVT-REFUND",
+      "name": "Passenger refund recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 2,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "EVT-FUEL",
+      "name": "Driver fuel cost recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 1,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "SCN-REVIEW",
+      "name": "Proposed refund reconciliation review",
+      "type": "scenario",
+      "category": 4,
+      "degree": 6,
+      "group": "端到端场景",
+      "alias": "",
+      "summary": "Proposed read-only review, not actual platform chronology. Sequential evidence checks do not authorize a refund or discharge an obligation.",
+      "missing": false
+    },
+    {
+      "id": "QR-RECON",
+      "name": "Trip economic reconciliation",
+      "type": "report",
+      "category": 5,
+      "degree": 6,
+      "group": "DETAIL_QUERY",
+      "alias": "RECON",
+      "summary": "Original entitlement and cash measures; final entitlement is evidence blocked.",
+      "missing": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "OBJ-FEE|OBJ-TRIP|assoc",
+      "source": "OBJ-FEE",
+      "target": "OBJ-TRIP",
+      "type": "assoc",
+      "label": "关联",
+      "weight": 1
+    },
+    {
+      "id": "OBJ-PAY|OBJ-TRIP|assoc",
+      "source": "OBJ-PAY",
+      "target": "OBJ-TRIP",
+      "type": "assoc",
+      "label": "关联",
+      "weight": 1
+    },
+    {
+      "id": "OBJ-REFUND|OBJ-TRIP|assoc",
+      "source": "OBJ-REFUND",
+      "target": "OBJ-TRIP",
+      "type": "assoc",
+      "label": "关联",
+      "weight": 1
+    },
+    {
+      "id": "OBJ-FUEL|OBJ-TRIP|assoc",
+      "source": "OBJ-FUEL",
+      "target": "OBJ-TRIP",
+      "type": "assoc",
+      "label": "关联",
+      "weight": 1
+    },
+    {
+      "id": "BHV-TRIP|OBJ-TRIP|owner",
+      "source": "BHV-TRIP",
+      "target": "OBJ-TRIP",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-TRIP|EVT-TRIP|produces",
+      "source": "BHV-TRIP",
+      "target": "EVT-TRIP",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-FEE|OBJ-FEE|owner",
+      "source": "BHV-FEE",
+      "target": "OBJ-FEE",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-FEE|EVT-FEE|produces",
+      "source": "BHV-FEE",
+      "target": "EVT-FEE",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-PAY|OBJ-PAY|owner",
+      "source": "BHV-PAY",
+      "target": "OBJ-PAY",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-PAY|EVT-PAY|produces",
+      "source": "BHV-PAY",
+      "target": "EVT-PAY",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-REFUND|OBJ-REFUND|owner",
+      "source": "BHV-REFUND",
+      "target": "OBJ-REFUND",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-REFUND|EVT-REFUND|produces",
+      "source": "BHV-REFUND",
+      "target": "EVT-REFUND",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-FUEL|OBJ-FUEL|owner",
+      "source": "BHV-FUEL",
+      "target": "OBJ-FUEL",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-FUEL|EVT-FUEL|produces",
+      "source": "BHV-FUEL",
+      "target": "EVT-FUEL",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-RECON|OBJ-TRIP|owner",
+      "source": "BHV-RECON",
+      "target": "OBJ-TRIP",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-RECON|RULE-ORIGINAL|applies",
+      "source": "BHV-RECON",
+      "target": "RULE-ORIGINAL",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-RECON|RULE-ALLOCATION|applies",
+      "source": "BHV-RECON",
+      "target": "RULE-ALLOCATION",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-RECON|RULE-DISCHARGE|applies",
+      "source": "BHV-RECON",
+      "target": "RULE-DISCHARGE",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-RECON|RULE-RECOVERY|applies",
+      "source": "BHV-RECON",
+      "target": "RULE-RECOVERY",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-RECON|QR-RECON|binds",
+      "source": "BHV-RECON",
+      "target": "QR-RECON",
+      "type": "binds",
+      "label": "查询绑定",
+      "weight": 2
+    },
+    {
+      "id": "SCN-REVIEW|OBJ-TRIP|scope",
+      "source": "SCN-REVIEW",
+      "target": "OBJ-TRIP",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-REVIEW|OBJ-REFUND|scope",
+      "source": "SCN-REVIEW",
+      "target": "OBJ-REFUND",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-REVIEW|OBJ-PAY|scope",
+      "source": "SCN-REVIEW",
+      "target": "OBJ-PAY",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-REVIEW|OBJ-FEE|scope",
+      "source": "SCN-REVIEW",
+      "target": "OBJ-FEE",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-REVIEW|OBJ-FUEL|scope",
+      "source": "SCN-REVIEW",
+      "target": "OBJ-FUEL",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-REVIEW|EVT-REFUND|scope",
+      "source": "SCN-REVIEW",
+      "target": "EVT-REFUND",
+      "type": "scope",
+      "label": "触发",
+      "weight": 1
+    },
+    {
+      "id": "QR-RECON|OBJ-TRIP|source",
+      "source": "QR-RECON",
+      "target": "OBJ-TRIP",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-RECON|OBJ-FEE|source",
+      "source": "QR-RECON",
+      "target": "OBJ-FEE",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-RECON|OBJ-PAY|source",
+      "source": "QR-RECON",
+      "target": "OBJ-PAY",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-RECON|OBJ-REFUND|source",
+      "source": "QR-RECON",
+      "target": "OBJ-REFUND",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-RECON|OBJ-FUEL|source",
+      "source": "QR-RECON",
+      "target": "OBJ-FUEL",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SCN-REVIEW",
+      "name": "Proposed refund reconciliation review",
+      "description": "Proposed read-only review, not actual platform chronology. Sequential evidence checks do not authorize a refund or discharge an obligation.",
+      "triggerEventId": "EVT-REFUND",
+      "triggerEventName": "Passenger refund recorded",
+      "sourceObjectId": "OBJ-TRIP",
+      "sourceObjectName": "Trip",
+      "targets": [
+        {
+          "id": "OBJ-REFUND",
+          "name": "Passenger refund"
+        },
+        {
+          "id": "OBJ-PAY",
+          "name": "Driver payment"
+        },
+        {
+          "id": "OBJ-FEE",
+          "name": "Original commission"
+        },
+        {
+          "id": "OBJ-FUEL",
+          "name": "Driver fuel cost"
+        }
+      ],
+      "preconditions": [],
+      "postconditions": [],
+      "stats": {
+        "steps": 4,
+        "objects": 5,
+        "behaviors": 1,
+        "rules": 3,
+        "events": 0
+      },
+      "sequence": [
+        {
+          "index": "S1",
+          "stepType": "RULE_EVALUATE",
+          "typeName": "规则",
+          "refType": "rule",
+          "refId": "RULE-ALLOCATION",
+          "refName": "Refund allocation evidence gate",
+          "objectId": "",
+          "objectName": "",
+          "detail": "判定表达式：Require verified refund allocation and commission adjustment terms before final entitlement calculation",
+          "refs": [
+            "RULE-ALLOCATION"
+          ],
+          "seqNo": "S01",
+          "sourceStepId": "S1"
+        },
+        {
+          "index": "S2",
+          "stepType": "RULE_EVALUATE",
+          "typeName": "规则",
+          "refType": "rule",
+          "refId": "RULE-DISCHARGE",
+          "refName": "Discharge evidence gate",
+          "objectId": "",
+          "objectName": "",
+          "detail": "判定表达式：Require verified obligation, authorized allocation, complete settlement evidence and applicable discharge terms; app closure alone is insufficient.",
+          "refs": [
+            "RULE-DISCHARGE"
+          ],
+          "seqNo": "S02",
+          "sourceStepId": "S2"
+        },
+        {
+          "index": "S4",
+          "stepType": "RULE_EVALUATE",
+          "typeName": "规则",
+          "refType": "rule",
+          "refId": "RULE-RECOVERY",
+          "refName": "Recovery evidence gate",
+          "objectId": "",
+          "objectName": "",
+          "detail": "判定表达式：Require original record linkage, distinct adjustment identity, effective and recorded times, authority and cash evidence before classifying reversal; preserve original fact.",
+          "refs": [
+            "RULE-RECOVERY"
+          ],
+          "seqNo": "S03",
+          "sourceStepId": "S4"
+        },
+        {
+          "index": "S3",
+          "stepType": "BEHAVIOR_CALL",
+          "typeName": "行为",
+          "refType": "behavior",
+          "refId": "BHV-RECON",
+          "refName": "Reconcile trip economics",
+          "objectId": "OBJ-TRIP",
+          "objectName": "Trip",
+          "detail": "Aggregate each source independently at trip and currency grain. Compare original entitlement and paid cash; withhold final entitlement until allocation evidence is available. Separately assess service completion, contractual acceptance, financial discharge and dispute evidence. Do not infer responsibility transfer from payment routing. Review original payment and separately evidenced reversals at common cutoff; distinguish correction from cash movement; never infer recovery from review completion.",
+          "refs": [
+            "BHV-RECON"
+          ],
+          "seqNo": "S04",
+          "sourceStepId": "S3"
+        }
+      ],
+      "focus": [
+        "BHV-RECON",
+        "EVT-REFUND",
+        "OBJ-FEE",
+        "OBJ-FUEL",
+        "OBJ-PAY",
+        "OBJ-REFUND",
+        "OBJ-TRIP",
+        "RULE-ALLOCATION",
+        "RULE-DISCHARGE",
+        "RULE-RECOVERY",
+        "SCN-REVIEW"
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "id": "QR-RECON",
+      "name": "Trip economic reconciliation",
+      "alias": "RECON",
+      "objectType": "DETAIL_QUERY",
+      "description": "Original entitlement and cash measures; final entitlement is evidence blocked.",
+      "behaviorId": "BHV-RECON",
+      "behaviorName": "Reconcile trip economics",
+      "sources": [
+        {
+          "id": "OBJ-TRIP",
+          "name": "Trip",
+          "alias": "trip",
+          "primary": true
+        },
+        {
+          "id": "OBJ-FEE",
+          "name": "Original commission",
+          "alias": "fee",
+          "primary": false
+        },
+        {
+          "id": "OBJ-PAY",
+          "name": "Driver payment",
+          "alias": "pay",
+          "primary": false
+        },
+        {
+          "id": "OBJ-REFUND",
+          "name": "Passenger refund",
+          "alias": "refund",
+          "primary": false
+        },
+        {
+          "id": "OBJ-FUEL",
+          "name": "Driver fuel cost",
+          "alias": "fuel",
+          "primary": false
+        }
+      ],
+      "joins": [],
+      "parameters": [],
+      "conditions": [],
+      "groupBy": [],
+      "having": [],
+      "columns": [
+        {
+          "name": "originalEntitlement",
+          "label": "originalEntitlement",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "trip.fare - fee.commission",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "originalUnpaidDifference",
+          "label": "originalUnpaidDifference",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "trip.fare - fee.commission - pay.paid",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "cashLessFuel",
+          "label": "cashLessFuel",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "pay.paid - fuel.fuel",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "originalContributionAfterFuel",
+          "label": "originalContributionAfterFuel",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "trip.fare - fee.commission - fuel.fuel",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "refundAmount",
+          "label": "refundAmount",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "refund.refund",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "netCashAfterReversal",
+          "label": "Net cash after confirmed reversal",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "pay.paid - pay.reversalAmount",
+          "sortable": false,
+          "nullable": false
+        }
+      ],
+      "metrics": [
+        {
+          "key": "originalEntitlement",
+          "label": "originalEntitlement",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "trip.fare - fee.commission",
+          "mermaid": "graph TD\n  R0[\"报表 · Trip economic reconciliati…\"]\n  R0 --> M0[\"指标 · originalEntitlement\"]\n  M0 --> F0[\"trip.fare\"]\n  F0 --> O0[\"来源 · trip\"]\n  M0 --> F1[\"fee.commission\"]\n  F1 --> O1[\"来源 · fee\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+        },
+        {
+          "key": "originalUnpaidDifference",
+          "label": "originalUnpaidDifference",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "trip.fare - fee.commission - pay.paid",
+          "mermaid": "graph TD\n  R0[\"报表 · Trip economic reconciliati…\"]\n  R0 --> M0[\"指标 · originalUnpaidDifference\"]\n  M0 --> F0[\"trip.fare\"]\n  F0 --> O0[\"来源 · trip\"]\n  M0 --> F1[\"fee.commission\"]\n  F1 --> O1[\"来源 · fee\"]\n  M0 --> F2[\"pay.paid\"]\n  F2 --> O2[\"来源 · pay\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob\n  class F2 fd\n  class O2 ob"
+        },
+        {
+          "key": "cashLessFuel",
+          "label": "cashLessFuel",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "pay.paid - fuel.fuel",
+          "mermaid": "graph TD\n  R0[\"报表 · Trip economic reconciliati…\"]\n  R0 --> M0[\"指标 · cashLessFuel\"]\n  M0 --> F0[\"pay.paid\"]\n  F0 --> O0[\"来源 · pay\"]\n  M0 --> F1[\"fuel.fuel\"]\n  F1 --> O1[\"来源 · fuel\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+        },
+        {
+          "key": "originalContributionAfterFuel",
+          "label": "originalContributionAfterFuel",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "trip.fare - fee.commission - fuel.fuel",
+          "mermaid": "graph TD\n  R0[\"报表 · Trip economic reconciliati…\"]\n  R0 --> M0[\"指标 · originalContributionAfte…\"]\n  M0 --> F0[\"trip.fare\"]\n  F0 --> O0[\"来源 · trip\"]\n  M0 --> F1[\"fee.commission\"]\n  F1 --> O1[\"来源 · fee\"]\n  M0 --> F2[\"fuel.fuel\"]\n  F2 --> O2[\"来源 · fuel\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob\n  class F2 fd\n  class O2 ob"
+        },
+        {
+          "key": "refundAmount",
+          "label": "refundAmount",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "refund.refund",
+          "mermaid": "graph TD\n  R0[\"报表 · Trip economic reconciliati…\"]\n  R0 --> M0[\"指标 · refundAmount\"]\n  M0 --> F0[\"refund.refund\"]\n  F0 --> O0[\"来源 · refund\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+        },
+        {
+          "key": "netCashAfterReversal",
+          "label": "Net cash after confirmed reversal",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "pay.paid - pay.reversalAmount",
+          "mermaid": "graph TD\n  R0[\"报表 · Trip economic reconciliati…\"]\n  R0 --> M0[\"指标 · Net cash after confirmed…\"]\n  M0 --> F0[\"pay.paid\"]\n  F0 --> O0[\"来源 · pay\"]\n  M0 --> F1[\"pay.reversalAmount\"]\n  F1 --> O1[\"来源 · pay\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+        }
+      ],
+      "focus": [
+        "BHV-FEE",
+        "BHV-FUEL",
+        "BHV-PAY",
+        "BHV-RECON",
+        "BHV-REFUND",
+        "BHV-TRIP",
+        "EVT-FEE",
+        "EVT-FUEL",
+        "EVT-PAY",
+        "EVT-REFUND",
+        "EVT-TRIP",
+        "OBJ-FEE",
+        "OBJ-FUEL",
+        "OBJ-PAY",
+        "OBJ-REFUND",
+        "OBJ-TRIP",
+        "QR-RECON",
+        "RULE-ALLOCATION",
+        "RULE-DISCHARGE",
+        "RULE-ORIGINAL",
+        "RULE-RECOVERY"
+      ]
+    }
+  ],
+  "panels": {
+    "OBJ-TRIP": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Trip",
+      "subtitle": "OBJ-TRIP",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-TRIP"
+            ],
+            [
+              "别名",
+              "TRIP"
+            ],
+            [
+              "说明",
+              "Completed service and app closure are distinct from financial discharge."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "8"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（3）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "fare",
+              "fare",
+              "Decimal",
+              "",
+              "",
+              ""
+            ],
+            [
+              "closed",
+              "closed",
+              "Boolean",
+              "",
+              "",
+              ""
+            ],
+            [
+              "serviceCompleted",
+              "Service completed",
+              "Boolean",
+              "",
+              "",
+              "Operational fact; not acceptance or discharge."
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（4）",
+          "items": [
+            "← Original commission（MANY_TO_ONE，Proposed trip linkage; verify source keys before aggregation.）",
+            "← Driver payment（MANY_TO_ONE，Proposed trip linkage; verify source keys before aggregation.）",
+            "← Passenger refund（MANY_TO_ONE，Proposed trip linkage; verify source keys before aggregation.）",
+            "← Driver fuel cost（MANY_TO_ONE，Proposed trip linkage; verify source keys before aggregation.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（2）",
+          "items": [
+            "BHV-TRIP Record Trip",
+            "BHV-RECON Reconcile trip economics"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-REVIEW Proposed refund reconciliation review"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（1）",
+          "items": [
+            "QR-RECON Trip economic reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Trip-linked source record; actual record identifiers unavailable."
+            ],
+            [
+              "businessMeaning",
+              "Service completion and app closure are independent observations; contractual acceptance, financial discharge and dispute status are not supplied."
+            ],
+            [
+              "contextName",
+              "Service"
+            ]
+          ]
+        }
+      ]
+    },
+    "OBJ-FEE": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Original commission",
+      "subtitle": "OBJ-FEE",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-FEE"
+            ],
+            [
+              "别名",
+              "FEE"
+            ],
+            [
+              "说明",
+              "Original platform fee; later adjustments unknown."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "4"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（1）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "commission",
+              "commission",
+              "Decimal",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（1）",
+          "items": [
+            "→ Trip（MANY_TO_ONE，Proposed trip linkage; verify source keys before aggregation.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（1）",
+          "items": [
+            "BHV-FEE Record Original commission"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-REVIEW Proposed refund reconciliation review"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（1）",
+          "items": [
+            "QR-RECON Trip economic reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Trip-linked source record; actual record identifiers unavailable."
+            ],
+            [
+              "contextName",
+              "Economic reconciliation"
+            ]
+          ]
+        }
+      ]
+    },
+    "OBJ-PAY": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Driver payment",
+      "subtitle": "OBJ-PAY",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-PAY"
+            ],
+            [
+              "别名",
+              "PAY"
+            ],
+            [
+              "说明",
+              "Recorded cash paid, not entitlement."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "4"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（3）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "paid",
+              "paid",
+              "Decimal",
+              "",
+              "",
+              ""
+            ],
+            [
+              "paymentRecordId",
+              "paymentRecordId",
+              "String",
+              "",
+              "",
+              "Identity of original cash record"
+            ],
+            [
+              "reversalAmount",
+              "reversalAmount",
+              "Decimal",
+              "",
+              "",
+              "Separate confirmed cash reversal total at cutoff; not a correction of original amount"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（1）",
+          "items": [
+            "→ Trip（MANY_TO_ONE，Proposed trip linkage; verify source keys before aggregation.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（1）",
+          "items": [
+            "BHV-PAY Record Driver payment"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-REVIEW Proposed refund reconciliation review"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（1）",
+          "items": [
+            "QR-RECON Trip economic reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Trip-linked source record; actual record identifiers unavailable."
+            ],
+            [
+              "businessMeaning",
+              "Payment is cash movement; discharge requires verified obligation, allocation, completeness and applicable release terms. Preserve original payment and separately evidenced cash reversals; a record correction is not a cash movement."
+            ],
+            [
+              "contextName",
+              "Economic reconciliation"
+            ]
+          ]
+        }
+      ]
+    },
+    "OBJ-REFUND": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Passenger refund",
+      "subtitle": "OBJ-REFUND",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-REFUND"
+            ],
+            [
+              "别名",
+              "REFUND"
+            ],
+            [
+              "说明",
+              "Refund occurrence does not establish economic bearer."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "4"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（1）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "refund",
+              "refund",
+              "Decimal",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（1）",
+          "items": [
+            "→ Trip（MANY_TO_ONE，Proposed trip linkage; verify source keys before aggregation.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（1）",
+          "items": [
+            "BHV-REFUND Record Passenger refund"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-REVIEW Proposed refund reconciliation review"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（1）",
+          "items": [
+            "QR-RECON Trip economic reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Trip-linked source record; actual record identifiers unavailable."
+            ],
+            [
+              "businessMeaning",
+              "Passenger refund is a fact; economic bearer and authorization are separate unknowns."
+            ],
+            [
+              "contextName",
+              "Economic reconciliation"
+            ]
+          ]
+        }
+      ]
+    },
+    "OBJ-FUEL": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Driver fuel cost",
+      "subtitle": "OBJ-FUEL",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-FUEL"
+            ],
+            [
+              "别名",
+              "FUEL"
+            ],
+            [
+              "说明",
+              "Fuel only; not total operating expense."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "4"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（1）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "fuel",
+              "fuel",
+              "Decimal",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（1）",
+          "items": [
+            "→ Trip（MANY_TO_ONE，Proposed trip linkage; verify source keys before aggregation.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（1）",
+          "items": [
+            "BHV-FUEL Record Driver fuel cost"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-REVIEW Proposed refund reconciliation review"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（1）",
+          "items": [
+            "QR-RECON Trip economic reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Trip-linked source record; actual record identifiers unavailable."
+            ],
+            [
+              "contextName",
+              "Economic reconciliation"
+            ]
+          ]
+        }
+      ]
+    },
+    "BHV-TRIP": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Trip",
+      "subtitle": "BHV-TRIP",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-TRIP"
+            ],
+            [
+              "所属对象",
+              "OBJ-TRIP Trip"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Capture source fact; preserve unknown allocation and timing."
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-TRIP Trip recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-FEE": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Original commission",
+      "subtitle": "BHV-FEE",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-FEE"
+            ],
+            [
+              "所属对象",
+              "OBJ-FEE Original commission"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Capture source fact; preserve unknown allocation and timing."
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-FEE Original commission recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-PAY": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Driver payment",
+      "subtitle": "BHV-PAY",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-PAY"
+            ],
+            [
+              "所属对象",
+              "OBJ-PAY Driver payment"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Capture source fact; preserve unknown allocation and timing."
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-PAY Driver payment recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-REFUND": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Passenger refund",
+      "subtitle": "BHV-REFUND",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-REFUND"
+            ],
+            [
+              "所属对象",
+              "OBJ-REFUND Passenger refund"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Capture source fact; preserve unknown allocation and timing."
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-REFUND Passenger refund recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-FUEL": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Driver fuel cost",
+      "subtitle": "BHV-FUEL",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-FUEL"
+            ],
+            [
+              "所属对象",
+              "OBJ-FUEL Driver fuel cost"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Capture source fact; preserve unknown allocation and timing."
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-FUEL Driver fuel cost recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-RECON": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Reconcile trip economics",
+      "subtitle": "BHV-RECON",
+      "chips": [
+        {
+          "label": "QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "USER_ACTION",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-RECON"
+            ],
+            [
+              "所属对象",
+              "OBJ-TRIP Trip"
+            ],
+            [
+              "行为类型",
+              "QUERY"
+            ],
+            [
+              "触发方式",
+              "USER_ACTION"
+            ],
+            [
+              "所属场景",
+              "Proposed refund reconciliation review"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Aggregate each source independently at trip and currency grain. Compare original entitlement and paid cash; withhold final entitlement until allocation evidence is available. Separately assess service completion, contractual acceptance, financial discharge and dispute evidence. Do not infer responsibility transfer from payment routing. Review original payment and separately evidenced reversals at common cutoff; distinguish correction from cash movement; never infer recovery from review completion."
+        },
+        {
+          "type": "list",
+          "title": "引用规则（4）",
+          "items": [
+            "RULE-ORIGINAL Original driver entitlement",
+            "RULE-ALLOCATION Refund allocation evidence gate",
+            "RULE-DISCHARGE Discharge evidence gate",
+            "RULE-RECOVERY Recovery evidence gate"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "绑定报表",
+          "rows": [
+            [
+              "报表",
+              "QR-RECON Trip economic reconciliation"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "businessOutcome",
+              "Original comparison available; final entitlement and discharge withheld when evidence is missing."
+            ]
+          ]
+        }
+      ]
+    },
+    "RULE-ORIGINAL": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Original driver entitlement",
+      "subtitle": "RULE-ORIGINAL",
+      "chips": [
+        {
+          "label": "DERIVATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-ORIGINAL"
+            ],
+            [
+              "规则类型",
+              "DERIVATION"
+            ],
+            [
+              "输出类型",
+              "Decimal"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Before refund; assumes fare less original commission defines original driver entitlement."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "fare - commission"
+        },
+        {
+          "type": "table",
+          "title": "输入参数（2）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "fare",
+              "Decimal",
+              "OBJ-TRIP.fare",
+              "",
+              ""
+            ],
+            [
+              "commission",
+              "Decimal",
+              "OBJ-FEE.commission",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-RECON Reconcile trip economics"
+          ]
+        }
+      ]
+    },
+    "RULE-ALLOCATION": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Refund allocation evidence gate",
+      "subtitle": "RULE-ALLOCATION",
+      "chips": [
+        {
+          "label": "VALIDATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-ALLOCATION"
+            ],
+            [
+              "规则类型",
+              "VALIDATION"
+            ],
+            [
+              "输出类型",
+              "Boolean"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Do not infer bearer from passenger refund or app closure."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "Require verified refund allocation and commission adjustment terms before final entitlement calculation"
+        },
+        {
+          "type": "table",
+          "title": "输入参数（1）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "refund",
+              "Decimal",
+              "OBJ-REFUND.refund",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-RECON Reconcile trip economics"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-REVIEW Proposed refund reconciliation review"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "unknownInputHandling",
+              "Final entitlement and outstanding settlement remain unknown."
+            ]
+          ]
+        }
+      ]
+    },
+    "RULE-DISCHARGE": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Discharge evidence gate",
+      "subtitle": "RULE-DISCHARGE",
+      "chips": [
+        {
+          "label": "VALIDATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-DISCHARGE"
+            ],
+            [
+              "规则类型",
+              "VALIDATION"
+            ],
+            [
+              "输出类型",
+              "Boolean"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Proposed review criterion, not a verified contractual policy."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "Require verified obligation, authorized allocation, complete settlement evidence and applicable discharge terms; app closure alone is insufficient."
+        },
+        {
+          "type": "table",
+          "title": "输入参数（2）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "closed",
+              "Boolean",
+              "OBJ-TRIP.closed",
+              "",
+              ""
+            ],
+            [
+              "paid",
+              "Decimal",
+              "OBJ-PAY.paid",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-RECON Reconcile trip economics"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-REVIEW Proposed refund reconciliation review"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "unknownInputHandling",
+              "Discharge remains unknown; do not infer open dispute or unpaid legal liability."
+            ]
+          ]
+        }
+      ]
+    },
+    "RULE-RECOVERY": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Recovery evidence gate",
+      "subtitle": "RULE-RECOVERY",
+      "chips": [
+        {
+          "label": "VALIDATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-RECOVERY"
+            ],
+            [
+              "规则类型",
+              "VALIDATION"
+            ],
+            [
+              "输出类型",
+              "Boolean"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Proposed review rule; distinguish cash reversal from correction, compensation and cancellation."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "Require original record linkage, distinct adjustment identity, effective and recorded times, authority and cash evidence before classifying reversal; preserve original fact."
+        },
+        {
+          "type": "table",
+          "title": "输入参数（2）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "paid",
+              "Decimal",
+              "OBJ-PAY.paid",
+              "",
+              ""
+            ],
+            [
+              "reversal",
+              "Decimal",
+              "OBJ-PAY.reversalAmount",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-RECON Reconcile trip economics"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-REVIEW Proposed refund reconciliation review"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "unknownInputHandling",
+              "Net cash and recovery remain unknown if adjustment completeness or linkage is missing; no inferred discharge."
+            ]
+          ]
+        }
+      ]
+    },
+    "EVT-TRIP": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Trip recorded",
+      "subtitle": "EVT-TRIP",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-TRIP"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-TRIP Record Trip"
+            ],
+            [
+              "所属对象",
+              "OBJ-TRIP Trip"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（3）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "fare",
+              "Decimal",
+              "",
+              "OBJ-TRIP.fare",
+              ""
+            ],
+            [
+              "closed",
+              "Boolean",
+              "",
+              "OBJ-TRIP.closed",
+              ""
+            ],
+            [
+              "serviceCompleted",
+              "Boolean",
+              "",
+              "OBJ-TRIP.serviceCompleted",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Completed service and app closure are distinct from financial discharge."
+            ]
+          ]
+        }
+      ]
+    },
+    "EVT-FEE": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Original commission recorded",
+      "subtitle": "EVT-FEE",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-FEE"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-FEE Record Original commission"
+            ],
+            [
+              "所属对象",
+              "OBJ-FEE Original commission"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（1）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "commission",
+              "Decimal",
+              "",
+              "OBJ-FEE.commission",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Original platform fee; later adjustments unknown."
+            ]
+          ]
+        }
+      ]
+    },
+    "EVT-PAY": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Driver payment recorded",
+      "subtitle": "EVT-PAY",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-PAY"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-PAY Record Driver payment"
+            ],
+            [
+              "所属对象",
+              "OBJ-PAY Driver payment"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（1）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "paid",
+              "Decimal",
+              "",
+              "OBJ-PAY.paid",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Recorded cash paid, not entitlement."
+            ]
+          ]
+        }
+      ]
+    },
+    "EVT-REFUND": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Passenger refund recorded",
+      "subtitle": "EVT-REFUND",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-REFUND"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-REFUND Record Passenger refund"
+            ],
+            [
+              "所属对象",
+              "OBJ-REFUND Passenger refund"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（1）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "refund",
+              "Decimal",
+              "",
+              "OBJ-REFUND.refund",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Refund occurrence does not establish economic bearer."
+            ]
+          ]
+        }
+      ]
+    },
+    "EVT-FUEL": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Driver fuel cost recorded",
+      "subtitle": "EVT-FUEL",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-FUEL"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-FUEL Record Driver fuel cost"
+            ],
+            [
+              "所属对象",
+              "OBJ-FUEL Driver fuel cost"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（1）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "fuel",
+              "Decimal",
+              "",
+              "OBJ-FUEL.fuel",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Fuel only; not total operating expense."
+            ]
+          ]
+        }
+      ]
+    },
+    "SCN-REVIEW": {
+      "kind": "scenario",
+      "badge": "场景",
+      "title": "Proposed refund reconciliation review",
+      "subtitle": "SCN-REVIEW",
+      "chips": [
+        {
+          "label": "4 个阶段",
+          "kind": "stage"
+        },
+        {
+          "label": "端到端",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "场景概览",
+          "rows": [
+            [
+              "场景 ID",
+              "SCN-REVIEW"
+            ],
+            [
+              "触发事件",
+              "EVT-REFUND Passenger refund recorded"
+            ],
+            [
+              "源对象",
+              "Trip"
+            ],
+            [
+              "目标对象",
+              "Passenger refund、Driver payment、Original commission、Driver fuel cost"
+            ],
+            [
+              "步骤数",
+              "4"
+            ],
+            [
+              "覆盖行为 / 规则 / 事件",
+              "1 / 3 / 0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "业务目标",
+          "text": "Proposed read-only review, not actual platform chronology. Sequential evidence checks do not authorize a refund or discharge an obligation."
+        },
+        {
+          "type": "steps",
+          "title": "流程阶段（每一步即一个阶段）",
+          "items": [
+            {
+              "index": "S1",
+              "stepType": "RULE_EVALUATE",
+              "typeName": "规则",
+              "refType": "rule",
+              "refId": "RULE-ALLOCATION",
+              "refName": "Refund allocation evidence gate",
+              "objectId": "",
+              "objectName": "",
+              "detail": "判定表达式：Require verified refund allocation and commission adjustment terms before final entitlement calculation",
+              "refs": [
+                "RULE-ALLOCATION"
+              ],
+              "seqNo": "S01",
+              "sourceStepId": "S1"
+            },
+            {
+              "index": "S2",
+              "stepType": "RULE_EVALUATE",
+              "typeName": "规则",
+              "refType": "rule",
+              "refId": "RULE-DISCHARGE",
+              "refName": "Discharge evidence gate",
+              "objectId": "",
+              "objectName": "",
+              "detail": "判定表达式：Require verified obligation, authorized allocation, complete settlement evidence and applicable discharge terms; app closure alone is insufficient.",
+              "refs": [
+                "RULE-DISCHARGE"
+              ],
+              "seqNo": "S02",
+              "sourceStepId": "S2"
+            },
+            {
+              "index": "S4",
+              "stepType": "RULE_EVALUATE",
+              "typeName": "规则",
+              "refType": "rule",
+              "refId": "RULE-RECOVERY",
+              "refName": "Recovery evidence gate",
+              "objectId": "",
+              "objectName": "",
+              "detail": "判定表达式：Require original record linkage, distinct adjustment identity, effective and recorded times, authority and cash evidence before classifying reversal; preserve original fact.",
+              "refs": [
+                "RULE-RECOVERY"
+              ],
+              "seqNo": "S03",
+              "sourceStepId": "S4"
+            },
+            {
+              "index": "S3",
+              "stepType": "BEHAVIOR_CALL",
+              "typeName": "行为",
+              "refType": "behavior",
+              "refId": "BHV-RECON",
+              "refName": "Reconcile trip economics",
+              "objectId": "OBJ-TRIP",
+              "objectName": "Trip",
+              "detail": "Aggregate each source independently at trip and currency grain. Compare original entitlement and paid cash; withhold final entitlement until allocation evidence is available. Separately assess service completion, contractual acceptance, financial discharge and dispute evidence. Do not infer responsibility transfer from payment routing. Review original payment and separately evidenced reversals at common cutoff; distinguish correction from cash movement; never infer recovery from review completion.",
+              "refs": [
+                "BHV-RECON"
+              ],
+              "seqNo": "S04",
+              "sourceStepId": "S3"
+            }
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "acceptanceCriteria",
+              "Report original comparison and explicit evidence gaps; no final entitlement or discharge assertion without verified terms. Review completion is not settlement completion. Preserve original facts and report recovery evidence gaps."
+            ]
+          ]
+        }
+      ]
+    },
+    "QR-RECON": {
+      "kind": "report",
+      "badge": "报表",
+      "title": "Trip economic reconciliation",
+      "subtitle": "QR-RECON",
+      "chips": [
+        {
+          "label": "DETAIL_QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "6 个指标",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "报表概览",
+          "rows": [
+            [
+              "报表 ID",
+              "QR-RECON"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ],
+            [
+              "别名",
+              "RECON"
+            ],
+            [
+              "查询行为",
+              "BHV-RECON Reconcile trip economics"
+            ],
+            [
+              "主数据源",
+              "Trip"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "指标口径说明",
+          "text": "Original entitlement and cash measures; final entitlement is evidence blocked."
+        },
+        {
+          "type": "metrics",
+          "title": "指标口径与归因树（三层：指标 → 口径/字段 → 来源对象）",
+          "items": [
+            {
+              "key": "originalEntitlement",
+              "label": "originalEntitlement",
+              "dataType": "Decimal",
+              "agg": "NONE",
+              "formula": "trip.fare - fee.commission",
+              "mermaid": "graph TD\n  R0[\"报表 · Trip economic reconciliati…\"]\n  R0 --> M0[\"指标 · originalEntitlement\"]\n  M0 --> F0[\"trip.fare\"]\n  F0 --> O0[\"来源 · trip\"]\n  M0 --> F1[\"fee.commission\"]\n  F1 --> O1[\"来源 · fee\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+            },
+            {
+              "key": "originalUnpaidDifference",
+              "label": "originalUnpaidDifference",
+              "dataType": "Decimal",
+              "agg": "NONE",
+              "formula": "trip.fare - fee.commission - pay.paid",
+              "mermaid": "graph TD\n  R0[\"报表 · Trip economic reconciliati…\"]\n  R0 --> M0[\"指标 · originalUnpaidDifference\"]\n  M0 --> F0[\"trip.fare\"]\n  F0 --> O0[\"来源 · trip\"]\n  M0 --> F1[\"fee.commission\"]\n  F1 --> O1[\"来源 · fee\"]\n  M0 --> F2[\"pay.paid\"]\n  F2 --> O2[\"来源 · pay\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob\n  class F2 fd\n  class O2 ob"
+            },
+            {
+              "key": "cashLessFuel",
+              "label": "cashLessFuel",
+              "dataType": "Decimal",
+              "agg": "NONE",
+              "formula": "pay.paid - fuel.fuel",
+              "mermaid": "graph TD\n  R0[\"报表 · Trip economic reconciliati…\"]\n  R0 --> M0[\"指标 · cashLessFuel\"]\n  M0 --> F0[\"pay.paid\"]\n  F0 --> O0[\"来源 · pay\"]\n  M0 --> F1[\"fuel.fuel\"]\n  F1 --> O1[\"来源 · fuel\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+            },
+            {
+              "key": "originalContributionAfterFuel",
+              "label": "originalContributionAfterFuel",
+              "dataType": "Decimal",
+              "agg": "NONE",
+              "formula": "trip.fare - fee.commission - fuel.fuel",
+              "mermaid": "graph TD\n  R0[\"报表 · Trip economic reconciliati…\"]\n  R0 --> M0[\"指标 · originalContributionAfte…\"]\n  M0 --> F0[\"trip.fare\"]\n  F0 --> O0[\"来源 · trip\"]\n  M0 --> F1[\"fee.commission\"]\n  F1 --> O1[\"来源 · fee\"]\n  M0 --> F2[\"fuel.fuel\"]\n  F2 --> O2[\"来源 · fuel\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob\n  class F2 fd\n  class O2 ob"
+            },
+            {
+              "key": "refundAmount",
+              "label": "refundAmount",
+              "dataType": "Decimal",
+              "agg": "NONE",
+              "formula": "refund.refund",
+              "mermaid": "graph TD\n  R0[\"报表 · Trip economic reconciliati…\"]\n  R0 --> M0[\"指标 · refundAmount\"]\n  M0 --> F0[\"refund.refund\"]\n  F0 --> O0[\"来源 · refund\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+            },
+            {
+              "key": "netCashAfterReversal",
+              "label": "Net cash after confirmed reversal",
+              "dataType": "Decimal",
+              "agg": "NONE",
+              "formula": "pay.paid - pay.reversalAmount",
+              "mermaid": "graph TD\n  R0[\"报表 · Trip economic reconciliati…\"]\n  R0 --> M0[\"指标 · Net cash after confirmed…\"]\n  M0 --> F0[\"pay.paid\"]\n  F0 --> O0[\"来源 · pay\"]\n  M0 --> F1[\"pay.reversalAmount\"]\n  F1 --> O1[\"来源 · pay\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "数据源（5）",
+          "head": [
+            "对象",
+            "别名",
+            "主源"
+          ],
+          "rows": [
+            [
+              "Trip",
+              "trip",
+              "是"
+            ],
+            [
+              "Original commission",
+              "fee",
+              ""
+            ],
+            [
+              "Driver payment",
+              "pay",
+              ""
+            ],
+            [
+              "Passenger refund",
+              "refund",
+              ""
+            ],
+            [
+              "Driver fuel cost",
+              "fuel",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "结果列（6）",
+          "head": [
+            "列",
+            "名称",
+            "类型",
+            "聚合",
+            "表达式"
+          ],
+          "rows": [
+            [
+              "originalEntitlement",
+              "originalEntitlement",
+              "Decimal",
+              "NONE",
+              "trip.fare - fee.commission"
+            ],
+            [
+              "originalUnpaidDifference",
+              "originalUnpaidDifference",
+              "Decimal",
+              "NONE",
+              "trip.fare - fee.commission - pay.paid"
+            ],
+            [
+              "cashLessFuel",
+              "cashLessFuel",
+              "Decimal",
+              "NONE",
+              "pay.paid - fuel.fuel"
+            ],
+            [
+              "originalContributionAfterFuel",
+              "originalContributionAfterFuel",
+              "Decimal",
+              "NONE",
+              "trip.fare - fee.commission - fuel.fuel"
+            ],
+            [
+              "refundAmount",
+              "refundAmount",
+              "Decimal",
+              "NONE",
+              "refund.refund"
+            ],
+            [
+              "netCashAfterReversal",
+              "Net cash after confirmed reversal",
+              "Decimal",
+              "NONE",
+              "pay.paid - pay.reversalAmount"
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "decisionPurpose",
+              "Distinguish original entitlement, cash, refund and contribution."
+            ],
+            [
+              "metricDefinition",
+              "Original unpaid difference is not final collectible amount. Cash less fuel and original contribution are not net profit. Final entitlement unknown. Discharge, contractual acceptance and dispute status unknown; no inferred dispute from missing evidence. Net cash after reversal requires complete linked cash movements at cutoff; missing reversal evidence is not zero. Corrections do not constitute cash reversals."
+            ],
+            [
+              "measurementGrain",
+              "One trip, MYR; independently aggregate source records before joining; verify keys and cutoff."
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 11,
+    "items": [
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-TRIP 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-FEE 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-PAY 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-REFUND 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-FUEL 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "BUDGET",
+        "message": "场景数量 1 不在建议区间 4-8（硬上限 10）"
+      },
+      {
+        "level": "warn",
+        "code": "M4_TRIGGER_EXTERNAL",
+        "message": "SCN-REVIEW 的触发事件 EVT-REFUND 未在本场景步骤中产生（作为外部前置事件）"
+      },
+      {
+        "level": "warn",
+        "code": "M4_TARGET_INDIRECT",
+        "message": "SCN-REVIEW 的目标对象 OBJ-REFUND 未直接出现在步骤行为中（作为结果对象）"
+      },
+      {
+        "level": "warn",
+        "code": "M4_TARGET_INDIRECT",
+        "message": "SCN-REVIEW 的目标对象 OBJ-PAY 未直接出现在步骤行为中（作为结果对象）"
+      },
+      {
+        "level": "warn",
+        "code": "M4_TARGET_INDIRECT",
+        "message": "SCN-REVIEW 的目标对象 OBJ-FEE 未直接出现在步骤行为中（作为结果对象）"
+      },
+      {
+        "level": "warn",
+        "code": "M4_TARGET_INDIRECT",
+        "message": "SCN-REVIEW 的目标对象 OBJ-FUEL 未直接出现在步骤行为中（作为结果对象）"
+      }
+    ]
+  }
+}

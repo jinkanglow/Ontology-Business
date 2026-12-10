@@ -1,0 +1,99 @@
+{
+  "model_type": "OBJECT",
+  "version": "2.1",
+  "domain": "Shift flow",
+  "aggregates": [
+    {
+      "id": "OBJ-SHIFT",
+      "name": "Shift demand",
+      "alias": "SHIFT",
+      "description": "Shift-level observed quantity, not capacity.",
+      "aggregateType": "AGGREGATE_ROOT",
+      "attributes": [
+        {
+          "name": "demandQuantity",
+          "label": "demandQuantity",
+          "type": "Integer"
+        }
+      ],
+      "identityCriteria": "Shift and source record identity; common product/unit scope requires confirmation.",
+      "contextName": "Shift flow",
+      "_evidence": "source.md"
+    },
+    {
+      "id": "OBJ-MAKE",
+      "name": "Production output",
+      "alias": "MAKE",
+      "description": "Shift-level observed quantity, not capacity.",
+      "aggregateType": "AGGREGATE_ROOT",
+      "attributes": [
+        {
+          "name": "madeQuantity",
+          "label": "madeQuantity",
+          "type": "Integer"
+        }
+      ],
+      "identityCriteria": "Shift and source record identity; common product/unit scope requires confirmation.",
+      "contextName": "Shift flow",
+      "_evidence": "source.md"
+    },
+    {
+      "id": "OBJ-ACCEPT",
+      "name": "Inspection acceptance",
+      "alias": "ACCEPT",
+      "description": "Shift-level observed quantity, not capacity.",
+      "aggregateType": "AGGREGATE_ROOT",
+      "attributes": [
+        {
+          "name": "acceptedQuantity",
+          "label": "acceptedQuantity",
+          "type": "Integer"
+        }
+      ],
+      "identityCriteria": "Shift and source record identity; common product/unit scope requires confirmation.",
+      "contextName": "Shift flow",
+      "_evidence": "source.md"
+    },
+    {
+      "id": "OBJ-SHIP",
+      "name": "Shipment",
+      "alias": "SHIP",
+      "description": "Shift-level observed quantity, not capacity.",
+      "aggregateType": "AGGREGATE_ROOT",
+      "attributes": [
+        {
+          "name": "shippedQuantity",
+          "label": "shippedQuantity",
+          "type": "Integer"
+        }
+      ],
+      "identityCriteria": "Shift and source record identity; common product/unit scope requires confirmation.",
+      "contextName": "Shift flow",
+      "_evidence": "source.md"
+    }
+  ],
+  "aggregate_associations": [
+    {
+      "id": "ASSOC-MAKE",
+      "sourceAggregate": "OBJ-MAKE",
+      "targetAggregate": "OBJ-SHIFT",
+      "cardinality": "MANY_TO_ONE",
+      "description": "Candidate shift linkage; verify product and unit scope."
+    },
+    {
+      "id": "ASSOC-ACCEPT",
+      "sourceAggregate": "OBJ-ACCEPT",
+      "targetAggregate": "OBJ-SHIFT",
+      "cardinality": "MANY_TO_ONE",
+      "description": "Candidate shift linkage; verify product and unit scope."
+    },
+    {
+      "id": "ASSOC-SHIP",
+      "sourceAggregate": "OBJ-SHIP",
+      "targetAggregate": "OBJ-SHIFT",
+      "cardinality": "MANY_TO_ONE",
+      "description": "Candidate shift linkage; verify product and unit scope."
+    }
+  ],
+  "data_dictionaries": []
+}

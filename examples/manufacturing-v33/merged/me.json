@@ -1,0 +1,75 @@
+{
+  "model_type": "EVENT",
+  "version": "1.0",
+  "domain": "Shift flow",
+  "events": [
+    {
+      "eventId": "EVT-SHIFT",
+      "eventName": "Shift demand recorded",
+      "producerType": "BEHAVIOR",
+      "producerBehaviorRef": "BHV-SHIFT",
+      "producerEntityRef": "OBJ-SHIFT",
+      "payload": [
+        {
+          "name": "demandQuantity",
+          "type": "Integer",
+          "sourceField": "OBJ-SHIFT.demandQuantity"
+        }
+      ],
+      "ordering": "BEST_EFFORT",
+      "version": "1.0",
+      "factMeaning": "Recorded shift quantity, not evidence of maximum capacity."
+    },
+    {
+      "eventId": "EVT-MAKE",
+      "eventName": "Production output recorded",
+      "producerType": "BEHAVIOR",
+      "producerBehaviorRef": "BHV-MAKE",
+      "producerEntityRef": "OBJ-MAKE",
+      "payload": [
+        {
+          "name": "madeQuantity",
+          "type": "Integer",
+          "sourceField": "OBJ-MAKE.madeQuantity"
+        }
+      ],
+      "ordering": "BEST_EFFORT",
+      "version": "1.0",
+      "factMeaning": "Recorded shift quantity, not evidence of maximum capacity."
+    },
+    {
+      "eventId": "EVT-ACCEPT",
+      "eventName": "Inspection acceptance recorded",
+      "producerType": "BEHAVIOR",
+      "producerBehaviorRef": "BHV-ACCEPT",
+      "producerEntityRef": "OBJ-ACCEPT",
+      "payload": [
+        {
+          "name": "acceptedQuantity",
+          "type": "Integer",
+          "sourceField": "OBJ-ACCEPT.acceptedQuantity"
+        }
+      ],
+      "ordering": "BEST_EFFORT",
+      "version": "1.0",
+      "factMeaning": "Recorded shift quantity, not evidence of maximum capacity."
+    },
+    {
+      "eventId": "EVT-SHIP",
+      "eventName": "Shipment recorded",
+      "producerType": "BEHAVIOR",
+      "producerBehaviorRef": "BHV-SHIP",
+      "producerEntityRef": "OBJ-SHIP",
+      "payload": [
+        {
+          "name": "shippedQuantity",
+          "type": "Integer",
+          "sourceField": "OBJ-SHIP.shippedQuantity"
+        }
+      ],
+      "ordering": "BEST_EFFORT",
+      "version": "1.0",
+      "factMeaning": "Recorded shift quantity, not evidence of maximum capacity."
+    }
+  ]
+}
