@@ -1,0 +1,69 @@
+test_legacy (test_extensions.Extensions.test_legacy) ... ok
+test_missing (test_extensions.Extensions.test_missing) ... ok
+test_serialization (test_extensions.Extensions.test_serialization) ... ok
+test_type (test_extensions.Extensions.test_type) ... ok
+test_valid (test_extensions.Extensions.test_valid) ... ok
+test_integrity_and_gate (test_v29.ProductionTests.test_integrity_and_gate) ... ok
+test_currency (test_v30.SemanticExecution.test_currency) ... ok
+test_duplicate (test_v30.SemanticExecution.test_duplicate) ... ok
+test_fanout (test_v30.SemanticExecution.test_fanout) ... ok
+test_incomplete (test_v30.SemanticExecution.test_incomplete) ... ok
+test_missing (test_v30.SemanticExecution.test_missing) ... ok
+test_wrong_link (test_v30.SemanticExecution.test_wrong_link) ... ok
+test_pipeline_and_roundtrip (test_v32.ManufacturingQualification.test_pipeline_and_roundtrip) ... ok
+test_quantity_interpretation (test_v32.ManufacturingQualification.test_quantity_interpretation) ... ok
+test_actual_paths (test_v33.MechanismFidelity.test_actual_paths) ... ok
+test_counterexample (test_v33.MechanismFidelity.test_counterexample) ... ok
+test_economic_counterexample (test_v34.DecisionEconomics.test_economic_counterexample) ... ok
+test_model_paths_and_no_fabricated_events (test_v34.DecisionEconomics.test_model_paths_and_no_fabricated_events) ... ok
+test_derived (test_v35.ScopeQuality.test_derived) ... ok
+test_missing_binding (test_v35.ScopeQuality.test_missing_binding) ... ok
+test_missing_grain (test_v35.ScopeQuality.test_missing_grain) ... ok
+test_projection (test_v35.ScopeQuality.test_projection) ... ok
+test_scope_stale_and_minimum (test_v35.ScopeQuality.test_scope_stale_and_minimum) ... ok
+test_unknown_field (test_v35.ScopeQuality.test_unknown_field) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 18.027s
+
+OK
+质量体检：得分 84 / 100（error 0 / warn 8）
+  规模：aggregates 1 / behaviors 1 / rules 1 / query_reports 1
+Scope-aware score: 100 / 100; adjusted warnings: 8
+  [W][BUDGET_LOW] aggregates=1 低于建议下限 15（模型可能过度简化）
+  [W][BUDGET_LOW] aggregate_associations=0 低于建议下限 15（模型可能过度简化）
+  [W][BUDGET_LOW] behaviors=1 低于建议下限 25（模型可能过度简化）
+  [W][BUDGET_LOW] rules=1 低于建议下限 10（模型可能过度简化）
+  [W][BUDGET_LOW] events=0 低于建议下限 8（模型可能过度简化）
+  [W][BUDGET_LOW] event_scenarios=0 低于建议下限 4（模型可能过度简化）
+  [W][BUDGET_LOW] query_reports=1 低于建议下限 10（模型可能过度简化）
+  [W][AP_RPT_TRIVIAL] 报表 QR-OPTIONS 单源对象且无聚合，近乎原始清单
+质量体检：得分 52 / 100（error 0 / warn 24）
+  规模：aggregates 5 / aggregate_associations 4 / behaviors 11 / rules 5 / events 5 / event_scenarios 4 / query_reports 6
+Scope-aware score: 52 / 100; adjusted warnings: 0
+  [W][BUDGET_LOW] aggregates=5 低于建议下限 15（模型可能过度简化）
+  [W][BUDGET_LOW] aggregate_associations=4 低于建议下限 15（模型可能过度简化）
+  [W][BUDGET_LOW] behaviors=11 低于建议下限 25（模型可能过度简化）
+  [W][BUDGET_LOW] rules=5 低于建议下限 10（模型可能过度简化）
+  [W][BUDGET_LOW] events=5 低于建议下限 8（模型可能过度简化）
+  [W][BUDGET_LOW] query_reports=6 低于建议下限 10（模型可能过度简化）
+  [W][AP_SCN_SHORT] 场景 SCN-RECEIPT 只有 2 步，端到端感不足
+  [W][AP_SCN_NARROW] 场景 SCN-RECEIPT 只涉及 2 个对象，不构成跨对象流转
+  [W][AP_SCN_SHORT] 场景 SCN-INSPECTION 只有 2 步，端到端感不足
+  [W][AP_SCN_NARROW] 场景 SCN-INSPECTION 只涉及 2 个对象，不构成跨对象流转
+  [W][AP_SCN_SHORT] 场景 SCN-INVOICE 只有 2 步，端到端感不足
+  [W][AP_SCN_NARROW] 场景 SCN-INVOICE 只涉及 2 个对象，不构成跨对象流转
+  [W][AP_SCN_SHORT] 场景 SCN-PAYMENT 只有 2 步，端到端感不足
+  [W][AP_SCN_NARROW] 场景 SCN-PAYMENT 只涉及 2 个对象，不构成跨对象流转
+  [W][AP_RPT_TRIVIAL] 报表 QR-PO 单源对象且无聚合，近乎原始清单
+  [W][AP_RPT_TRIVIAL] 报表 QR-RECEIPT 单源对象且无聚合，近乎原始清单
+  [W][AP_RPT_TRIVIAL] 报表 QR-INSPECTION 单源对象且无聚合，近乎原始清单
+  [W][AP_RPT_TRIVIAL] 报表 QR-INVOICE 单源对象且无聚合，近乎原始清单
+  [W][AP_RPT_TRIVIAL] 报表 QR-PAYMENT 单源对象且无聚合，近乎原始清单
+  [W][COV_EVENT_NO_SUB] 事件 EVT-PO 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-RECEIPT 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-INSPECTION 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-INVOICE 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-PAYMENT 没有订阅者
+  [i][EVIDENCE] 5/5 个节点带文档证据锚点
+Legacy procurement release exit: 1

@@ -1,0 +1,10 @@
+test_legacy (test_extensions.Extensions.test_legacy) ... ok
+test_missing (test_extensions.Extensions.test_missing) ... ok
+test_serialization (test_extensions.Extensions.test_serialization) ... ok
+test_type (test_extensions.Extensions.test_type) ... ok
+test_valid (test_extensions.Extensions.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

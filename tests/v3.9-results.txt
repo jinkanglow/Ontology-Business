@@ -1,0 +1,114 @@
+片级校验：6 个分片 / 26 个节点 -> error 0 / warn 0
+  报告：check-report.json
+片级校验：6 个分片 / 26 个节点 -> error 0 / warn 0
+  报告：check-report.json
+合并：26 个节点（error 0 / warn 0）
+  aggregates 5, aggregate_associations 4, behaviors 6, rules 4, events 5, event_scenarios 1, query_reports 1
+质量体检：得分 74 / 100（error 0 / warn 13）
+  规模：aggregates 5 / aggregate_associations 4 / behaviors 6 / rules 4 / events 5 / event_scenarios 1 / query_reports 1
+Scope-aware score: 74 / 100; adjusted warnings: 0
+  [W][BUDGET_LOW] aggregates=5 低于建议下限 15（模型可能过度简化）
+  [W][BUDGET_LOW] aggregate_associations=4 低于建议下限 15（模型可能过度简化）
+  [W][BUDGET_LOW] behaviors=6 低于建议下限 25（模型可能过度简化）
+  [W][BUDGET_LOW] rules=4 低于建议下限 10（模型可能过度简化）
+  [W][BUDGET_LOW] events=5 低于建议下限 8（模型可能过度简化）
+  [W][BUDGET_LOW] event_scenarios=1 低于建议下限 4（模型可能过度简化）
+  [W][BUDGET_LOW] query_reports=1 低于建议下限 10（模型可能过度简化）
+  [W][AP_SCN_SHORT] 场景 SCN-REVIEW 只有 4 步，端到端感不足
+  [W][COV_EVENT_NO_SUB] 事件 EVT-TRIP 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-FEE 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-PAY 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-REFUND 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-FUEL 没有订阅者
+  [i][EVIDENCE] 5/5 个节点带文档证据锚点
+YAML 落盘（唯一序列化出口）：
+  yaml/m1-object-model.yaml         9 条
+  yaml/m2-behavior-model.yaml       6 条
+  yaml/m3-rule-model.yaml           4 条
+  yaml/me-event-model.yaml          5 条
+  yaml/m4-scenario-model.yaml       1 条
+  yaml/m7-report-model.yaml         1 条
+模型识别：m1-object-model.yaml、m2-behavior-model.yaml、m3-rule-model.yaml、m4-scenario-model.yaml、m7-report-model.yaml、me-event-model.yaml
+规模：聚合 5 / 关联 4 / 字典 0 / 行为 6 / 规则 4 / 事件 5 / 场景 1 / 报表 1
+图：节点 22 / 边 31
+校验：error 0 / warning 11  ->  /mnt/data/ontology-business-map-v3.9/examples/ehailing-v39/yaml/validation-report.json
+  [W][ME_SUBSCRIBER] EVT-TRIP 没有订阅者，事件将无消费方
+  [W][ME_SUBSCRIBER] EVT-FEE 没有订阅者，事件将无消费方
+  [W][ME_SUBSCRIBER] EVT-PAY 没有订阅者，事件将无消费方
+  [W][ME_SUBSCRIBER] EVT-REFUND 没有订阅者，事件将无消费方
+  [W][ME_SUBSCRIBER] EVT-FUEL 没有订阅者，事件将无消费方
+  [W][BUDGET] 场景数量 1 不在建议区间 4-8（硬上限 10）
+  [W][M4_TRIGGER_EXTERNAL] SCN-REVIEW 的触发事件 EVT-REFUND 未在本场景步骤中产生（作为外部前置事件）
+  [W][M4_TARGET_INDIRECT] SCN-REVIEW 的目标对象 OBJ-REFUND 未直接出现在步骤行为中（作为结果对象）
+  ... 其余 3 条见报告
+JSON：/mnt/data/ontology-business-map-v3.9/examples/ehailing-v39/yaml/ontology-model.json
+HTML：/mnt/data/ontology-business-map-v3.9/examples/ehailing-v39/yaml/ontology-graph.html（4.3 MB）
+渲染：python ontology_viewer.py yaml ...
+自检：节点 22 / 边 31 / 场景 1 / 报表 1 / HTML 4.3 MB -> error 0 / warn 0
+质量体检：得分 74 / 100（error 0 / warn 13）
+  规模：aggregates 5 / aggregate_associations 4 / behaviors 6 / rules 4 / events 5 / event_scenarios 1 / query_reports 1
+Scope-aware score: 74 / 100; adjusted warnings: 0
+  [W][BUDGET_LOW] aggregates=5 低于建议下限 15（模型可能过度简化）
+  [W][BUDGET_LOW] aggregate_associations=4 低于建议下限 15（模型可能过度简化）
+  [W][BUDGET_LOW] behaviors=6 低于建议下限 25（模型可能过度简化）
+  [W][BUDGET_LOW] rules=4 低于建议下限 10（模型可能过度简化）
+  [W][BUDGET_LOW] events=5 低于建议下限 8（模型可能过度简化）
+  [W][BUDGET_LOW] event_scenarios=1 低于建议下限 4（模型可能过度简化）
+  [W][BUDGET_LOW] query_reports=1 低于建议下限 10（模型可能过度简化）
+  [W][AP_SCN_SHORT] 场景 SCN-REVIEW 只有 4 步，端到端感不足
+  [W][COV_EVENT_NO_SUB] 事件 EVT-TRIP 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-FEE 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-PAY 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-REFUND 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-FUEL 没有订阅者
+  [i][EVIDENCE] 5/5 个节点带文档证据锚点
+release_exit=1
+test_legacy (test_extensions.Extensions.test_legacy) ... ok
+test_missing (test_extensions.Extensions.test_missing) ... ok
+test_serialization (test_extensions.Extensions.test_serialization) ... ok
+test_type (test_extensions.Extensions.test_type) ... ok
+test_valid (test_extensions.Extensions.test_valid) ... ok
+test_integrity_and_gate (test_v29.ProductionTests.test_integrity_and_gate) ... ok
+test_currency (test_v30.SemanticExecution.test_currency) ... ok
+test_duplicate (test_v30.SemanticExecution.test_duplicate) ... ok
+test_fanout (test_v30.SemanticExecution.test_fanout) ... ok
+test_incomplete (test_v30.SemanticExecution.test_incomplete) ... ok
+test_missing (test_v30.SemanticExecution.test_missing) ... ok
+test_wrong_link (test_v30.SemanticExecution.test_wrong_link) ... ok
+test_pipeline_and_roundtrip (test_v32.ManufacturingQualification.test_pipeline_and_roundtrip) ... ok
+test_quantity_interpretation (test_v32.ManufacturingQualification.test_quantity_interpretation) ... ok
+test_actual_paths (test_v33.MechanismFidelity.test_actual_paths) ... ok
+test_counterexample (test_v33.MechanismFidelity.test_counterexample) ... ok
+test_economic_counterexample (test_v34.DecisionEconomics.test_economic_counterexample) ... ok
+test_model_paths_and_no_fabricated_events (test_v34.DecisionEconomics.test_model_paths_and_no_fabricated_events) ... ok
+test_derived (test_v35.ScopeQuality.test_derived) ... ok
+test_missing_binding (test_v35.ScopeQuality.test_missing_binding) ... ok
+test_missing_grain (test_v35.ScopeQuality.test_missing_grain) ... ok
+test_projection (test_v35.ScopeQuality.test_projection) ... ok
+test_scope_stale_and_minimum (test_v35.ScopeQuality.test_scope_stale_and_minimum) ... ok
+test_unknown_field (test_v35.ScopeQuality.test_unknown_field) ... ok
+test_absent (test_v36.Assurance.test_absent) ... ok
+test_duplicate (test_v36.Assurance.test_duplicate) ... ok
+test_evidence_changed (test_v36.Assurance.test_evidence_changed) ... ok
+test_missing_column (test_v36.Assurance.test_missing_column) ... ok
+test_pass (test_v36.Assurance.test_pass) ... ok
+test_release_blocks_wrong_expected (test_v36.Assurance.test_release_blocks_wrong_expected) ... ok
+test_unsafe_arithmetic (test_v36.Assurance.test_unsafe_arithmetic) ... ok
+test_wrong_formula (test_v36.Assurance.test_wrong_formula) ... ok
+test_actual_paths (test_v37.CrossDomain.test_actual_paths) ... ok
+test_conditional_counterexample (test_v37.CrossDomain.test_conditional_counterexample) ... ok
+test_unknown_not_final_metric (test_v37.CrossDomain.test_unknown_not_final_metric) ... ok
+test_discharge_path (test_v38.Lifecycle.test_discharge_path) ... ok
+test_independent_fields (test_v38.Lifecycle.test_independent_fields) ... ok
+test_no_final_claim (test_v38.Lifecycle.test_no_final_claim) ... ok
+test_review_not_discharge (test_v38.Lifecycle.test_review_not_discharge) ... ok
+test_counterexamples (test_v39.Recovery.test_counterexamples) ... ok
+test_no_fabricated_recovery (test_v39.Recovery.test_no_fabricated_recovery) ... ok
+test_report_path (test_v39.Recovery.test_report_path) ... ok
+test_rule_path (test_v39.Recovery.test_rule_path) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 18.947s
+
+OK
+tests_exit=0

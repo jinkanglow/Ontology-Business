@@ -1,0 +1,82 @@
+$ check /mnt/data/ontology-business-map-v3.2/examples/manufacturing-v32
+片级校验：6 个分片 / 22 个节点 -> error 0 / warn 0
+
+exit=0
+
+$ merge /mnt/data/ontology-business-map-v3.2/examples/manufacturing-v32 --strict
+片级校验：6 个分片 / 22 个节点 -> error 0 / warn 0
+  报告：check-report.json
+合并：22 个节点（error 0 / warn 0）
+  aggregates 4, aggregate_associations 3, behaviors 5, rules 4, events 4, event_scenarios 1, query_reports 1
+
+exit=0
+
+$ quality /mnt/data/ontology-business-map-v3.2/examples/manufacturing-v32 --strict
+质量体检：得分 76 / 100（error 0 / warn 12）
+  规模：aggregates 4 / aggregate_associations 3 / behaviors 5 / rules 4 / events 4 / event_scenarios 1 / query_reports 1
+  [W][BUDGET_LOW] aggregates=4 低于建议下限 15（模型可能过度简化）
+  [W][BUDGET_LOW] aggregate_associations=3 低于建议下限 15（模型可能过度简化）
+  [W][BUDGET_LOW] behaviors=5 低于建议下限 25（模型可能过度简化）
+  [W][BUDGET_LOW] rules=4 低于建议下限 10（模型可能过度简化）
+  [W][BUDGET_LOW] events=4 低于建议下限 8（模型可能过度简化）
+  [W][BUDGET_LOW] event_scenarios=1 低于建议下限 4（模型可能过度简化）
+  [W][BUDGET_LOW] query_reports=1 低于建议下限 10（模型可能过度简化）
+  [W][AP_SCN_SHORT] 场景 SCN-FLOW 只有 3 步，端到端感不足
+  [W][COV_EVENT_NO_SUB] 事件 EVT-SHIFT 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-MAKE 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-ACCEPT 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-SHIP 没有订阅者
+  [i][EVIDENCE] 4/4 个节点带文档证据锚点
+
+exit=0
+
+$ toyaml /mnt/data/ontology-business-map-v3.2/examples/manufacturing-v32
+YAML 落盘（唯一序列化出口）：
+  yaml/m1-object-model.yaml         7 条
+  yaml/m2-behavior-model.yaml       5 条
+  yaml/m3-rule-model.yaml           4 条
+  yaml/me-event-model.yaml          4 条
+  yaml/m4-scenario-model.yaml       1 条
+  yaml/m7-report-model.yaml         1 条
+
+exit=0
+
+$ render /mnt/data/ontology-business-map-v3.2/examples/manufacturing-v32 --strict
+模型识别：m1-object-model.yaml、m2-behavior-model.yaml、m3-rule-model.yaml、m4-scenario-model.yaml、m7-report-model.yaml、me-event-model.yaml
+规模：聚合 4 / 关联 3 / 字典 0 / 行为 5 / 规则 4 / 事件 4 / 场景 1 / 报表 1
+图：节点 19 / 边 26
+校验：error 0 / warning 6  ->  /mnt/data/ontology-business-map-v3.2/examples/manufacturing-v32/yaml/validation-report.json
+  [W][ME_SUBSCRIBER] EVT-SHIFT 没有订阅者，事件将无消费方
+  [W][ME_SUBSCRIBER] EVT-MAKE 没有订阅者，事件将无消费方
+  [W][ME_SUBSCRIBER] EVT-ACCEPT 没有订阅者，事件将无消费方
+  [W][ME_SUBSCRIBER] EVT-SHIP 没有订阅者，事件将无消费方
+  [W][BUDGET] 场景数量 1 不在建议区间 4-8（硬上限 10）
+  [W][M4_TRIGGER_EXTERNAL] SCN-FLOW 的触发事件 EVT-SHIFT 未在本场景步骤中产生（作为外部前置事件）
+JSON：/mnt/data/ontology-business-map-v3.2/examples/manufacturing-v32/yaml/ontology-model.json
+HTML：/mnt/data/ontology-business-map-v3.2/examples/manufacturing-v32/yaml/ontology-graph.html（4.2 MB）
+渲染：python ontology_viewer.py yaml ...
+
+exit=0
+
+$ selftest /mnt/data/ontology-business-map-v3.2/examples/manufacturing-v32
+自检：节点 19 / 边 26 / 场景 1 / 报表 1 / HTML 4.2 MB -> error 0 / warn 0
+
+exit=0test_legacy (test_extensions.Extensions.test_legacy) ... ok
+test_missing (test_extensions.Extensions.test_missing) ... ok
+test_serialization (test_extensions.Extensions.test_serialization) ... ok
+test_type (test_extensions.Extensions.test_type) ... ok
+test_valid (test_extensions.Extensions.test_valid) ... ok
+test_integrity_and_gate (test_v29.ProductionTests.test_integrity_and_gate) ... ok
+test_currency (test_v30.SemanticExecution.test_currency) ... ok
+test_duplicate (test_v30.SemanticExecution.test_duplicate) ... ok
+test_fanout (test_v30.SemanticExecution.test_fanout) ... ok
+test_incomplete (test_v30.SemanticExecution.test_incomplete) ... ok
+test_missing (test_v30.SemanticExecution.test_missing) ... ok
+test_wrong_link (test_v30.SemanticExecution.test_wrong_link) ... ok
+test_pipeline_and_roundtrip (test_v32.ManufacturingQualification.test_pipeline_and_roundtrip) ... ok
+test_quantity_interpretation (test_v32.ManufacturingQualification.test_quantity_interpretation) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 15.299s
+
+OK

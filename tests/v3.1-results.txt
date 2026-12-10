@@ -1,0 +1,17 @@
+test_legacy (test_extensions.Extensions.test_legacy) ... ok
+test_missing (test_extensions.Extensions.test_missing) ... ok
+test_serialization (test_extensions.Extensions.test_serialization) ... ok
+test_type (test_extensions.Extensions.test_type) ... ok
+test_valid (test_extensions.Extensions.test_valid) ... ok
+test_integrity_and_gate (test_v29.ProductionTests.test_integrity_and_gate) ... ok
+test_currency (test_v30.SemanticExecution.test_currency) ... ok
+test_duplicate (test_v30.SemanticExecution.test_duplicate) ... ok
+test_fanout (test_v30.SemanticExecution.test_fanout) ... ok
+test_incomplete (test_v30.SemanticExecution.test_incomplete) ... ok
+test_missing (test_v30.SemanticExecution.test_missing) ... ok
+test_wrong_link (test_v30.SemanticExecution.test_wrong_link) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 7.961s
+
+OK

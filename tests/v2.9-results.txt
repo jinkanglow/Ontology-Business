@@ -1,0 +1,112 @@
+v2.9 actual execution
+--- check
+片级校验：6 个分片 / 40 个节点 -> error 0 / warn 0
+  报告：check-report.json
+--- merge
+片级校验：6 个分片 / 40 个节点 -> error 0 / warn 0
+  报告：check-report.json
+合并：40 个节点（error 0 / warn 0）
+  aggregates 5, aggregate_associations 4, behaviors 11, rules 5, events 5, event_scenarios 4, query_reports 6
+--- quality
+质量体检：得分 52 / 100（error 0 / warn 24）
+  规模：aggregates 5 / aggregate_associations 4 / behaviors 11 / rules 5 / events 5 / event_scenarios 4 / query_reports 6
+  [W][BUDGET_LOW] aggregates=5 低于建议下限 15（模型可能过度简化）
+  [W][BUDGET_LOW] aggregate_associations=4 低于建议下限 15（模型可能过度简化）
+  [W][BUDGET_LOW] behaviors=11 低于建议下限 25（模型可能过度简化）
+  [W][BUDGET_LOW] rules=5 低于建议下限 10（模型可能过度简化）
+  [W][BUDGET_LOW] events=5 低于建议下限 8（模型可能过度简化）
+  [W][BUDGET_LOW] query_reports=6 低于建议下限 10（模型可能过度简化）
+  [W][AP_SCN_SHORT] 场景 SCN-RECEIPT 只有 2 步，端到端感不足
+  [W][AP_SCN_NARROW] 场景 SCN-RECEIPT 只涉及 2 个对象，不构成跨对象流转
+  [W][AP_SCN_SHORT] 场景 SCN-INSPECTION 只有 2 步，端到端感不足
+  [W][AP_SCN_NARROW] 场景 SCN-INSPECTION 只涉及 2 个对象，不构成跨对象流转
+  [W][AP_SCN_SHORT] 场景 SCN-INVOICE 只有 2 步，端到端感不足
+  [W][AP_SCN_NARROW] 场景 SCN-INVOICE 只涉及 2 个对象，不构成跨对象流转
+  [W][AP_SCN_SHORT] 场景 SCN-PAYMENT 只有 2 步，端到端感不足
+  [W][AP_SCN_NARROW] 场景 SCN-PAYMENT 只涉及 2 个对象，不构成跨对象流转
+  [W][AP_RPT_TRIVIAL] 报表 QR-PO 单源对象且无聚合，近乎原始清单
+  [W][AP_RPT_TRIVIAL] 报表 QR-RECEIPT 单源对象且无聚合，近乎原始清单
+  [W][AP_RPT_TRIVIAL] 报表 QR-INSPECTION 单源对象且无聚合，近乎原始清单
+  [W][AP_RPT_TRIVIAL] 报表 QR-INVOICE 单源对象且无聚合，近乎原始清单
+  [W][AP_RPT_TRIVIAL] 报表 QR-PAYMENT 单源对象且无聚合，近乎原始清单
+  [W][COV_EVENT_NO_SUB] 事件 EVT-PO 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-RECEIPT 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-INSPECTION 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-INVOICE 没有订阅者
+  [W][COV_EVENT_NO_SUB] 事件 EVT-PAYMENT 没有订阅者
+  [i][EVIDENCE] 5/5 个节点带文档证据锚点
+--- toyaml
+YAML 落盘（唯一序列化出口）：
+  yaml/m1-object-model.yaml         9 条
+  yaml/m2-behavior-model.yaml       11 条
+  yaml/m3-rule-model.yaml           5 条
+  yaml/me-event-model.yaml          5 条
+  yaml/m4-scenario-model.yaml       4 条
+  yaml/m7-report-model.yaml         6 条
+--- render
+模型识别：m1-object-model.yaml、m2-behavior-model.yaml、m3-rule-model.yaml、m4-scenario-model.yaml、m7-report-model.yaml、me-event-model.yaml
+规模：聚合 5 / 关联 4 / 字典 0 / 行为 11 / 规则 5 / 事件 5 / 场景 4 / 报表 6
+图：节点 36 / 边 53
+校验：error 0 / warning 9  ->  /mnt/data/ontology-business-map-v2.9/examples/procure-to-pay-v29/yaml/validation-report.json
+  [W][ME_SUBSCRIBER] EVT-PO 没有订阅者，事件将无消费方
+  [W][ME_SUBSCRIBER] EVT-RECEIPT 没有订阅者，事件将无消费方
+  [W][ME_SUBSCRIBER] EVT-INSPECTION 没有订阅者，事件将无消费方
+  [W][ME_SUBSCRIBER] EVT-INVOICE 没有订阅者，事件将无消费方
+  [W][ME_SUBSCRIBER] EVT-PAYMENT 没有订阅者，事件将无消费方
+  [W][M4_TRIGGER_EXTERNAL] SCN-RECEIPT 的触发事件 EVT-PO 未在本场景步骤中产生（作为外部前置事件）
+  [W][M4_TRIGGER_EXTERNAL] SCN-INSPECTION 的触发事件 EVT-PO 未在本场景步骤中产生（作为外部前置事件）
+  [W][M4_TRIGGER_EXTERNAL] SCN-INVOICE 的触发事件 EVT-PO 未在本场景步骤中产生（作为外部前置事件）
+  ... 其余 1 条见报告
+JSON：/mnt/data/ontology-business-map-v2.9/examples/procure-to-pay-v29/yaml/ontology-model.json
+HTML：/mnt/data/ontology-business-map-v2.9/examples/procure-to-pay-v29/yaml/ontology-graph.html（4.3 MB）
+渲染：python ontology_viewer.py yaml ...
+--- selftest
+自检：节点 36 / 边 53 / 场景 4 / 报表 6 / HTML 4.3 MB -> error 0 / warn 0
+test_legacy (test_extensions.Extensions.test_legacy) ... ok
+test_missing (test_extensions.Extensions.test_missing) ... ok
+test_serialization (test_extensions.Extensions.test_serialization) ... ok
+test_type (test_extensions.Extensions.test_type) ... ok
+test_valid (test_extensions.Extensions.test_valid) ... ok
+test_integrity_and_gate (test_v29.ProductionTests.test_integrity_and_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 7.637s
+
+OK
+Traceback (most recent call last):
+  File "/mnt/data/ontology-business-map-v2.9/tests/browser_v29.py", line 8, in <module>
+    page.goto((root/'examples/procure-to-pay-v29/yaml/ontology-graph.html').as_uri()); page.locator('#chart canvas').first.wait_for()
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 153, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///mnt/data/ontology-business-map-v2.9/examples/procure-to-pay-v29/yaml/ontology-graph.html
+Call log:
+  - navigating to "file:///mnt/data/ontology-business-map-v2.9/examples/procure-to-pay-v29/yaml/ontology-graph.html", waiting until "load"
+

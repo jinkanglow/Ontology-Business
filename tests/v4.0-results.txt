@@ -1,0 +1,51 @@
+test_legacy (test_extensions.Extensions.test_legacy) ... ok
+test_missing (test_extensions.Extensions.test_missing) ... ok
+test_serialization (test_extensions.Extensions.test_serialization) ... ok
+test_type (test_extensions.Extensions.test_type) ... ok
+test_valid (test_extensions.Extensions.test_valid) ... ok
+test_integrity_and_gate (test_v29.ProductionTests.test_integrity_and_gate) ... ok
+test_currency (test_v30.SemanticExecution.test_currency) ... ok
+test_duplicate (test_v30.SemanticExecution.test_duplicate) ... ok
+test_fanout (test_v30.SemanticExecution.test_fanout) ... ok
+test_incomplete (test_v30.SemanticExecution.test_incomplete) ... ok
+test_missing (test_v30.SemanticExecution.test_missing) ... ok
+test_wrong_link (test_v30.SemanticExecution.test_wrong_link) ... ok
+test_pipeline_and_roundtrip (test_v32.ManufacturingQualification.test_pipeline_and_roundtrip) ... ok
+test_quantity_interpretation (test_v32.ManufacturingQualification.test_quantity_interpretation) ... ok
+test_actual_paths (test_v33.MechanismFidelity.test_actual_paths) ... ok
+test_counterexample (test_v33.MechanismFidelity.test_counterexample) ... ok
+test_economic_counterexample (test_v34.DecisionEconomics.test_economic_counterexample) ... ok
+test_model_paths_and_no_fabricated_events (test_v34.DecisionEconomics.test_model_paths_and_no_fabricated_events) ... ok
+test_derived (test_v35.ScopeQuality.test_derived) ... ok
+test_missing_binding (test_v35.ScopeQuality.test_missing_binding) ... ok
+test_missing_grain (test_v35.ScopeQuality.test_missing_grain) ... ok
+test_projection (test_v35.ScopeQuality.test_projection) ... ok
+test_scope_stale_and_minimum (test_v35.ScopeQuality.test_scope_stale_and_minimum) ... ok
+test_unknown_field (test_v35.ScopeQuality.test_unknown_field) ... ok
+test_absent (test_v36.Assurance.test_absent) ... ok
+test_duplicate (test_v36.Assurance.test_duplicate) ... ok
+test_evidence_changed (test_v36.Assurance.test_evidence_changed) ... ok
+test_missing_column (test_v36.Assurance.test_missing_column) ... ok
+test_pass (test_v36.Assurance.test_pass) ... ok
+test_release_blocks_wrong_expected (test_v36.Assurance.test_release_blocks_wrong_expected) ... ok
+test_unsafe_arithmetic (test_v36.Assurance.test_unsafe_arithmetic) ... ok
+test_wrong_formula (test_v36.Assurance.test_wrong_formula) ... ok
+test_actual_paths (test_v37.CrossDomain.test_actual_paths) ... ok
+test_conditional_counterexample (test_v37.CrossDomain.test_conditional_counterexample) ... ok
+test_unknown_not_final_metric (test_v37.CrossDomain.test_unknown_not_final_metric) ... ok
+test_discharge_path (test_v38.Lifecycle.test_discharge_path) ... ok
+test_independent_fields (test_v38.Lifecycle.test_independent_fields) ... ok
+test_no_final_claim (test_v38.Lifecycle.test_no_final_claim) ... ok
+test_review_not_discharge (test_v38.Lifecycle.test_review_not_discharge) ... ok
+test_counterexamples (test_v39.Recovery.test_counterexamples) ... ok
+test_no_fabricated_recovery (test_v39.Recovery.test_no_fabricated_recovery) ... ok
+test_report_path (test_v39.Recovery.test_report_path) ... ok
+test_rule_path (test_v39.Recovery.test_rule_path) ... ok
+test_history_preserved (test_v40.Consolidation.test_history_preserved) ... ok
+test_independent_identity (test_v40.Consolidation.test_independent_identity) ... ok
+test_report_consistency (test_v40.Consolidation.test_report_consistency) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 20.463s
+
+OK
