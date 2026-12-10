@@ -1,0 +1,72 @@
+model_type: SCENARIO
+version: '4.0'
+domain: Procure to pay
+event_scenarios:
+- id: SCN-RECEIPT
+  name: Trace RECEIPT
+  description: Proposed trace of recorded facts, not verified execution order.
+  sourceObjectRef: OBJ-PO
+  targetObjectRefs:
+  - OBJ-RECEIPT
+  triggerEventRef: EVT-PO
+  steps:
+  - stepId: S1
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-RECEIPT
+    nextSteps:
+    - S2
+  - stepId: S2
+    stepType: EVENT_EMIT
+    eventRef: EVT-RECEIPT
+    nextSteps: []
+- id: SCN-INSPECTION
+  name: Trace INSPECTION
+  description: Proposed trace of recorded facts, not verified execution order.
+  sourceObjectRef: OBJ-PO
+  targetObjectRefs:
+  - OBJ-INSPECTION
+  triggerEventRef: EVT-PO
+  steps:
+  - stepId: S1
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-INSPECTION
+    nextSteps:
+    - S2
+  - stepId: S2
+    stepType: EVENT_EMIT
+    eventRef: EVT-INSPECTION
+    nextSteps: []
+- id: SCN-INVOICE
+  name: Trace INVOICE
+  description: Proposed trace of recorded facts, not verified execution order.
+  sourceObjectRef: OBJ-PO
+  targetObjectRefs:
+  - OBJ-INVOICE
+  triggerEventRef: EVT-PO
+  steps:
+  - stepId: S1
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-INVOICE
+    nextSteps:
+    - S2
+  - stepId: S2
+    stepType: EVENT_EMIT
+    eventRef: EVT-INVOICE
+    nextSteps: []
+- id: SCN-PAYMENT
+  name: Trace PAYMENT
+  description: Proposed trace of recorded facts, not verified execution order.
+  sourceObjectRef: OBJ-PO
+  targetObjectRefs:
+  - OBJ-PAYMENT
+  triggerEventRef: EVT-PO
+  steps:
+  - stepId: S1
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-PAYMENT
+    nextSteps:
+    - S2
+  - stepId: S2
+    stepType: EVENT_EMIT
+    eventRef: EVT-PAYMENT
+    nextSteps: []

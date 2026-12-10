@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-10 16:42:04",
+    "sourceDir": "/mnt/data/ontology-business-map-v3.4/examples/procurement-decision-v34/yaml",
+    "sourceFiles": [
+      "m1-object-model.yaml",
+      "m2-behavior-model.yaml",
+      "m3-rule-model.yaml",
+      "m4-scenario-model.yaml",
+      "m7-report-model.yaml",
+      "me-event-model.yaml"
+    ]
+  },
+  "summary": {
+    "errors": 0,
+    "warnings": 1,
+    "counts": {
+      "aggregates": 1,
+      "associations": 0,
+      "dictionaries": 0,
+      "behaviors": 1,
+      "rules": 1,
+      "events": 0,
+      "scenarios": 0,
+      "reports": 1
+    }
+  },
+  "items": [
+    {
+      "level": "warn",
+      "code": "BUDGET",
+      "message": "场景数量 0 不在建议区间 4-8（硬上限 10）",
+      "refs": []
+    }
+  ]
+}

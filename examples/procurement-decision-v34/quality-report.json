@@ -1,0 +1,223 @@
+{
+  "generatedAt": "2026-12-10 17:23:20",
+  "summary": {
+    "legacyScore": 84,
+    "effectiveScore": 100,
+    "adjustedWarnings": 8,
+    "semanticAssurance": {
+      "status": "AUTHOR_VECTORS_PASSED",
+      "checks": [
+        {
+          "vector": "A",
+          "report": "QR-OPTIONS",
+          "column": "acquisitionValue",
+          "actual": "1000",
+          "expected": "1000",
+          "pass": true
+        },
+        {
+          "vector": "A",
+          "report": "QR-OPTIONS",
+          "column": "closingStockAtCost",
+          "actual": "0",
+          "expected": "0",
+          "pass": true
+        },
+        {
+          "vector": "A",
+          "report": "QR-OPTIONS",
+          "column": "comparablePeriodCost",
+          "actual": "1000",
+          "expected": "1000",
+          "pass": true
+        },
+        {
+          "vector": "B",
+          "report": "QR-OPTIONS",
+          "column": "acquisitionValue",
+          "actual": "1800",
+          "expected": "1800",
+          "pass": true
+        },
+        {
+          "vector": "B",
+          "report": "QR-OPTIONS",
+          "column": "closingStockAtCost",
+          "actual": "900",
+          "expected": "900",
+          "pass": true
+        },
+        {
+          "vector": "B",
+          "report": "QR-OPTIONS",
+          "column": "comparablePeriodCost",
+          "actual": "1020",
+          "expected": "1020",
+          "pass": true
+        },
+        {
+          "vector": "break-even",
+          "report": "QR-OPTIONS",
+          "column": "acquisitionValue",
+          "actual": "1800",
+          "expected": "1800",
+          "pass": true
+        },
+        {
+          "vector": "break-even",
+          "report": "QR-OPTIONS",
+          "column": "closingStockAtCost",
+          "actual": "900",
+          "expected": "900",
+          "pass": true
+        },
+        {
+          "vector": "break-even",
+          "report": "QR-OPTIONS",
+          "column": "comparablePeriodCost",
+          "actual": "1000",
+          "expected": "1000",
+          "pass": true
+        }
+      ],
+      "coveredReports": [
+        "QR-OPTIONS"
+      ],
+      "uncoveredReports": []
+    },
+    "scopeDeclarationStatus": "DECLARED_REVIEW",
+    "reportSemanticStatus": {
+      "QR-OPTIONS": "DERIVED_DEFINITION_PRESENT"
+    },
+    "scopeReviewCandidates": 8,
+    "nonScopeWarnings": 0,
+    "scopeReviewStatus": "REVIEWED",
+    "scopeReviewItems": [
+      {
+        "code": "BUDGET_LOW",
+        "message": "aggregates=1 低于建议下限 15（模型可能过度简化）",
+        "disposition": "DECLARED_SCOPE_MINIMUM_MET"
+      },
+      {
+        "code": "BUDGET_LOW",
+        "message": "aggregate_associations=0 低于建议下限 15（模型可能过度简化）",
+        "disposition": "DECLARED_SCOPE_MINIMUM_MET"
+      },
+      {
+        "code": "BUDGET_LOW",
+        "message": "behaviors=1 低于建议下限 25（模型可能过度简化）",
+        "disposition": "DECLARED_SCOPE_MINIMUM_MET"
+      },
+      {
+        "code": "BUDGET_LOW",
+        "message": "rules=1 低于建议下限 10（模型可能过度简化）",
+        "disposition": "DECLARED_SCOPE_MINIMUM_MET"
+      },
+      {
+        "code": "BUDGET_LOW",
+        "message": "events=0 低于建议下限 8（模型可能过度简化）",
+        "disposition": "DECLARED_SCOPE_MINIMUM_MET"
+      },
+      {
+        "code": "BUDGET_LOW",
+        "message": "event_scenarios=0 低于建议下限 4（模型可能过度简化）",
+        "disposition": "DECLARED_SCOPE_MINIMUM_MET"
+      },
+      {
+        "code": "BUDGET_LOW",
+        "message": "query_reports=1 低于建议下限 10（模型可能过度简化）",
+        "disposition": "DECLARED_SCOPE_MINIMUM_MET"
+      },
+      {
+        "code": "AP_RPT_TRIVIAL",
+        "message": "报表 QR-OPTIONS 单源对象且无聚合，近乎原始清单",
+        "disposition": "DERIVED_DEFINITION_PRESENT"
+      }
+    ],
+    "businessQualification": "NOT_VERIFIED",
+    "score": 84,
+    "errors": 0,
+    "warnings": 8,
+    "counts": {
+      "aggregates": 1,
+      "aggregate_associations": 0,
+      "data_dictionaries": 0,
+      "behaviors": 1,
+      "rules": 1,
+      "events": 0,
+      "event_scenarios": 0,
+      "query_reports": 1
+    },
+    "evidenceNodes": 0,
+    "capabilities": {
+      "total": 0,
+      "covered": 0
+    }
+  },
+  "items": [
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "aggregates=1 低于建议下限 15（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "aggregate_associations=0 低于建议下限 15（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "behaviors=1 低于建议下限 25（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "rules=1 低于建议下限 10（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "events=0 低于建议下限 8（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "event_scenarios=0 低于建议下限 4（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "query_reports=1 低于建议下限 10（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_RPT_TRIVIAL",
+      "message": "报表 QR-OPTIONS 单源对象且无聚合，近乎原始清单",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "reportId": "QR-RECON",
+  "commitmentId": "PO1",
+  "cutoff": "synthetic snapshot 1",
+  "status": "SYNTHETIC_EXECUTION_ONLY",
+  "metrics": {
+    "undelivered": "40",
+    "inspectionDifference": "0",
+    "invoiceLessCash": "500"
+  },
+  "contractualLiability": null,
+  "evidenceRefs": [
+    "synthetic:I1",
+    "synthetic:P1",
+    "synthetic:P2",
+    "synthetic:PO1",
+    "synthetic:R1",
+    "synthetic:R2",
+    "synthetic:V1"
+  ]
+}

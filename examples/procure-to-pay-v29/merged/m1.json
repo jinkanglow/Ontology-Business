@@ -1,0 +1,138 @@
+{
+  "model_type": "OBJECT",
+  "version": "2.1",
+  "domain": "Procure to pay",
+  "aggregates": [
+    {
+      "id": "OBJ-PO",
+      "name": "Purchase commitment",
+      "alias": "PO",
+      "description": "Purchase commitment is distinct from other transaction facts.",
+      "aggregateType": "AGGREGATE_ROOT",
+      "attributes": [
+        {
+          "name": "orderedQuantity",
+          "label": "orderedQuantity",
+          "type": "Integer"
+        },
+        {
+          "name": "unitPrice",
+          "label": "unitPrice",
+          "type": "Money"
+        },
+        {
+          "name": "recordedStatus",
+          "label": "recordedStatus",
+          "type": "String"
+        }
+      ],
+      "identityCriteria": "Source document identity; do not infer identity across records.",
+      "contextName": "Procure to pay",
+      "_evidence": "v2.7 procure-to-pay source packet"
+    },
+    {
+      "id": "OBJ-RECEIPT",
+      "name": "Goods receipt",
+      "alias": "RECEIPT",
+      "description": "Goods receipt is distinct from other transaction facts.",
+      "aggregateType": "AGGREGATE_ROOT",
+      "attributes": [
+        {
+          "name": "receivedQuantity",
+          "label": "receivedQuantity",
+          "type": "Integer"
+        }
+      ],
+      "identityCriteria": "Source document identity; do not infer identity across records.",
+      "contextName": "Procure to pay",
+      "_evidence": "v2.7 procure-to-pay source packet"
+    },
+    {
+      "id": "OBJ-INSPECTION",
+      "name": "Inspection result",
+      "alias": "INSPECTION",
+      "description": "Inspection result is distinct from other transaction facts.",
+      "aggregateType": "AGGREGATE_ROOT",
+      "attributes": [
+        {
+          "name": "acceptedQuantity",
+          "label": "acceptedQuantity",
+          "type": "Integer"
+        },
+        {
+          "name": "rejectedQuantity",
+          "label": "rejectedQuantity",
+          "type": "Integer"
+        }
+      ],
+      "identityCriteria": "Source document identity; do not infer identity across records.",
+      "contextName": "Procure to pay",
+      "_evidence": "v2.7 procure-to-pay source packet"
+    },
+    {
+      "id": "OBJ-INVOICE",
+      "name": "Supplier invoice",
+      "alias": "INVOICE",
+      "description": "Supplier invoice is distinct from other transaction facts.",
+      "aggregateType": "AGGREGATE_ROOT",
+      "attributes": [
+        {
+          "name": "invoiceAmount",
+          "label": "invoiceAmount",
+          "type": "Money"
+        }
+      ],
+      "identityCriteria": "Source document identity; do not infer identity across records.",
+      "contextName": "Procure to pay",
+      "_evidence": "v2.7 procure-to-pay source packet"
+    },
+    {
+      "id": "OBJ-PAYMENT",
+      "name": "Payment",
+      "alias": "PAYMENT",
+      "description": "Payment is distinct from other transaction facts.",
+      "aggregateType": "AGGREGATE_ROOT",
+      "attributes": [
+        {
+          "name": "cashAmount",
+          "label": "cashAmount",
+          "type": "Money"
+        }
+      ],
+      "identityCriteria": "Source document identity; do not infer identity across records.",
+      "contextName": "Procure to pay",
+      "_evidence": "v2.7 procure-to-pay source packet"
+    }
+  ],
+  "aggregate_associations": [
+    {
+      "id": "ASSOC-RECEIPT",
+      "sourceAggregate": "OBJ-RECEIPT",
+      "targetAggregate": "OBJ-PO",
+      "cardinality": "MANY_TO_ONE",
+      "description": "Proposed source document linkage; instance matching requires evidence."
+    },
+    {
+      "id": "ASSOC-INSPECTION",
+      "sourceAggregate": "OBJ-INSPECTION",
+      "targetAggregate": "OBJ-PO",
+      "cardinality": "MANY_TO_ONE",
+      "description": "Proposed source document linkage; instance matching requires evidence."
+    },
+    {
+      "id": "ASSOC-INVOICE",
+      "sourceAggregate": "OBJ-INVOICE",
+      "targetAggregate": "OBJ-PO",
+      "cardinality": "MANY_TO_ONE",
+      "description": "Proposed source document linkage; instance matching requires evidence."
+    },
+    {
+      "id": "ASSOC-PAYMENT",
+      "sourceAggregate": "OBJ-PAYMENT",
+      "targetAggregate": "OBJ-PO",
+      "cardinality": "MANY_TO_ONE",
+      "description": "Proposed source document linkage; instance matching requires evidence."
+    }
+  ],
+  "data_dictionaries": []
+}

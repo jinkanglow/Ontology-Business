@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-10 16:42:05",
+  "summary": {
+    "errors": 0,
+    "warnings": 1,
+    "nodes": 4,
+    "bytes": 4436915
+  },
+  "items": [
+    {
+      "level": "warn",
+      "code": "SMOKE_SCN",
+      "message": "没有场景数据，交互面板将为空",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    }
+  ]
+}

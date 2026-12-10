@@ -1,0 +1,64 @@
+model_type: EVENT
+version: '1.0'
+domain: Procure to pay
+events:
+- eventId: EVT-PO
+  eventName: Purchase commitment recorded
+  producerType: BEHAVIOR
+  producerBehaviorRef: BHV-PO
+  producerEntityRef: OBJ-PO
+  payload:
+  - name: orderedQuantity
+    type: Integer
+    sourceField: OBJ-PO.orderedQuantity
+  ordering: BEST_EFFORT
+  version: '1.0'
+  factMeaning: Recorded fact; not proof of contractual discharge.
+- eventId: EVT-RECEIPT
+  eventName: Goods receipt recorded
+  producerType: BEHAVIOR
+  producerBehaviorRef: BHV-RECEIPT
+  producerEntityRef: OBJ-RECEIPT
+  payload:
+  - name: receivedQuantity
+    type: Integer
+    sourceField: OBJ-RECEIPT.receivedQuantity
+  ordering: BEST_EFFORT
+  version: '1.0'
+  factMeaning: Recorded fact; not proof of contractual discharge.
+- eventId: EVT-INSPECTION
+  eventName: Inspection result recorded
+  producerType: BEHAVIOR
+  producerBehaviorRef: BHV-INSPECTION
+  producerEntityRef: OBJ-INSPECTION
+  payload:
+  - name: acceptedQuantity
+    type: Integer
+    sourceField: OBJ-INSPECTION.acceptedQuantity
+  ordering: BEST_EFFORT
+  version: '1.0'
+  factMeaning: Recorded fact; not proof of contractual discharge.
+- eventId: EVT-INVOICE
+  eventName: Supplier invoice recorded
+  producerType: BEHAVIOR
+  producerBehaviorRef: BHV-INVOICE
+  producerEntityRef: OBJ-INVOICE
+  payload:
+  - name: invoiceAmount
+    type: Money
+    sourceField: OBJ-INVOICE.invoiceAmount
+  ordering: BEST_EFFORT
+  version: '1.0'
+  factMeaning: Recorded fact; not proof of contractual discharge.
+- eventId: EVT-PAYMENT
+  eventName: Payment recorded
+  producerType: BEHAVIOR
+  producerBehaviorRef: BHV-PAYMENT
+  producerEntityRef: OBJ-PAYMENT
+  payload:
+  - name: cashAmount
+    type: Money
+    sourceField: OBJ-PAYMENT.cashAmount
+  ordering: BEST_EFFORT
+  version: '1.0'
+  factMeaning: Recorded fact; not proof of contractual discharge.

@@ -1,0 +1,4910 @@
+{
+  "meta": {
+    "title": "Procure to pay · 本体知识网络",
+    "domain": "Procure to pay",
+    "generatedAt": "2026-12-10 11:21:40",
+    "generator": "ontology_viewer.py",
+    "sourceFiles": [
+      "m1-object-model.yaml",
+      "m2-behavior-model.yaml",
+      "m3-rule-model.yaml",
+      "m4-scenario-model.yaml",
+      "m7-report-model.yaml",
+      "me-event-model.yaml"
+    ],
+    "counts": {
+      "aggregates": 5,
+      "associations": 4,
+      "dictionaries": 0,
+      "behaviors": 11,
+      "rules": 5,
+      "events": 5,
+      "scenarios": 4,
+      "reports": 6
+    }
+  },
+  "categories": [
+    {
+      "key": "object",
+      "name": "对象",
+      "color": "#3B6FE0"
+    },
+    {
+      "key": "behavior",
+      "name": "行为",
+      "color": "#E4573D"
+    },
+    {
+      "key": "rule",
+      "name": "规则",
+      "color": "#E8A33D"
+    },
+    {
+      "key": "event",
+      "name": "事件",
+      "color": "#8E5CD9"
+    },
+    {
+      "key": "scenario",
+      "name": "场景",
+      "color": "#17A673"
+    },
+    {
+      "key": "report",
+      "name": "报表",
+      "color": "#5B6472"
+    }
+  ],
+  "edgeTypes": [
+    {
+      "key": "assoc",
+      "name": "聚合关联",
+      "color": "#A8B7CE"
+    },
+    {
+      "key": "owner",
+      "name": "作用于对象",
+      "color": "#E4573D"
+    },
+    {
+      "key": "applies",
+      "name": "引用规则",
+      "color": "#E8A33D"
+    },
+    {
+      "key": "produces",
+      "name": "产生事件",
+      "color": "#8E5CD9"
+    },
+    {
+      "key": "consumes",
+      "name": "订阅事件",
+      "color": "#B995E6"
+    },
+    {
+      "key": "binds",
+      "name": "查询绑定",
+      "color": "#7FA6D9"
+    },
+    {
+      "key": "source",
+      "name": "数据来源",
+      "color": "#5B6472"
+    },
+    {
+      "key": "scope",
+      "name": "涉及对象",
+      "color": "#17A673"
+    },
+    {
+      "key": "step",
+      "name": "流程编排",
+      "color": "#17A673"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "OBJ-PO",
+      "name": "Purchase commitment",
+      "type": "object",
+      "category": 0,
+      "degree": 13,
+      "group": "",
+      "alias": "PO",
+      "summary": "Purchase commitment is distinct from other transaction facts.",
+      "missing": false
+    },
+    {
+      "id": "OBJ-RECEIPT",
+      "name": "Goods receipt",
+      "type": "object",
+      "category": 0,
+      "degree": 6,
+      "group": "",
+      "alias": "RECEIPT",
+      "summary": "Goods receipt is distinct from other transaction facts.",
+      "missing": false
+    },
+    {
+      "id": "OBJ-INSPECTION",
+      "name": "Inspection result",
+      "type": "object",
+      "category": 0,
+      "degree": 6,
+      "group": "",
+      "alias": "INSPECTION",
+      "summary": "Inspection result is distinct from other transaction facts.",
+      "missing": false
+    },
+    {
+      "id": "OBJ-INVOICE",
+      "name": "Supplier invoice",
+      "type": "object",
+      "category": 0,
+      "degree": 6,
+      "group": "",
+      "alias": "INVOICE",
+      "summary": "Supplier invoice is distinct from other transaction facts.",
+      "missing": false
+    },
+    {
+      "id": "OBJ-PAYMENT",
+      "name": "Payment",
+      "type": "object",
+      "category": 0,
+      "degree": 6,
+      "group": "",
+      "alias": "PAYMENT",
+      "summary": "Payment is distinct from other transaction facts.",
+      "missing": false
+    },
+    {
+      "id": "BHV-PO",
+      "name": "Record Purchase commitment",
+      "type": "behavior",
+      "category": 1,
+      "degree": 3,
+      "group": "命令",
+      "alias": "",
+      "summary": "Record the evidenced Purchase commitment without inferring other obligations.",
+      "missing": false
+    },
+    {
+      "id": "BHV-QUERY-PO",
+      "name": "Inspect Purchase commitment",
+      "type": "behavior",
+      "category": 1,
+      "degree": 2,
+      "group": "查询",
+      "alias": "",
+      "summary": "Retrieve the recorded Purchase commitment facts.",
+      "missing": false
+    },
+    {
+      "id": "BHV-RECEIPT",
+      "name": "Record Goods receipt",
+      "type": "behavior",
+      "category": 1,
+      "degree": 3,
+      "group": "命令",
+      "alias": "",
+      "summary": "Record the evidenced Goods receipt without inferring other obligations.",
+      "missing": false
+    },
+    {
+      "id": "BHV-QUERY-RECEIPT",
+      "name": "Inspect Goods receipt",
+      "type": "behavior",
+      "category": 1,
+      "degree": 2,
+      "group": "查询",
+      "alias": "",
+      "summary": "Retrieve the recorded Goods receipt facts.",
+      "missing": false
+    },
+    {
+      "id": "BHV-INSPECTION",
+      "name": "Record Inspection result",
+      "type": "behavior",
+      "category": 1,
+      "degree": 3,
+      "group": "命令",
+      "alias": "",
+      "summary": "Record the evidenced Inspection result without inferring other obligations.",
+      "missing": false
+    },
+    {
+      "id": "BHV-QUERY-INSPECTION",
+      "name": "Inspect Inspection result",
+      "type": "behavior",
+      "category": 1,
+      "degree": 2,
+      "group": "查询",
+      "alias": "",
+      "summary": "Retrieve the recorded Inspection result facts.",
+      "missing": false
+    },
+    {
+      "id": "BHV-INVOICE",
+      "name": "Record Supplier invoice",
+      "type": "behavior",
+      "category": 1,
+      "degree": 3,
+      "group": "命令",
+      "alias": "",
+      "summary": "Record the evidenced Supplier invoice without inferring other obligations.",
+      "missing": false
+    },
+    {
+      "id": "BHV-QUERY-INVOICE",
+      "name": "Inspect Supplier invoice",
+      "type": "behavior",
+      "category": 1,
+      "degree": 2,
+      "group": "查询",
+      "alias": "",
+      "summary": "Retrieve the recorded Supplier invoice facts.",
+      "missing": false
+    },
+    {
+      "id": "BHV-PAYMENT",
+      "name": "Record Payment",
+      "type": "behavior",
+      "category": 1,
+      "degree": 3,
+      "group": "命令",
+      "alias": "",
+      "summary": "Record the evidenced Payment without inferring other obligations.",
+      "missing": false
+    },
+    {
+      "id": "BHV-QUERY-PAYMENT",
+      "name": "Inspect Payment",
+      "type": "behavior",
+      "category": 1,
+      "degree": 2,
+      "group": "查询",
+      "alias": "",
+      "summary": "Retrieve the recorded Payment facts.",
+      "missing": false
+    },
+    {
+      "id": "BHV-QUERY-RECON",
+      "name": "Reconcile purchase facts",
+      "type": "behavior",
+      "category": 1,
+      "degree": 2,
+      "group": "查询",
+      "alias": "",
+      "summary": "Group each linked source by purchase commitment and cutoff before comparing totals; report missing links as unknown.",
+      "missing": false
+    },
+    {
+      "id": "RULE-PO",
+      "name": "Preserve Purchase commitment distinction",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "VALIDATION",
+      "alias": "",
+      "summary": "Proposed model constraint, not asserted company policy.",
+      "missing": false
+    },
+    {
+      "id": "RULE-RECEIPT",
+      "name": "Preserve Goods receipt distinction",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "VALIDATION",
+      "alias": "",
+      "summary": "Proposed model constraint, not asserted company policy.",
+      "missing": false
+    },
+    {
+      "id": "RULE-INSPECTION",
+      "name": "Preserve Inspection result distinction",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "VALIDATION",
+      "alias": "",
+      "summary": "Proposed model constraint, not asserted company policy.",
+      "missing": false
+    },
+    {
+      "id": "RULE-INVOICE",
+      "name": "Preserve Supplier invoice distinction",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "VALIDATION",
+      "alias": "",
+      "summary": "Proposed model constraint, not asserted company policy.",
+      "missing": false
+    },
+    {
+      "id": "RULE-PAYMENT",
+      "name": "Preserve Payment distinction",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "VALIDATION",
+      "alias": "",
+      "summary": "Proposed model constraint, not asserted company policy.",
+      "missing": false
+    },
+    {
+      "id": "EVT-PO",
+      "name": "Purchase commitment recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 5,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "EVT-RECEIPT",
+      "name": "Goods receipt recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 1,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "EVT-INSPECTION",
+      "name": "Inspection result recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 1,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "EVT-INVOICE",
+      "name": "Supplier invoice recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 1,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "EVT-PAYMENT",
+      "name": "Payment recorded",
+      "type": "event",
+      "category": 3,
+      "degree": 1,
+      "group": "BEST_EFFORT",
+      "alias": "",
+      "summary": "",
+      "missing": false
+    },
+    {
+      "id": "SCN-RECEIPT",
+      "name": "Trace RECEIPT",
+      "type": "scenario",
+      "category": 4,
+      "degree": 3,
+      "group": "端到端场景",
+      "alias": "",
+      "summary": "Proposed trace of recorded facts, not verified execution order.",
+      "missing": false
+    },
+    {
+      "id": "SCN-INSPECTION",
+      "name": "Trace INSPECTION",
+      "type": "scenario",
+      "category": 4,
+      "degree": 3,
+      "group": "端到端场景",
+      "alias": "",
+      "summary": "Proposed trace of recorded facts, not verified execution order.",
+      "missing": false
+    },
+    {
+      "id": "SCN-INVOICE",
+      "name": "Trace INVOICE",
+      "type": "scenario",
+      "category": 4,
+      "degree": 3,
+      "group": "端到端场景",
+      "alias": "",
+      "summary": "Proposed trace of recorded facts, not verified execution order.",
+      "missing": false
+    },
+    {
+      "id": "SCN-PAYMENT",
+      "name": "Trace PAYMENT",
+      "type": "scenario",
+      "category": 4,
+      "degree": 3,
+      "group": "端到端场景",
+      "alias": "",
+      "summary": "Proposed trace of recorded facts, not verified execution order.",
+      "missing": false
+    },
+    {
+      "id": "QR-PO",
+      "name": "Purchase commitment facts",
+      "type": "report",
+      "category": 5,
+      "degree": 2,
+      "group": "DETAIL_QUERY",
+      "alias": "PO",
+      "summary": "Inspect source facts without inferring payable or revenue.",
+      "missing": false
+    },
+    {
+      "id": "QR-RECEIPT",
+      "name": "Goods receipt facts",
+      "type": "report",
+      "category": 5,
+      "degree": 2,
+      "group": "DETAIL_QUERY",
+      "alias": "RECEIPT",
+      "summary": "Inspect source facts without inferring payable or revenue.",
+      "missing": false
+    },
+    {
+      "id": "QR-INSPECTION",
+      "name": "Inspection result facts",
+      "type": "report",
+      "category": 5,
+      "degree": 2,
+      "group": "DETAIL_QUERY",
+      "alias": "INSPECTION",
+      "summary": "Inspect source facts without inferring payable or revenue.",
+      "missing": false
+    },
+    {
+      "id": "QR-INVOICE",
+      "name": "Supplier invoice facts",
+      "type": "report",
+      "category": 5,
+      "degree": 2,
+      "group": "DETAIL_QUERY",
+      "alias": "INVOICE",
+      "summary": "Inspect source facts without inferring payable or revenue.",
+      "missing": false
+    },
+    {
+      "id": "QR-PAYMENT",
+      "name": "Payment facts",
+      "type": "report",
+      "category": 5,
+      "degree": 2,
+      "group": "DETAIL_QUERY",
+      "alias": "PAYMENT",
+      "summary": "Inspect source facts without inferring payable or revenue.",
+      "missing": false
+    },
+    {
+      "id": "QR-RECON",
+      "name": "Purchase reconciliation",
+      "type": "report",
+      "category": 5,
+      "degree": 6,
+      "group": "DETAIL_QUERY",
+      "alias": "RECON",
+      "summary": "Reconcile one purchase commitment with independently aggregated receipts, inspections, invoices and payments. Do not join raw one-to-many rows.",
+      "missing": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "OBJ-RECEIPT|OBJ-PO|assoc",
+      "source": "OBJ-RECEIPT",
+      "target": "OBJ-PO",
+      "type": "assoc",
+      "label": "关联",
+      "weight": 1
+    },
+    {
+      "id": "OBJ-INSPECTION|OBJ-PO|assoc",
+      "source": "OBJ-INSPECTION",
+      "target": "OBJ-PO",
+      "type": "assoc",
+      "label": "关联",
+      "weight": 1
+    },
+    {
+      "id": "OBJ-INVOICE|OBJ-PO|assoc",
+      "source": "OBJ-INVOICE",
+      "target": "OBJ-PO",
+      "type": "assoc",
+      "label": "关联",
+      "weight": 1
+    },
+    {
+      "id": "OBJ-PAYMENT|OBJ-PO|assoc",
+      "source": "OBJ-PAYMENT",
+      "target": "OBJ-PO",
+      "type": "assoc",
+      "label": "关联",
+      "weight": 1
+    },
+    {
+      "id": "BHV-PO|OBJ-PO|owner",
+      "source": "BHV-PO",
+      "target": "OBJ-PO",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-PO|RULE-PO|applies",
+      "source": "BHV-PO",
+      "target": "RULE-PO",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-PO|EVT-PO|produces",
+      "source": "BHV-PO",
+      "target": "EVT-PO",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-QUERY-PO|OBJ-PO|owner",
+      "source": "BHV-QUERY-PO",
+      "target": "OBJ-PO",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-QUERY-PO|QR-PO|binds",
+      "source": "BHV-QUERY-PO",
+      "target": "QR-PO",
+      "type": "binds",
+      "label": "查询绑定",
+      "weight": 2
+    },
+    {
+      "id": "BHV-RECEIPT|OBJ-RECEIPT|owner",
+      "source": "BHV-RECEIPT",
+      "target": "OBJ-RECEIPT",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-RECEIPT|RULE-RECEIPT|applies",
+      "source": "BHV-RECEIPT",
+      "target": "RULE-RECEIPT",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-RECEIPT|EVT-RECEIPT|produces",
+      "source": "BHV-RECEIPT",
+      "target": "EVT-RECEIPT",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-QUERY-RECEIPT|OBJ-RECEIPT|owner",
+      "source": "BHV-QUERY-RECEIPT",
+      "target": "OBJ-RECEIPT",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-QUERY-RECEIPT|QR-RECEIPT|binds",
+      "source": "BHV-QUERY-RECEIPT",
+      "target": "QR-RECEIPT",
+      "type": "binds",
+      "label": "查询绑定",
+      "weight": 2
+    },
+    {
+      "id": "BHV-INSPECTION|OBJ-INSPECTION|owner",
+      "source": "BHV-INSPECTION",
+      "target": "OBJ-INSPECTION",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-INSPECTION|RULE-INSPECTION|applies",
+      "source": "BHV-INSPECTION",
+      "target": "RULE-INSPECTION",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-INSPECTION|EVT-INSPECTION|produces",
+      "source": "BHV-INSPECTION",
+      "target": "EVT-INSPECTION",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-QUERY-INSPECTION|OBJ-INSPECTION|owner",
+      "source": "BHV-QUERY-INSPECTION",
+      "target": "OBJ-INSPECTION",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-QUERY-INSPECTION|QR-INSPECTION|binds",
+      "source": "BHV-QUERY-INSPECTION",
+      "target": "QR-INSPECTION",
+      "type": "binds",
+      "label": "查询绑定",
+      "weight": 2
+    },
+    {
+      "id": "BHV-INVOICE|OBJ-INVOICE|owner",
+      "source": "BHV-INVOICE",
+      "target": "OBJ-INVOICE",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-INVOICE|RULE-INVOICE|applies",
+      "source": "BHV-INVOICE",
+      "target": "RULE-INVOICE",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-INVOICE|EVT-INVOICE|produces",
+      "source": "BHV-INVOICE",
+      "target": "EVT-INVOICE",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-QUERY-INVOICE|OBJ-INVOICE|owner",
+      "source": "BHV-QUERY-INVOICE",
+      "target": "OBJ-INVOICE",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-QUERY-INVOICE|QR-INVOICE|binds",
+      "source": "BHV-QUERY-INVOICE",
+      "target": "QR-INVOICE",
+      "type": "binds",
+      "label": "查询绑定",
+      "weight": 2
+    },
+    {
+      "id": "BHV-PAYMENT|OBJ-PAYMENT|owner",
+      "source": "BHV-PAYMENT",
+      "target": "OBJ-PAYMENT",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-PAYMENT|RULE-PAYMENT|applies",
+      "source": "BHV-PAYMENT",
+      "target": "RULE-PAYMENT",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-PAYMENT|EVT-PAYMENT|produces",
+      "source": "BHV-PAYMENT",
+      "target": "EVT-PAYMENT",
+      "type": "produces",
+      "label": "产生事件",
+      "weight": 2
+    },
+    {
+      "id": "BHV-QUERY-PAYMENT|OBJ-PAYMENT|owner",
+      "source": "BHV-QUERY-PAYMENT",
+      "target": "OBJ-PAYMENT",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-QUERY-PAYMENT|QR-PAYMENT|binds",
+      "source": "BHV-QUERY-PAYMENT",
+      "target": "QR-PAYMENT",
+      "type": "binds",
+      "label": "查询绑定",
+      "weight": 2
+    },
+    {
+      "id": "BHV-QUERY-RECON|OBJ-PO|owner",
+      "source": "BHV-QUERY-RECON",
+      "target": "OBJ-PO",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-QUERY-RECON|QR-RECON|binds",
+      "source": "BHV-QUERY-RECON",
+      "target": "QR-RECON",
+      "type": "binds",
+      "label": "查询绑定",
+      "weight": 2
+    },
+    {
+      "id": "SCN-RECEIPT|OBJ-PO|scope",
+      "source": "SCN-RECEIPT",
+      "target": "OBJ-PO",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-RECEIPT|OBJ-RECEIPT|scope",
+      "source": "SCN-RECEIPT",
+      "target": "OBJ-RECEIPT",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-RECEIPT|EVT-PO|scope",
+      "source": "SCN-RECEIPT",
+      "target": "EVT-PO",
+      "type": "scope",
+      "label": "触发",
+      "weight": 1
+    },
+    {
+      "id": "SCN-INSPECTION|OBJ-PO|scope",
+      "source": "SCN-INSPECTION",
+      "target": "OBJ-PO",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-INSPECTION|OBJ-INSPECTION|scope",
+      "source": "SCN-INSPECTION",
+      "target": "OBJ-INSPECTION",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-INSPECTION|EVT-PO|scope",
+      "source": "SCN-INSPECTION",
+      "target": "EVT-PO",
+      "type": "scope",
+      "label": "触发",
+      "weight": 1
+    },
+    {
+      "id": "SCN-INVOICE|OBJ-PO|scope",
+      "source": "SCN-INVOICE",
+      "target": "OBJ-PO",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-INVOICE|OBJ-INVOICE|scope",
+      "source": "SCN-INVOICE",
+      "target": "OBJ-INVOICE",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-INVOICE|EVT-PO|scope",
+      "source": "SCN-INVOICE",
+      "target": "EVT-PO",
+      "type": "scope",
+      "label": "触发",
+      "weight": 1
+    },
+    {
+      "id": "SCN-PAYMENT|OBJ-PO|scope",
+      "source": "SCN-PAYMENT",
+      "target": "OBJ-PO",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-PAYMENT|OBJ-PAYMENT|scope",
+      "source": "SCN-PAYMENT",
+      "target": "OBJ-PAYMENT",
+      "type": "scope",
+      "label": "涉及",
+      "weight": 1
+    },
+    {
+      "id": "SCN-PAYMENT|EVT-PO|scope",
+      "source": "SCN-PAYMENT",
+      "target": "EVT-PO",
+      "type": "scope",
+      "label": "触发",
+      "weight": 1
+    },
+    {
+      "id": "QR-PO|OBJ-PO|source",
+      "source": "QR-PO",
+      "target": "OBJ-PO",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-RECEIPT|OBJ-RECEIPT|source",
+      "source": "QR-RECEIPT",
+      "target": "OBJ-RECEIPT",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-INSPECTION|OBJ-INSPECTION|source",
+      "source": "QR-INSPECTION",
+      "target": "OBJ-INSPECTION",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-INVOICE|OBJ-INVOICE|source",
+      "source": "QR-INVOICE",
+      "target": "OBJ-INVOICE",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-PAYMENT|OBJ-PAYMENT|source",
+      "source": "QR-PAYMENT",
+      "target": "OBJ-PAYMENT",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-RECON|OBJ-PO|source",
+      "source": "QR-RECON",
+      "target": "OBJ-PO",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-RECON|OBJ-RECEIPT|source",
+      "source": "QR-RECON",
+      "target": "OBJ-RECEIPT",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-RECON|OBJ-INSPECTION|source",
+      "source": "QR-RECON",
+      "target": "OBJ-INSPECTION",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-RECON|OBJ-INVOICE|source",
+      "source": "QR-RECON",
+      "target": "OBJ-INVOICE",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    },
+    {
+      "id": "QR-RECON|OBJ-PAYMENT|source",
+      "source": "QR-RECON",
+      "target": "OBJ-PAYMENT",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SCN-RECEIPT",
+      "name": "Trace RECEIPT",
+      "description": "Proposed trace of recorded facts, not verified execution order.",
+      "triggerEventId": "EVT-PO",
+      "triggerEventName": "Purchase commitment recorded",
+      "sourceObjectId": "OBJ-PO",
+      "sourceObjectName": "Purchase commitment",
+      "targets": [
+        {
+          "id": "OBJ-RECEIPT",
+          "name": "Goods receipt"
+        }
+      ],
+      "preconditions": [],
+      "postconditions": [],
+      "stats": {
+        "steps": 1,
+        "objects": 2,
+        "behaviors": 1,
+        "rules": 0,
+        "events": 1
+      },
+      "sequence": [
+        {
+          "index": "S1",
+          "stepType": "BEHAVIOR_CALL",
+          "typeName": "行为",
+          "refType": "behavior",
+          "refId": "BHV-RECEIPT",
+          "refName": "Record Goods receipt",
+          "objectId": "OBJ-RECEIPT",
+          "objectName": "Goods receipt",
+          "detail": "Record the evidenced Goods receipt without inferring other obligations.",
+          "refs": [
+            "BHV-RECEIPT",
+            "EVT-RECEIPT"
+          ],
+          "events": [
+            {
+              "id": "EVT-RECEIPT",
+              "name": "Goods receipt recorded",
+              "detail": ""
+            }
+          ],
+          "mergedSteps": [
+            "S2"
+          ],
+          "seqNo": "S01",
+          "sourceStepId": "S1"
+        }
+      ],
+      "focus": [
+        "BHV-RECEIPT",
+        "EVT-PO",
+        "EVT-RECEIPT",
+        "OBJ-PO",
+        "OBJ-RECEIPT",
+        "SCN-RECEIPT"
+      ]
+    },
+    {
+      "id": "SCN-INSPECTION",
+      "name": "Trace INSPECTION",
+      "description": "Proposed trace of recorded facts, not verified execution order.",
+      "triggerEventId": "EVT-PO",
+      "triggerEventName": "Purchase commitment recorded",
+      "sourceObjectId": "OBJ-PO",
+      "sourceObjectName": "Purchase commitment",
+      "targets": [
+        {
+          "id": "OBJ-INSPECTION",
+          "name": "Inspection result"
+        }
+      ],
+      "preconditions": [],
+      "postconditions": [],
+      "stats": {
+        "steps": 1,
+        "objects": 2,
+        "behaviors": 1,
+        "rules": 0,
+        "events": 1
+      },
+      "sequence": [
+        {
+          "index": "S1",
+          "stepType": "BEHAVIOR_CALL",
+          "typeName": "行为",
+          "refType": "behavior",
+          "refId": "BHV-INSPECTION",
+          "refName": "Record Inspection result",
+          "objectId": "OBJ-INSPECTION",
+          "objectName": "Inspection result",
+          "detail": "Record the evidenced Inspection result without inferring other obligations.",
+          "refs": [
+            "BHV-INSPECTION",
+            "EVT-INSPECTION"
+          ],
+          "events": [
+            {
+              "id": "EVT-INSPECTION",
+              "name": "Inspection result recorded",
+              "detail": ""
+            }
+          ],
+          "mergedSteps": [
+            "S2"
+          ],
+          "seqNo": "S01",
+          "sourceStepId": "S1"
+        }
+      ],
+      "focus": [
+        "BHV-INSPECTION",
+        "EVT-INSPECTION",
+        "EVT-PO",
+        "OBJ-INSPECTION",
+        "OBJ-PO",
+        "SCN-INSPECTION"
+      ]
+    },
+    {
+      "id": "SCN-INVOICE",
+      "name": "Trace INVOICE",
+      "description": "Proposed trace of recorded facts, not verified execution order.",
+      "triggerEventId": "EVT-PO",
+      "triggerEventName": "Purchase commitment recorded",
+      "sourceObjectId": "OBJ-PO",
+      "sourceObjectName": "Purchase commitment",
+      "targets": [
+        {
+          "id": "OBJ-INVOICE",
+          "name": "Supplier invoice"
+        }
+      ],
+      "preconditions": [],
+      "postconditions": [],
+      "stats": {
+        "steps": 1,
+        "objects": 2,
+        "behaviors": 1,
+        "rules": 0,
+        "events": 1
+      },
+      "sequence": [
+        {
+          "index": "S1",
+          "stepType": "BEHAVIOR_CALL",
+          "typeName": "行为",
+          "refType": "behavior",
+          "refId": "BHV-INVOICE",
+          "refName": "Record Supplier invoice",
+          "objectId": "OBJ-INVOICE",
+          "objectName": "Supplier invoice",
+          "detail": "Record the evidenced Supplier invoice without inferring other obligations.",
+          "refs": [
+            "BHV-INVOICE",
+            "EVT-INVOICE"
+          ],
+          "events": [
+            {
+              "id": "EVT-INVOICE",
+              "name": "Supplier invoice recorded",
+              "detail": ""
+            }
+          ],
+          "mergedSteps": [
+            "S2"
+          ],
+          "seqNo": "S01",
+          "sourceStepId": "S1"
+        }
+      ],
+      "focus": [
+        "BHV-INVOICE",
+        "EVT-INVOICE",
+        "EVT-PO",
+        "OBJ-INVOICE",
+        "OBJ-PO",
+        "SCN-INVOICE"
+      ]
+    },
+    {
+      "id": "SCN-PAYMENT",
+      "name": "Trace PAYMENT",
+      "description": "Proposed trace of recorded facts, not verified execution order.",
+      "triggerEventId": "EVT-PO",
+      "triggerEventName": "Purchase commitment recorded",
+      "sourceObjectId": "OBJ-PO",
+      "sourceObjectName": "Purchase commitment",
+      "targets": [
+        {
+          "id": "OBJ-PAYMENT",
+          "name": "Payment"
+        }
+      ],
+      "preconditions": [],
+      "postconditions": [],
+      "stats": {
+        "steps": 1,
+        "objects": 2,
+        "behaviors": 1,
+        "rules": 0,
+        "events": 1
+      },
+      "sequence": [
+        {
+          "index": "S1",
+          "stepType": "BEHAVIOR_CALL",
+          "typeName": "行为",
+          "refType": "behavior",
+          "refId": "BHV-PAYMENT",
+          "refName": "Record Payment",
+          "objectId": "OBJ-PAYMENT",
+          "objectName": "Payment",
+          "detail": "Record the evidenced Payment without inferring other obligations.",
+          "refs": [
+            "BHV-PAYMENT",
+            "EVT-PAYMENT"
+          ],
+          "events": [
+            {
+              "id": "EVT-PAYMENT",
+              "name": "Payment recorded",
+              "detail": ""
+            }
+          ],
+          "mergedSteps": [
+            "S2"
+          ],
+          "seqNo": "S01",
+          "sourceStepId": "S1"
+        }
+      ],
+      "focus": [
+        "BHV-PAYMENT",
+        "EVT-PAYMENT",
+        "EVT-PO",
+        "OBJ-PAYMENT",
+        "OBJ-PO",
+        "SCN-PAYMENT"
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "id": "QR-PO",
+      "name": "Purchase commitment facts",
+      "alias": "PO",
+      "objectType": "DETAIL_QUERY",
+      "description": "Inspect source facts without inferring payable or revenue.",
+      "behaviorId": "BHV-QUERY-PO",
+      "behaviorName": "Inspect Purchase commitment",
+      "sources": [
+        {
+          "id": "OBJ-PO",
+          "name": "Purchase commitment",
+          "alias": "s",
+          "primary": true
+        }
+      ],
+      "joins": [],
+      "parameters": [],
+      "conditions": [],
+      "groupBy": [],
+      "having": [],
+      "columns": [
+        {
+          "name": "orderedQuantity",
+          "label": "orderedQuantity",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "s.orderedQuantity",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "unitPrice",
+          "label": "unitPrice",
+          "dataType": "Money",
+          "agg": "NONE",
+          "formula": "s.unitPrice",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "recordedStatus",
+          "label": "recordedStatus",
+          "dataType": "String",
+          "agg": "NONE",
+          "formula": "s.recordedStatus",
+          "sortable": false,
+          "nullable": false
+        }
+      ],
+      "metrics": [
+        {
+          "key": "orderedQuantity",
+          "label": "orderedQuantity",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "s.orderedQuantity",
+          "mermaid": "graph TD\n  R0[\"报表 · Purchase commitment facts\"]\n  R0 --> M0[\"指标 · orderedQuantity\"]\n  M0 --> F0[\"s.orderedQuantity\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+        },
+        {
+          "key": "unitPrice",
+          "label": "unitPrice",
+          "dataType": "Money",
+          "agg": "NONE",
+          "formula": "s.unitPrice",
+          "mermaid": "graph TD\n  R0[\"报表 · Purchase commitment facts\"]\n  R0 --> M0[\"指标 · unitPrice\"]\n  M0 --> F0[\"s.unitPrice\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+        },
+        {
+          "key": "recordedStatus",
+          "label": "recordedStatus",
+          "dataType": "String",
+          "agg": "NONE",
+          "formula": "s.recordedStatus",
+          "mermaid": "graph TD\n  R0[\"报表 · Purchase commitment facts\"]\n  R0 --> M0[\"指标 · recordedStatus\"]\n  M0 --> F0[\"s.recordedStatus\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+        }
+      ],
+      "focus": [
+        "BHV-PO",
+        "BHV-QUERY-PO",
+        "BHV-QUERY-RECON",
+        "EVT-PO",
+        "OBJ-PO",
+        "QR-PO",
+        "RULE-PO"
+      ]
+    },
+    {
+      "id": "QR-RECEIPT",
+      "name": "Goods receipt facts",
+      "alias": "RECEIPT",
+      "objectType": "DETAIL_QUERY",
+      "description": "Inspect source facts without inferring payable or revenue.",
+      "behaviorId": "BHV-QUERY-RECEIPT",
+      "behaviorName": "Inspect Goods receipt",
+      "sources": [
+        {
+          "id": "OBJ-RECEIPT",
+          "name": "Goods receipt",
+          "alias": "s",
+          "primary": true
+        }
+      ],
+      "joins": [],
+      "parameters": [],
+      "conditions": [],
+      "groupBy": [],
+      "having": [],
+      "columns": [
+        {
+          "name": "receivedQuantity",
+          "label": "receivedQuantity",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "s.receivedQuantity",
+          "sortable": false,
+          "nullable": false
+        }
+      ],
+      "metrics": [
+        {
+          "key": "receivedQuantity",
+          "label": "receivedQuantity",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "s.receivedQuantity",
+          "mermaid": "graph TD\n  R0[\"报表 · Goods receipt facts\"]\n  R0 --> M0[\"指标 · receivedQuantity\"]\n  M0 --> F0[\"s.receivedQuantity\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+        }
+      ],
+      "focus": [
+        "BHV-QUERY-RECEIPT",
+        "BHV-RECEIPT",
+        "EVT-RECEIPT",
+        "OBJ-RECEIPT",
+        "QR-RECEIPT",
+        "RULE-RECEIPT"
+      ]
+    },
+    {
+      "id": "QR-INSPECTION",
+      "name": "Inspection result facts",
+      "alias": "INSPECTION",
+      "objectType": "DETAIL_QUERY",
+      "description": "Inspect source facts without inferring payable or revenue.",
+      "behaviorId": "BHV-QUERY-INSPECTION",
+      "behaviorName": "Inspect Inspection result",
+      "sources": [
+        {
+          "id": "OBJ-INSPECTION",
+          "name": "Inspection result",
+          "alias": "s",
+          "primary": true
+        }
+      ],
+      "joins": [],
+      "parameters": [],
+      "conditions": [],
+      "groupBy": [],
+      "having": [],
+      "columns": [
+        {
+          "name": "acceptedQuantity",
+          "label": "acceptedQuantity",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "s.acceptedQuantity",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "rejectedQuantity",
+          "label": "rejectedQuantity",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "s.rejectedQuantity",
+          "sortable": false,
+          "nullable": false
+        }
+      ],
+      "metrics": [
+        {
+          "key": "acceptedQuantity",
+          "label": "acceptedQuantity",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "s.acceptedQuantity",
+          "mermaid": "graph TD\n  R0[\"报表 · Inspection result facts\"]\n  R0 --> M0[\"指标 · acceptedQuantity\"]\n  M0 --> F0[\"s.acceptedQuantity\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+        },
+        {
+          "key": "rejectedQuantity",
+          "label": "rejectedQuantity",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "s.rejectedQuantity",
+          "mermaid": "graph TD\n  R0[\"报表 · Inspection result facts\"]\n  R0 --> M0[\"指标 · rejectedQuantity\"]\n  M0 --> F0[\"s.rejectedQuantity\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+        }
+      ],
+      "focus": [
+        "BHV-INSPECTION",
+        "BHV-QUERY-INSPECTION",
+        "EVT-INSPECTION",
+        "OBJ-INSPECTION",
+        "QR-INSPECTION",
+        "RULE-INSPECTION"
+      ]
+    },
+    {
+      "id": "QR-INVOICE",
+      "name": "Supplier invoice facts",
+      "alias": "INVOICE",
+      "objectType": "DETAIL_QUERY",
+      "description": "Inspect source facts without inferring payable or revenue.",
+      "behaviorId": "BHV-QUERY-INVOICE",
+      "behaviorName": "Inspect Supplier invoice",
+      "sources": [
+        {
+          "id": "OBJ-INVOICE",
+          "name": "Supplier invoice",
+          "alias": "s",
+          "primary": true
+        }
+      ],
+      "joins": [],
+      "parameters": [],
+      "conditions": [],
+      "groupBy": [],
+      "having": [],
+      "columns": [
+        {
+          "name": "invoiceAmount",
+          "label": "invoiceAmount",
+          "dataType": "Money",
+          "agg": "NONE",
+          "formula": "s.invoiceAmount",
+          "sortable": false,
+          "nullable": false
+        }
+      ],
+      "metrics": [
+        {
+          "key": "invoiceAmount",
+          "label": "invoiceAmount",
+          "dataType": "Money",
+          "agg": "NONE",
+          "formula": "s.invoiceAmount",
+          "mermaid": "graph TD\n  R0[\"报表 · Supplier invoice facts\"]\n  R0 --> M0[\"指标 · invoiceAmount\"]\n  M0 --> F0[\"s.invoiceAmount\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+        }
+      ],
+      "focus": [
+        "BHV-INVOICE",
+        "BHV-QUERY-INVOICE",
+        "EVT-INVOICE",
+        "OBJ-INVOICE",
+        "QR-INVOICE",
+        "RULE-INVOICE"
+      ]
+    },
+    {
+      "id": "QR-PAYMENT",
+      "name": "Payment facts",
+      "alias": "PAYMENT",
+      "objectType": "DETAIL_QUERY",
+      "description": "Inspect source facts without inferring payable or revenue.",
+      "behaviorId": "BHV-QUERY-PAYMENT",
+      "behaviorName": "Inspect Payment",
+      "sources": [
+        {
+          "id": "OBJ-PAYMENT",
+          "name": "Payment",
+          "alias": "s",
+          "primary": true
+        }
+      ],
+      "joins": [],
+      "parameters": [],
+      "conditions": [],
+      "groupBy": [],
+      "having": [],
+      "columns": [
+        {
+          "name": "cashAmount",
+          "label": "cashAmount",
+          "dataType": "Money",
+          "agg": "NONE",
+          "formula": "s.cashAmount",
+          "sortable": false,
+          "nullable": false
+        }
+      ],
+      "metrics": [
+        {
+          "key": "cashAmount",
+          "label": "cashAmount",
+          "dataType": "Money",
+          "agg": "NONE",
+          "formula": "s.cashAmount",
+          "mermaid": "graph TD\n  R0[\"报表 · Payment facts\"]\n  R0 --> M0[\"指标 · cashAmount\"]\n  M0 --> F0[\"s.cashAmount\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+        }
+      ],
+      "focus": [
+        "BHV-PAYMENT",
+        "BHV-QUERY-PAYMENT",
+        "EVT-PAYMENT",
+        "OBJ-PAYMENT",
+        "QR-PAYMENT",
+        "RULE-PAYMENT"
+      ]
+    },
+    {
+      "id": "QR-RECON",
+      "name": "Purchase reconciliation",
+      "alias": "RECON",
+      "objectType": "DETAIL_QUERY",
+      "description": "Reconcile one purchase commitment with independently aggregated receipts, inspections, invoices and payments. Do not join raw one-to-many rows.",
+      "behaviorId": "BHV-QUERY-RECON",
+      "behaviorName": "Reconcile purchase facts",
+      "sources": [
+        {
+          "id": "OBJ-PO",
+          "name": "Purchase commitment",
+          "alias": "p",
+          "primary": true
+        },
+        {
+          "id": "OBJ-RECEIPT",
+          "name": "Goods receipt",
+          "alias": "r",
+          "primary": false
+        },
+        {
+          "id": "OBJ-INSPECTION",
+          "name": "Inspection result",
+          "alias": "i",
+          "primary": false
+        },
+        {
+          "id": "OBJ-INVOICE",
+          "name": "Supplier invoice",
+          "alias": "v",
+          "primary": false
+        },
+        {
+          "id": "OBJ-PAYMENT",
+          "name": "Payment",
+          "alias": "c",
+          "primary": false
+        }
+      ],
+      "joins": [],
+      "parameters": [],
+      "conditions": [],
+      "groupBy": [],
+      "having": [],
+      "columns": [
+        {
+          "name": "undelivered",
+          "label": "undelivered",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "p.orderedQuantity - SUM(r.receivedQuantity)",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "inspectionDifference",
+          "label": "inspectionDifference",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "SUM(r.receivedQuantity) - SUM(i.acceptedQuantity) - SUM(i.rejectedQuantity)",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "invoiceLessCash",
+          "label": "invoiceLessCash",
+          "dataType": "Money",
+          "agg": "NONE",
+          "formula": "SUM(v.invoiceAmount) - SUM(c.cashAmount)",
+          "sortable": false,
+          "nullable": false
+        }
+      ],
+      "metrics": [
+        {
+          "key": "undelivered",
+          "label": "undelivered",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "p.orderedQuantity - SUM(r.receivedQuantity)",
+          "mermaid": "graph TD\n  R0[\"报表 · Purchase reconciliation\"]\n  R0 --> M0[\"指标 · undelivered\"]\n  M0 --> F0[\"p.orderedQuantity\"]\n  F0 --> O0[\"来源 · p\"]\n  M0 --> F1[\"r.receivedQuantity\"]\n  F1 --> O1[\"来源 · r\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+        },
+        {
+          "key": "inspectionDifference",
+          "label": "inspectionDifference",
+          "dataType": "Integer",
+          "agg": "NONE",
+          "formula": "SUM(r.receivedQuantity) - SUM(i.acceptedQuantity) - SUM(i.rejectedQuantity)",
+          "mermaid": "graph TD\n  R0[\"报表 · Purchase reconciliation\"]\n  R0 --> M0[\"指标 · inspectionDifference\"]\n  M0 --> F0[\"r.receivedQuantity\"]\n  F0 --> O0[\"来源 · r\"]\n  M0 --> F1[\"i.acceptedQuantity\"]\n  F1 --> O1[\"来源 · i\"]\n  M0 --> F2[\"i.rejectedQuantity\"]\n  F2 --> O2[\"来源 · i\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob\n  class F2 fd\n  class O2 ob"
+        },
+        {
+          "key": "invoiceLessCash",
+          "label": "invoiceLessCash",
+          "dataType": "Money",
+          "agg": "NONE",
+          "formula": "SUM(v.invoiceAmount) - SUM(c.cashAmount)",
+          "mermaid": "graph TD\n  R0[\"报表 · Purchase reconciliation\"]\n  R0 --> M0[\"指标 · invoiceLessCash\"]\n  M0 --> F0[\"v.invoiceAmount\"]\n  F0 --> O0[\"来源 · v\"]\n  M0 --> F1[\"c.cashAmount\"]\n  F1 --> O1[\"来源 · c\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+        }
+      ],
+      "focus": [
+        "BHV-INSPECTION",
+        "BHV-INVOICE",
+        "BHV-PAYMENT",
+        "BHV-PO",
+        "BHV-QUERY-INSPECTION",
+        "BHV-QUERY-INVOICE",
+        "BHV-QUERY-PAYMENT",
+        "BHV-QUERY-PO",
+        "BHV-QUERY-RECEIPT",
+        "BHV-QUERY-RECON",
+        "BHV-RECEIPT",
+        "EVT-INSPECTION",
+        "EVT-INVOICE",
+        "EVT-PAYMENT",
+        "EVT-PO",
+        "EVT-RECEIPT",
+        "OBJ-INSPECTION",
+        "OBJ-INVOICE",
+        "OBJ-PAYMENT",
+        "OBJ-PO",
+        "OBJ-RECEIPT",
+        "QR-RECON",
+        "RULE-INSPECTION",
+        "RULE-INVOICE",
+        "RULE-PAYMENT",
+        "RULE-PO",
+        "RULE-RECEIPT"
+      ]
+    }
+  ],
+  "panels": {
+    "OBJ-PO": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Purchase commitment",
+      "subtitle": "OBJ-PO",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-PO"
+            ],
+            [
+              "别名",
+              "PO"
+            ],
+            [
+              "说明",
+              "Purchase commitment is distinct from other transaction facts."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "13"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（3）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "orderedQuantity",
+              "orderedQuantity",
+              "Integer",
+              "",
+              "",
+              ""
+            ],
+            [
+              "unitPrice",
+              "unitPrice",
+              "Money",
+              "",
+              "",
+              ""
+            ],
+            [
+              "recordedStatus",
+              "recordedStatus",
+              "String",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（4）",
+          "items": [
+            "← Goods receipt（MANY_TO_ONE，Proposed source document linkage; instance matching requires evidence.）",
+            "← Inspection result（MANY_TO_ONE，Proposed source document linkage; instance matching requires evidence.）",
+            "← Supplier invoice（MANY_TO_ONE，Proposed source document linkage; instance matching requires evidence.）",
+            "← Payment（MANY_TO_ONE，Proposed source document linkage; instance matching requires evidence.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（3）",
+          "items": [
+            "BHV-PO Record Purchase commitment",
+            "BHV-QUERY-PO Inspect Purchase commitment",
+            "BHV-QUERY-RECON Reconcile purchase facts"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（4）",
+          "items": [
+            "SCN-RECEIPT Trace RECEIPT",
+            "SCN-INSPECTION Trace INSPECTION",
+            "SCN-INVOICE Trace INVOICE",
+            "SCN-PAYMENT Trace PAYMENT"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（2）",
+          "items": [
+            "QR-PO Purchase commitment facts",
+            "QR-RECON Purchase reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Source document identity; do not infer identity across records."
+            ],
+            [
+              "contextName",
+              "Procure to pay"
+            ]
+          ]
+        }
+      ]
+    },
+    "OBJ-RECEIPT": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Goods receipt",
+      "subtitle": "OBJ-RECEIPT",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-RECEIPT"
+            ],
+            [
+              "别名",
+              "RECEIPT"
+            ],
+            [
+              "说明",
+              "Goods receipt is distinct from other transaction facts."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "6"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（1）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "receivedQuantity",
+              "receivedQuantity",
+              "Integer",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（1）",
+          "items": [
+            "→ Purchase commitment（MANY_TO_ONE，Proposed source document linkage; instance matching requires evidence.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（2）",
+          "items": [
+            "BHV-RECEIPT Record Goods receipt",
+            "BHV-QUERY-RECEIPT Inspect Goods receipt"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-RECEIPT Trace RECEIPT"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（2）",
+          "items": [
+            "QR-RECEIPT Goods receipt facts",
+            "QR-RECON Purchase reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Source document identity; do not infer identity across records."
+            ],
+            [
+              "contextName",
+              "Procure to pay"
+            ]
+          ]
+        }
+      ]
+    },
+    "OBJ-INSPECTION": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Inspection result",
+      "subtitle": "OBJ-INSPECTION",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-INSPECTION"
+            ],
+            [
+              "别名",
+              "INSPECTION"
+            ],
+            [
+              "说明",
+              "Inspection result is distinct from other transaction facts."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "6"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（2）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "acceptedQuantity",
+              "acceptedQuantity",
+              "Integer",
+              "",
+              "",
+              ""
+            ],
+            [
+              "rejectedQuantity",
+              "rejectedQuantity",
+              "Integer",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（1）",
+          "items": [
+            "→ Purchase commitment（MANY_TO_ONE，Proposed source document linkage; instance matching requires evidence.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（2）",
+          "items": [
+            "BHV-INSPECTION Record Inspection result",
+            "BHV-QUERY-INSPECTION Inspect Inspection result"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-INSPECTION Trace INSPECTION"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（2）",
+          "items": [
+            "QR-INSPECTION Inspection result facts",
+            "QR-RECON Purchase reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Source document identity; do not infer identity across records."
+            ],
+            [
+              "contextName",
+              "Procure to pay"
+            ]
+          ]
+        }
+      ]
+    },
+    "OBJ-INVOICE": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Supplier invoice",
+      "subtitle": "OBJ-INVOICE",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-INVOICE"
+            ],
+            [
+              "别名",
+              "INVOICE"
+            ],
+            [
+              "说明",
+              "Supplier invoice is distinct from other transaction facts."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "6"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（1）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "invoiceAmount",
+              "invoiceAmount",
+              "Money",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（1）",
+          "items": [
+            "→ Purchase commitment（MANY_TO_ONE，Proposed source document linkage; instance matching requires evidence.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（2）",
+          "items": [
+            "BHV-INVOICE Record Supplier invoice",
+            "BHV-QUERY-INVOICE Inspect Supplier invoice"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-INVOICE Trace INVOICE"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（2）",
+          "items": [
+            "QR-INVOICE Supplier invoice facts",
+            "QR-RECON Purchase reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Source document identity; do not infer identity across records."
+            ],
+            [
+              "contextName",
+              "Procure to pay"
+            ]
+          ]
+        }
+      ]
+    },
+    "OBJ-PAYMENT": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Payment",
+      "subtitle": "OBJ-PAYMENT",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-PAYMENT"
+            ],
+            [
+              "别名",
+              "PAYMENT"
+            ],
+            [
+              "说明",
+              "Payment is distinct from other transaction facts."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "6"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（1）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "cashAmount",
+              "cashAmount",
+              "Money",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "聚合关联（1）",
+          "items": [
+            "→ Purchase commitment（MANY_TO_ONE，Proposed source document linkage; instance matching requires evidence.）"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（2）",
+          "items": [
+            "BHV-PAYMENT Record Payment",
+            "BHV-QUERY-PAYMENT Inspect Payment"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-PAYMENT Trace PAYMENT"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（2）",
+          "items": [
+            "QR-PAYMENT Payment facts",
+            "QR-RECON Purchase reconciliation"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Source document identity; do not infer identity across records."
+            ],
+            [
+              "contextName",
+              "Procure to pay"
+            ]
+          ]
+        }
+      ]
+    },
+    "BHV-PO": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Purchase commitment",
+      "subtitle": "BHV-PO",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-PO"
+            ],
+            [
+              "所属对象",
+              "OBJ-PO Purchase commitment"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Record the evidenced Purchase commitment without inferring other obligations."
+        },
+        {
+          "type": "list",
+          "title": "引用规则（1）",
+          "items": [
+            "RULE-PO Preserve Purchase commitment distinction"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-PO Purchase commitment recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-QUERY-PO": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Inspect Purchase commitment",
+      "subtitle": "BHV-QUERY-PO",
+      "chips": [
+        {
+          "label": "QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "USER_ACTION",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-QUERY-PO"
+            ],
+            [
+              "所属对象",
+              "OBJ-PO Purchase commitment"
+            ],
+            [
+              "行为类型",
+              "QUERY"
+            ],
+            [
+              "触发方式",
+              "USER_ACTION"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Retrieve the recorded Purchase commitment facts."
+        },
+        {
+          "type": "kv",
+          "title": "绑定报表",
+          "rows": [
+            [
+              "报表",
+              "QR-PO Purchase commitment facts"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ]
+          ]
+        }
+      ]
+    },
+    "BHV-RECEIPT": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Goods receipt",
+      "subtitle": "BHV-RECEIPT",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-RECEIPT"
+            ],
+            [
+              "所属对象",
+              "OBJ-RECEIPT Goods receipt"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "Trace RECEIPT"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Record the evidenced Goods receipt without inferring other obligations."
+        },
+        {
+          "type": "list",
+          "title": "引用规则（1）",
+          "items": [
+            "RULE-RECEIPT Preserve Goods receipt distinction"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-RECEIPT Goods receipt recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-QUERY-RECEIPT": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Inspect Goods receipt",
+      "subtitle": "BHV-QUERY-RECEIPT",
+      "chips": [
+        {
+          "label": "QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "USER_ACTION",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-QUERY-RECEIPT"
+            ],
+            [
+              "所属对象",
+              "OBJ-RECEIPT Goods receipt"
+            ],
+            [
+              "行为类型",
+              "QUERY"
+            ],
+            [
+              "触发方式",
+              "USER_ACTION"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Retrieve the recorded Goods receipt facts."
+        },
+        {
+          "type": "kv",
+          "title": "绑定报表",
+          "rows": [
+            [
+              "报表",
+              "QR-RECEIPT Goods receipt facts"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ]
+          ]
+        }
+      ]
+    },
+    "BHV-INSPECTION": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Inspection result",
+      "subtitle": "BHV-INSPECTION",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-INSPECTION"
+            ],
+            [
+              "所属对象",
+              "OBJ-INSPECTION Inspection result"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "Trace INSPECTION"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Record the evidenced Inspection result without inferring other obligations."
+        },
+        {
+          "type": "list",
+          "title": "引用规则（1）",
+          "items": [
+            "RULE-INSPECTION Preserve Inspection result distinction"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-INSPECTION Inspection result recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-QUERY-INSPECTION": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Inspect Inspection result",
+      "subtitle": "BHV-QUERY-INSPECTION",
+      "chips": [
+        {
+          "label": "QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "USER_ACTION",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-QUERY-INSPECTION"
+            ],
+            [
+              "所属对象",
+              "OBJ-INSPECTION Inspection result"
+            ],
+            [
+              "行为类型",
+              "QUERY"
+            ],
+            [
+              "触发方式",
+              "USER_ACTION"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Retrieve the recorded Inspection result facts."
+        },
+        {
+          "type": "kv",
+          "title": "绑定报表",
+          "rows": [
+            [
+              "报表",
+              "QR-INSPECTION Inspection result facts"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ]
+          ]
+        }
+      ]
+    },
+    "BHV-INVOICE": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Supplier invoice",
+      "subtitle": "BHV-INVOICE",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-INVOICE"
+            ],
+            [
+              "所属对象",
+              "OBJ-INVOICE Supplier invoice"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "Trace INVOICE"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Record the evidenced Supplier invoice without inferring other obligations."
+        },
+        {
+          "type": "list",
+          "title": "引用规则（1）",
+          "items": [
+            "RULE-INVOICE Preserve Supplier invoice distinction"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-INVOICE Supplier invoice recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-QUERY-INVOICE": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Inspect Supplier invoice",
+      "subtitle": "BHV-QUERY-INVOICE",
+      "chips": [
+        {
+          "label": "QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "USER_ACTION",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-QUERY-INVOICE"
+            ],
+            [
+              "所属对象",
+              "OBJ-INVOICE Supplier invoice"
+            ],
+            [
+              "行为类型",
+              "QUERY"
+            ],
+            [
+              "触发方式",
+              "USER_ACTION"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Retrieve the recorded Supplier invoice facts."
+        },
+        {
+          "type": "kv",
+          "title": "绑定报表",
+          "rows": [
+            [
+              "报表",
+              "QR-INVOICE Supplier invoice facts"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ]
+          ]
+        }
+      ]
+    },
+    "BHV-PAYMENT": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Record Payment",
+      "subtitle": "BHV-PAYMENT",
+      "chips": [
+        {
+          "label": "COMMAND",
+          "kind": "stage"
+        },
+        {
+          "label": "EXTERNAL",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-PAYMENT"
+            ],
+            [
+              "所属对象",
+              "OBJ-PAYMENT Payment"
+            ],
+            [
+              "行为类型",
+              "COMMAND"
+            ],
+            [
+              "触发方式",
+              "EXTERNAL"
+            ],
+            [
+              "所属场景",
+              "Trace PAYMENT"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Record the evidenced Payment without inferring other obligations."
+        },
+        {
+          "type": "list",
+          "title": "引用规则（1）",
+          "items": [
+            "RULE-PAYMENT Preserve Payment distinction"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "产生事件（1）",
+          "items": [
+            "EVT-PAYMENT Payment recorded"
+          ]
+        }
+      ]
+    },
+    "BHV-QUERY-PAYMENT": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Inspect Payment",
+      "subtitle": "BHV-QUERY-PAYMENT",
+      "chips": [
+        {
+          "label": "QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "USER_ACTION",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-QUERY-PAYMENT"
+            ],
+            [
+              "所属对象",
+              "OBJ-PAYMENT Payment"
+            ],
+            [
+              "行为类型",
+              "QUERY"
+            ],
+            [
+              "触发方式",
+              "USER_ACTION"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Retrieve the recorded Payment facts."
+        },
+        {
+          "type": "kv",
+          "title": "绑定报表",
+          "rows": [
+            [
+              "报表",
+              "QR-PAYMENT Payment facts"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ]
+          ]
+        }
+      ]
+    },
+    "BHV-QUERY-RECON": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Reconcile purchase facts",
+      "subtitle": "BHV-QUERY-RECON",
+      "chips": [
+        {
+          "label": "QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "USER_ACTION",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-QUERY-RECON"
+            ],
+            [
+              "所属对象",
+              "OBJ-PO Purchase commitment"
+            ],
+            [
+              "行为类型",
+              "QUERY"
+            ],
+            [
+              "触发方式",
+              "USER_ACTION"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Group each linked source by purchase commitment and cutoff before comparing totals; report missing links as unknown."
+        },
+        {
+          "type": "kv",
+          "title": "绑定报表",
+          "rows": [
+            [
+              "报表",
+              "QR-RECON Purchase reconciliation"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ]
+          ]
+        }
+      ]
+    },
+    "RULE-PO": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Preserve Purchase commitment distinction",
+      "subtitle": "RULE-PO",
+      "chips": [
+        {
+          "label": "VALIDATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-PO"
+            ],
+            [
+              "规则类型",
+              "VALIDATION"
+            ],
+            [
+              "输出类型",
+              "Boolean"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Proposed model constraint, not asserted company policy."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "orderedQuantity is present"
+        },
+        {
+          "type": "table",
+          "title": "输入参数（1）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "orderedQuantity",
+              "Integer",
+              "OBJ-PO.orderedQuantity",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-PO Record Purchase commitment"
+          ]
+        }
+      ]
+    },
+    "RULE-RECEIPT": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Preserve Goods receipt distinction",
+      "subtitle": "RULE-RECEIPT",
+      "chips": [
+        {
+          "label": "VALIDATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-RECEIPT"
+            ],
+            [
+              "规则类型",
+              "VALIDATION"
+            ],
+            [
+              "输出类型",
+              "Boolean"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Proposed model constraint, not asserted company policy."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "receivedQuantity is present"
+        },
+        {
+          "type": "table",
+          "title": "输入参数（1）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "receivedQuantity",
+              "Integer",
+              "OBJ-RECEIPT.receivedQuantity",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-RECEIPT Record Goods receipt"
+          ]
+        }
+      ]
+    },
+    "RULE-INSPECTION": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Preserve Inspection result distinction",
+      "subtitle": "RULE-INSPECTION",
+      "chips": [
+        {
+          "label": "VALIDATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-INSPECTION"
+            ],
+            [
+              "规则类型",
+              "VALIDATION"
+            ],
+            [
+              "输出类型",
+              "Boolean"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Proposed model constraint, not asserted company policy."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "acceptedQuantity is present"
+        },
+        {
+          "type": "table",
+          "title": "输入参数（1）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "acceptedQuantity",
+              "Integer",
+              "OBJ-INSPECTION.acceptedQuantity",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-INSPECTION Record Inspection result"
+          ]
+        }
+      ]
+    },
+    "RULE-INVOICE": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Preserve Supplier invoice distinction",
+      "subtitle": "RULE-INVOICE",
+      "chips": [
+        {
+          "label": "VALIDATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-INVOICE"
+            ],
+            [
+              "规则类型",
+              "VALIDATION"
+            ],
+            [
+              "输出类型",
+              "Boolean"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Proposed model constraint, not asserted company policy."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "invoiceAmount is present"
+        },
+        {
+          "type": "table",
+          "title": "输入参数（1）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "invoiceAmount",
+              "Money",
+              "OBJ-INVOICE.invoiceAmount",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-INVOICE Record Supplier invoice"
+          ]
+        }
+      ]
+    },
+    "RULE-PAYMENT": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Preserve Payment distinction",
+      "subtitle": "RULE-PAYMENT",
+      "chips": [
+        {
+          "label": "VALIDATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-PAYMENT"
+            ],
+            [
+              "规则类型",
+              "VALIDATION"
+            ],
+            [
+              "输出类型",
+              "Boolean"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Proposed model constraint, not asserted company policy."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "cashAmount is present"
+        },
+        {
+          "type": "table",
+          "title": "输入参数（1）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "cashAmount",
+              "Money",
+              "OBJ-PAYMENT.cashAmount",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-PAYMENT Record Payment"
+          ]
+        }
+      ]
+    },
+    "EVT-PO": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Purchase commitment recorded",
+      "subtitle": "EVT-PO",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-PO"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-PO Record Purchase commitment"
+            ],
+            [
+              "所属对象",
+              "OBJ-PO Purchase commitment"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（1）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "orderedQuantity",
+              "Integer",
+              "",
+              "OBJ-PO.orderedQuantity",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Recorded fact; not proof of contractual discharge."
+            ]
+          ]
+        }
+      ]
+    },
+    "EVT-RECEIPT": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Goods receipt recorded",
+      "subtitle": "EVT-RECEIPT",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-RECEIPT"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-RECEIPT Record Goods receipt"
+            ],
+            [
+              "所属对象",
+              "OBJ-RECEIPT Goods receipt"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（1）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "receivedQuantity",
+              "Integer",
+              "",
+              "OBJ-RECEIPT.receivedQuantity",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-RECEIPT Trace RECEIPT"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Recorded fact; not proof of contractual discharge."
+            ]
+          ]
+        }
+      ]
+    },
+    "EVT-INSPECTION": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Inspection result recorded",
+      "subtitle": "EVT-INSPECTION",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-INSPECTION"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-INSPECTION Record Inspection result"
+            ],
+            [
+              "所属对象",
+              "OBJ-INSPECTION Inspection result"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（1）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "acceptedQuantity",
+              "Integer",
+              "",
+              "OBJ-INSPECTION.acceptedQuantity",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-INSPECTION Trace INSPECTION"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Recorded fact; not proof of contractual discharge."
+            ]
+          ]
+        }
+      ]
+    },
+    "EVT-INVOICE": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Supplier invoice recorded",
+      "subtitle": "EVT-INVOICE",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-INVOICE"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-INVOICE Record Supplier invoice"
+            ],
+            [
+              "所属对象",
+              "OBJ-INVOICE Supplier invoice"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（1）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "invoiceAmount",
+              "Money",
+              "",
+              "OBJ-INVOICE.invoiceAmount",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-INVOICE Trace INVOICE"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Recorded fact; not proof of contractual discharge."
+            ]
+          ]
+        }
+      ]
+    },
+    "EVT-PAYMENT": {
+      "kind": "event",
+      "badge": "事件",
+      "title": "Payment recorded",
+      "subtitle": "EVT-PAYMENT",
+      "chips": [
+        {
+          "label": "BEST_EFFORT",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "事件 ID",
+              "EVT-PAYMENT"
+            ],
+            [
+              "产生者类型",
+              "BEHAVIOR"
+            ],
+            [
+              "产生行为",
+              "BHV-PAYMENT Record Payment"
+            ],
+            [
+              "所属对象",
+              "OBJ-PAYMENT Payment"
+            ],
+            [
+              "顺序保证",
+              "BEST_EFFORT"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "—"
+        },
+        {
+          "type": "text",
+          "title": "触发条件",
+          "text": "—"
+        },
+        {
+          "type": "table",
+          "title": "消息载荷（1）",
+          "head": [
+            "字段",
+            "类型",
+            "必填",
+            "来源字段",
+            "说明"
+          ],
+          "rows": [
+            [
+              "cashAmount",
+              "Money",
+              "",
+              "OBJ-PAYMENT.cashAmount",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "参与场景（1）",
+          "items": [
+            "SCN-PAYMENT Trace PAYMENT"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "factMeaning",
+              "Recorded fact; not proof of contractual discharge."
+            ]
+          ]
+        }
+      ]
+    },
+    "SCN-RECEIPT": {
+      "kind": "scenario",
+      "badge": "场景",
+      "title": "Trace RECEIPT",
+      "subtitle": "SCN-RECEIPT",
+      "chips": [
+        {
+          "label": "1 个阶段",
+          "kind": "stage"
+        },
+        {
+          "label": "端到端",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "场景概览",
+          "rows": [
+            [
+              "场景 ID",
+              "SCN-RECEIPT"
+            ],
+            [
+              "触发事件",
+              "EVT-PO Purchase commitment recorded"
+            ],
+            [
+              "源对象",
+              "Purchase commitment"
+            ],
+            [
+              "目标对象",
+              "Goods receipt"
+            ],
+            [
+              "步骤数",
+              "1"
+            ],
+            [
+              "覆盖行为 / 规则 / 事件",
+              "1 / 0 / 1"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "业务目标",
+          "text": "Proposed trace of recorded facts, not verified execution order."
+        },
+        {
+          "type": "steps",
+          "title": "流程阶段（每一步即一个阶段）",
+          "items": [
+            {
+              "index": "S1",
+              "stepType": "BEHAVIOR_CALL",
+              "typeName": "行为",
+              "refType": "behavior",
+              "refId": "BHV-RECEIPT",
+              "refName": "Record Goods receipt",
+              "objectId": "OBJ-RECEIPT",
+              "objectName": "Goods receipt",
+              "detail": "Record the evidenced Goods receipt without inferring other obligations.",
+              "refs": [
+                "BHV-RECEIPT",
+                "EVT-RECEIPT"
+              ],
+              "events": [
+                {
+                  "id": "EVT-RECEIPT",
+                  "name": "Goods receipt recorded",
+                  "detail": ""
+                }
+              ],
+              "mergedSteps": [
+                "S2"
+              ],
+              "seqNo": "S01",
+              "sourceStepId": "S1"
+            }
+          ]
+        }
+      ]
+    },
+    "SCN-INSPECTION": {
+      "kind": "scenario",
+      "badge": "场景",
+      "title": "Trace INSPECTION",
+      "subtitle": "SCN-INSPECTION",
+      "chips": [
+        {
+          "label": "1 个阶段",
+          "kind": "stage"
+        },
+        {
+          "label": "端到端",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "场景概览",
+          "rows": [
+            [
+              "场景 ID",
+              "SCN-INSPECTION"
+            ],
+            [
+              "触发事件",
+              "EVT-PO Purchase commitment recorded"
+            ],
+            [
+              "源对象",
+              "Purchase commitment"
+            ],
+            [
+              "目标对象",
+              "Inspection result"
+            ],
+            [
+              "步骤数",
+              "1"
+            ],
+            [
+              "覆盖行为 / 规则 / 事件",
+              "1 / 0 / 1"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "业务目标",
+          "text": "Proposed trace of recorded facts, not verified execution order."
+        },
+        {
+          "type": "steps",
+          "title": "流程阶段（每一步即一个阶段）",
+          "items": [
+            {
+              "index": "S1",
+              "stepType": "BEHAVIOR_CALL",
+              "typeName": "行为",
+              "refType": "behavior",
+              "refId": "BHV-INSPECTION",
+              "refName": "Record Inspection result",
+              "objectId": "OBJ-INSPECTION",
+              "objectName": "Inspection result",
+              "detail": "Record the evidenced Inspection result without inferring other obligations.",
+              "refs": [
+                "BHV-INSPECTION",
+                "EVT-INSPECTION"
+              ],
+              "events": [
+                {
+                  "id": "EVT-INSPECTION",
+                  "name": "Inspection result recorded",
+                  "detail": ""
+                }
+              ],
+              "mergedSteps": [
+                "S2"
+              ],
+              "seqNo": "S01",
+              "sourceStepId": "S1"
+            }
+          ]
+        }
+      ]
+    },
+    "SCN-INVOICE": {
+      "kind": "scenario",
+      "badge": "场景",
+      "title": "Trace INVOICE",
+      "subtitle": "SCN-INVOICE",
+      "chips": [
+        {
+          "label": "1 个阶段",
+          "kind": "stage"
+        },
+        {
+          "label": "端到端",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "场景概览",
+          "rows": [
+            [
+              "场景 ID",
+              "SCN-INVOICE"
+            ],
+            [
+              "触发事件",
+              "EVT-PO Purchase commitment recorded"
+            ],
+            [
+              "源对象",
+              "Purchase commitment"
+            ],
+            [
+              "目标对象",
+              "Supplier invoice"
+            ],
+            [
+              "步骤数",
+              "1"
+            ],
+            [
+              "覆盖行为 / 规则 / 事件",
+              "1 / 0 / 1"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "业务目标",
+          "text": "Proposed trace of recorded facts, not verified execution order."
+        },
+        {
+          "type": "steps",
+          "title": "流程阶段（每一步即一个阶段）",
+          "items": [
+            {
+              "index": "S1",
+              "stepType": "BEHAVIOR_CALL",
+              "typeName": "行为",
+              "refType": "behavior",
+              "refId": "BHV-INVOICE",
+              "refName": "Record Supplier invoice",
+              "objectId": "OBJ-INVOICE",
+              "objectName": "Supplier invoice",
+              "detail": "Record the evidenced Supplier invoice without inferring other obligations.",
+              "refs": [
+                "BHV-INVOICE",
+                "EVT-INVOICE"
+              ],
+              "events": [
+                {
+                  "id": "EVT-INVOICE",
+                  "name": "Supplier invoice recorded",
+                  "detail": ""
+                }
+              ],
+              "mergedSteps": [
+                "S2"
+              ],
+              "seqNo": "S01",
+              "sourceStepId": "S1"
+            }
+          ]
+        }
+      ]
+    },
+    "SCN-PAYMENT": {
+      "kind": "scenario",
+      "badge": "场景",
+      "title": "Trace PAYMENT",
+      "subtitle": "SCN-PAYMENT",
+      "chips": [
+        {
+          "label": "1 个阶段",
+          "kind": "stage"
+        },
+        {
+          "label": "端到端",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "场景概览",
+          "rows": [
+            [
+              "场景 ID",
+              "SCN-PAYMENT"
+            ],
+            [
+              "触发事件",
+              "EVT-PO Purchase commitment recorded"
+            ],
+            [
+              "源对象",
+              "Purchase commitment"
+            ],
+            [
+              "目标对象",
+              "Payment"
+            ],
+            [
+              "步骤数",
+              "1"
+            ],
+            [
+              "覆盖行为 / 规则 / 事件",
+              "1 / 0 / 1"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "业务目标",
+          "text": "Proposed trace of recorded facts, not verified execution order."
+        },
+        {
+          "type": "steps",
+          "title": "流程阶段（每一步即一个阶段）",
+          "items": [
+            {
+              "index": "S1",
+              "stepType": "BEHAVIOR_CALL",
+              "typeName": "行为",
+              "refType": "behavior",
+              "refId": "BHV-PAYMENT",
+              "refName": "Record Payment",
+              "objectId": "OBJ-PAYMENT",
+              "objectName": "Payment",
+              "detail": "Record the evidenced Payment without inferring other obligations.",
+              "refs": [
+                "BHV-PAYMENT",
+                "EVT-PAYMENT"
+              ],
+              "events": [
+                {
+                  "id": "EVT-PAYMENT",
+                  "name": "Payment recorded",
+                  "detail": ""
+                }
+              ],
+              "mergedSteps": [
+                "S2"
+              ],
+              "seqNo": "S01",
+              "sourceStepId": "S1"
+            }
+          ]
+        }
+      ]
+    },
+    "QR-PO": {
+      "kind": "report",
+      "badge": "报表",
+      "title": "Purchase commitment facts",
+      "subtitle": "QR-PO",
+      "chips": [
+        {
+          "label": "DETAIL_QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "3 个指标",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "报表概览",
+          "rows": [
+            [
+              "报表 ID",
+              "QR-PO"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ],
+            [
+              "别名",
+              "PO"
+            ],
+            [
+              "查询行为",
+              "BHV-QUERY-PO Inspect Purchase commitment"
+            ],
+            [
+              "主数据源",
+              "Purchase commitment"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "指标口径说明",
+          "text": "Inspect source facts without inferring payable or revenue."
+        },
+        {
+          "type": "metrics",
+          "title": "指标口径与归因树（三层：指标 → 口径/字段 → 来源对象）",
+          "items": [
+            {
+              "key": "orderedQuantity",
+              "label": "orderedQuantity",
+              "dataType": "Integer",
+              "agg": "NONE",
+              "formula": "s.orderedQuantity",
+              "mermaid": "graph TD\n  R0[\"报表 · Purchase commitment facts\"]\n  R0 --> M0[\"指标 · orderedQuantity\"]\n  M0 --> F0[\"s.orderedQuantity\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+            },
+            {
+              "key": "unitPrice",
+              "label": "unitPrice",
+              "dataType": "Money",
+              "agg": "NONE",
+              "formula": "s.unitPrice",
+              "mermaid": "graph TD\n  R0[\"报表 · Purchase commitment facts\"]\n  R0 --> M0[\"指标 · unitPrice\"]\n  M0 --> F0[\"s.unitPrice\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+            },
+            {
+              "key": "recordedStatus",
+              "label": "recordedStatus",
+              "dataType": "String",
+              "agg": "NONE",
+              "formula": "s.recordedStatus",
+              "mermaid": "graph TD\n  R0[\"报表 · Purchase commitment facts\"]\n  R0 --> M0[\"指标 · recordedStatus\"]\n  M0 --> F0[\"s.recordedStatus\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "数据源（1）",
+          "head": [
+            "对象",
+            "别名",
+            "主源"
+          ],
+          "rows": [
+            [
+              "Purchase commitment",
+              "s",
+              "是"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "结果列（3）",
+          "head": [
+            "列",
+            "名称",
+            "类型",
+            "聚合",
+            "表达式"
+          ],
+          "rows": [
+            [
+              "orderedQuantity",
+              "orderedQuantity",
+              "Integer",
+              "NONE",
+              "s.orderedQuantity"
+            ],
+            [
+              "unitPrice",
+              "unitPrice",
+              "Money",
+              "NONE",
+              "s.unitPrice"
+            ],
+            [
+              "recordedStatus",
+              "recordedStatus",
+              "String",
+              "NONE",
+              "s.recordedStatus"
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "measurementGrain",
+              "One source document"
+            ]
+          ]
+        }
+      ]
+    },
+    "QR-RECEIPT": {
+      "kind": "report",
+      "badge": "报表",
+      "title": "Goods receipt facts",
+      "subtitle": "QR-RECEIPT",
+      "chips": [
+        {
+          "label": "DETAIL_QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "1 个指标",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "报表概览",
+          "rows": [
+            [
+              "报表 ID",
+              "QR-RECEIPT"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ],
+            [
+              "别名",
+              "RECEIPT"
+            ],
+            [
+              "查询行为",
+              "BHV-QUERY-RECEIPT Inspect Goods receipt"
+            ],
+            [
+              "主数据源",
+              "Goods receipt"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "指标口径说明",
+          "text": "Inspect source facts without inferring payable or revenue."
+        },
+        {
+          "type": "metrics",
+          "title": "指标口径与归因树（三层：指标 → 口径/字段 → 来源对象）",
+          "items": [
+            {
+              "key": "receivedQuantity",
+              "label": "receivedQuantity",
+              "dataType": "Integer",
+              "agg": "NONE",
+              "formula": "s.receivedQuantity",
+              "mermaid": "graph TD\n  R0[\"报表 · Goods receipt facts\"]\n  R0 --> M0[\"指标 · receivedQuantity\"]\n  M0 --> F0[\"s.receivedQuantity\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "数据源（1）",
+          "head": [
+            "对象",
+            "别名",
+            "主源"
+          ],
+          "rows": [
+            [
+              "Goods receipt",
+              "s",
+              "是"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "结果列（1）",
+          "head": [
+            "列",
+            "名称",
+            "类型",
+            "聚合",
+            "表达式"
+          ],
+          "rows": [
+            [
+              "receivedQuantity",
+              "receivedQuantity",
+              "Integer",
+              "NONE",
+              "s.receivedQuantity"
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "measurementGrain",
+              "One source document"
+            ]
+          ]
+        }
+      ]
+    },
+    "QR-INSPECTION": {
+      "kind": "report",
+      "badge": "报表",
+      "title": "Inspection result facts",
+      "subtitle": "QR-INSPECTION",
+      "chips": [
+        {
+          "label": "DETAIL_QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "2 个指标",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "报表概览",
+          "rows": [
+            [
+              "报表 ID",
+              "QR-INSPECTION"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ],
+            [
+              "别名",
+              "INSPECTION"
+            ],
+            [
+              "查询行为",
+              "BHV-QUERY-INSPECTION Inspect Inspection result"
+            ],
+            [
+              "主数据源",
+              "Inspection result"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "指标口径说明",
+          "text": "Inspect source facts without inferring payable or revenue."
+        },
+        {
+          "type": "metrics",
+          "title": "指标口径与归因树（三层：指标 → 口径/字段 → 来源对象）",
+          "items": [
+            {
+              "key": "acceptedQuantity",
+              "label": "acceptedQuantity",
+              "dataType": "Integer",
+              "agg": "NONE",
+              "formula": "s.acceptedQuantity",
+              "mermaid": "graph TD\n  R0[\"报表 · Inspection result facts\"]\n  R0 --> M0[\"指标 · acceptedQuantity\"]\n  M0 --> F0[\"s.acceptedQuantity\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+            },
+            {
+              "key": "rejectedQuantity",
+              "label": "rejectedQuantity",
+              "dataType": "Integer",
+              "agg": "NONE",
+              "formula": "s.rejectedQuantity",
+              "mermaid": "graph TD\n  R0[\"报表 · Inspection result facts\"]\n  R0 --> M0[\"指标 · rejectedQuantity\"]\n  M0 --> F0[\"s.rejectedQuantity\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "数据源（1）",
+          "head": [
+            "对象",
+            "别名",
+            "主源"
+          ],
+          "rows": [
+            [
+              "Inspection result",
+              "s",
+              "是"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "结果列（2）",
+          "head": [
+            "列",
+            "名称",
+            "类型",
+            "聚合",
+            "表达式"
+          ],
+          "rows": [
+            [
+              "acceptedQuantity",
+              "acceptedQuantity",
+              "Integer",
+              "NONE",
+              "s.acceptedQuantity"
+            ],
+            [
+              "rejectedQuantity",
+              "rejectedQuantity",
+              "Integer",
+              "NONE",
+              "s.rejectedQuantity"
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "measurementGrain",
+              "One source document"
+            ]
+          ]
+        }
+      ]
+    },
+    "QR-INVOICE": {
+      "kind": "report",
+      "badge": "报表",
+      "title": "Supplier invoice facts",
+      "subtitle": "QR-INVOICE",
+      "chips": [
+        {
+          "label": "DETAIL_QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "1 个指标",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "报表概览",
+          "rows": [
+            [
+              "报表 ID",
+              "QR-INVOICE"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ],
+            [
+              "别名",
+              "INVOICE"
+            ],
+            [
+              "查询行为",
+              "BHV-QUERY-INVOICE Inspect Supplier invoice"
+            ],
+            [
+              "主数据源",
+              "Supplier invoice"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "指标口径说明",
+          "text": "Inspect source facts without inferring payable or revenue."
+        },
+        {
+          "type": "metrics",
+          "title": "指标口径与归因树（三层：指标 → 口径/字段 → 来源对象）",
+          "items": [
+            {
+              "key": "invoiceAmount",
+              "label": "invoiceAmount",
+              "dataType": "Money",
+              "agg": "NONE",
+              "formula": "s.invoiceAmount",
+              "mermaid": "graph TD\n  R0[\"报表 · Supplier invoice facts\"]\n  R0 --> M0[\"指标 · invoiceAmount\"]\n  M0 --> F0[\"s.invoiceAmount\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "数据源（1）",
+          "head": [
+            "对象",
+            "别名",
+            "主源"
+          ],
+          "rows": [
+            [
+              "Supplier invoice",
+              "s",
+              "是"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "结果列（1）",
+          "head": [
+            "列",
+            "名称",
+            "类型",
+            "聚合",
+            "表达式"
+          ],
+          "rows": [
+            [
+              "invoiceAmount",
+              "invoiceAmount",
+              "Money",
+              "NONE",
+              "s.invoiceAmount"
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "measurementGrain",
+              "One source document"
+            ]
+          ]
+        }
+      ]
+    },
+    "QR-PAYMENT": {
+      "kind": "report",
+      "badge": "报表",
+      "title": "Payment facts",
+      "subtitle": "QR-PAYMENT",
+      "chips": [
+        {
+          "label": "DETAIL_QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "1 个指标",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "报表概览",
+          "rows": [
+            [
+              "报表 ID",
+              "QR-PAYMENT"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ],
+            [
+              "别名",
+              "PAYMENT"
+            ],
+            [
+              "查询行为",
+              "BHV-QUERY-PAYMENT Inspect Payment"
+            ],
+            [
+              "主数据源",
+              "Payment"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "指标口径说明",
+          "text": "Inspect source facts without inferring payable or revenue."
+        },
+        {
+          "type": "metrics",
+          "title": "指标口径与归因树（三层：指标 → 口径/字段 → 来源对象）",
+          "items": [
+            {
+              "key": "cashAmount",
+              "label": "cashAmount",
+              "dataType": "Money",
+              "agg": "NONE",
+              "formula": "s.cashAmount",
+              "mermaid": "graph TD\n  R0[\"报表 · Payment facts\"]\n  R0 --> M0[\"指标 · cashAmount\"]\n  M0 --> F0[\"s.cashAmount\"]\n  F0 --> O0[\"来源 · s\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "数据源（1）",
+          "head": [
+            "对象",
+            "别名",
+            "主源"
+          ],
+          "rows": [
+            [
+              "Payment",
+              "s",
+              "是"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "结果列（1）",
+          "head": [
+            "列",
+            "名称",
+            "类型",
+            "聚合",
+            "表达式"
+          ],
+          "rows": [
+            [
+              "cashAmount",
+              "cashAmount",
+              "Money",
+              "NONE",
+              "s.cashAmount"
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "measurementGrain",
+              "One source document"
+            ]
+          ]
+        }
+      ]
+    },
+    "QR-RECON": {
+      "kind": "report",
+      "badge": "报表",
+      "title": "Purchase reconciliation",
+      "subtitle": "QR-RECON",
+      "chips": [
+        {
+          "label": "DETAIL_QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "3 个指标",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "报表概览",
+          "rows": [
+            [
+              "报表 ID",
+              "QR-RECON"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ],
+            [
+              "别名",
+              "RECON"
+            ],
+            [
+              "查询行为",
+              "BHV-QUERY-RECON Reconcile purchase facts"
+            ],
+            [
+              "主数据源",
+              "Purchase commitment"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "指标口径说明",
+          "text": "Reconcile one purchase commitment with independently aggregated receipts, inspections, invoices and payments. Do not join raw one-to-many rows."
+        },
+        {
+          "type": "metrics",
+          "title": "指标口径与归因树（三层：指标 → 口径/字段 → 来源对象）",
+          "items": [
+            {
+              "key": "undelivered",
+              "label": "undelivered",
+              "dataType": "Integer",
+              "agg": "NONE",
+              "formula": "p.orderedQuantity - SUM(r.receivedQuantity)",
+              "mermaid": "graph TD\n  R0[\"报表 · Purchase reconciliation\"]\n  R0 --> M0[\"指标 · undelivered\"]\n  M0 --> F0[\"p.orderedQuantity\"]\n  F0 --> O0[\"来源 · p\"]\n  M0 --> F1[\"r.receivedQuantity\"]\n  F1 --> O1[\"来源 · r\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+            },
+            {
+              "key": "inspectionDifference",
+              "label": "inspectionDifference",
+              "dataType": "Integer",
+              "agg": "NONE",
+              "formula": "SUM(r.receivedQuantity) - SUM(i.acceptedQuantity) - SUM(i.rejectedQuantity)",
+              "mermaid": "graph TD\n  R0[\"报表 · Purchase reconciliation\"]\n  R0 --> M0[\"指标 · inspectionDifference\"]\n  M0 --> F0[\"r.receivedQuantity\"]\n  F0 --> O0[\"来源 · r\"]\n  M0 --> F1[\"i.acceptedQuantity\"]\n  F1 --> O1[\"来源 · i\"]\n  M0 --> F2[\"i.rejectedQuantity\"]\n  F2 --> O2[\"来源 · i\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob\n  class F2 fd\n  class O2 ob"
+            },
+            {
+              "key": "invoiceLessCash",
+              "label": "invoiceLessCash",
+              "dataType": "Money",
+              "agg": "NONE",
+              "formula": "SUM(v.invoiceAmount) - SUM(c.cashAmount)",
+              "mermaid": "graph TD\n  R0[\"报表 · Purchase reconciliation\"]\n  R0 --> M0[\"指标 · invoiceLessCash\"]\n  M0 --> F0[\"v.invoiceAmount\"]\n  F0 --> O0[\"来源 · v\"]\n  M0 --> F1[\"c.cashAmount\"]\n  F1 --> O1[\"来源 · c\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "数据源（5）",
+          "head": [
+            "对象",
+            "别名",
+            "主源"
+          ],
+          "rows": [
+            [
+              "Purchase commitment",
+              "p",
+              "是"
+            ],
+            [
+              "Goods receipt",
+              "r",
+              ""
+            ],
+            [
+              "Inspection result",
+              "i",
+              ""
+            ],
+            [
+              "Supplier invoice",
+              "v",
+              ""
+            ],
+            [
+              "Payment",
+              "c",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "结果列（3）",
+          "head": [
+            "列",
+            "名称",
+            "类型",
+            "聚合",
+            "表达式"
+          ],
+          "rows": [
+            [
+              "undelivered",
+              "undelivered",
+              "Integer",
+              "NONE",
+              "p.orderedQuantity - SUM(r.receivedQuantity)"
+            ],
+            [
+              "inspectionDifference",
+              "inspectionDifference",
+              "Integer",
+              "NONE",
+              "SUM(r.receivedQuantity) - SUM(i.acceptedQuantity) - SUM(i.rejectedQuantity)"
+            ],
+            [
+              "invoiceLessCash",
+              "invoiceLessCash",
+              "Money",
+              "NONE",
+              "SUM(v.invoiceAmount) - SUM(c.cashAmount)"
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "decisionPurpose",
+              "Identify delivery and settlement discrepancies without inferring contractual liability."
+            ],
+            [
+              "metricDefinition",
+              "Undelivered = ordered minus received; invoice less cash is not verified payable. Expressions are conceptual, not executable SQL."
+            ],
+            [
+              "measurementGrain",
+              "One purchase commitment; independently aggregate each source before combining; common unit and currency; as-of cutoff required."
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 9,
+    "items": [
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-PO 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-RECEIPT 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-INSPECTION 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-INVOICE 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "ME_SUBSCRIBER",
+        "message": "EVT-PAYMENT 没有订阅者，事件将无消费方"
+      },
+      {
+        "level": "warn",
+        "code": "M4_TRIGGER_EXTERNAL",
+        "message": "SCN-RECEIPT 的触发事件 EVT-PO 未在本场景步骤中产生（作为外部前置事件）"
+      },
+      {
+        "level": "warn",
+        "code": "M4_TRIGGER_EXTERNAL",
+        "message": "SCN-INSPECTION 的触发事件 EVT-PO 未在本场景步骤中产生（作为外部前置事件）"
+      },
+      {
+        "level": "warn",
+        "code": "M4_TRIGGER_EXTERNAL",
+        "message": "SCN-INVOICE 的触发事件 EVT-PO 未在本场景步骤中产生（作为外部前置事件）"
+      },
+      {
+        "level": "warn",
+        "code": "M4_TRIGGER_EXTERNAL",
+        "message": "SCN-PAYMENT 的触发事件 EVT-PO 未在本场景步骤中产生（作为外部前置事件）"
+      }
+    ]
+  }
+}

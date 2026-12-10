@@ -1,0 +1,109 @@
+model_type: REPORT
+version: '1.0'
+domain: Procure to pay
+query_reports:
+- id: QR-PO
+  name: Purchase commitment facts
+  alias: PO
+  objectType: DETAIL_QUERY
+  description: Inspect source facts without inferring payable or revenue.
+  behaviorRef: BHV-QUERY-PO
+  sourceObjects:
+  - objectRef: OBJ-PO
+    alias: s
+    primary: true
+  resultColumns:
+  - name: orderedQuantity
+    label: orderedQuantity
+    dataType: Integer
+    sourceExpression: s.orderedQuantity
+    aggregateFunction: NONE
+  - name: unitPrice
+    label: unitPrice
+    dataType: Money
+    sourceExpression: s.unitPrice
+    aggregateFunction: NONE
+  - name: recordedStatus
+    label: recordedStatus
+    dataType: String
+    sourceExpression: s.recordedStatus
+    aggregateFunction: NONE
+  version: '1.0'
+  measurementGrain: One source document
+- id: QR-RECEIPT
+  name: Goods receipt facts
+  alias: RECEIPT
+  objectType: DETAIL_QUERY
+  description: Inspect source facts without inferring payable or revenue.
+  behaviorRef: BHV-QUERY-RECEIPT
+  sourceObjects:
+  - objectRef: OBJ-RECEIPT
+    alias: s
+    primary: true
+  resultColumns:
+  - name: receivedQuantity
+    label: receivedQuantity
+    dataType: Integer
+    sourceExpression: s.receivedQuantity
+    aggregateFunction: NONE
+  version: '1.0'
+  measurementGrain: One source document
+- id: QR-INSPECTION
+  name: Inspection result facts
+  alias: INSPECTION
+  objectType: DETAIL_QUERY
+  description: Inspect source facts without inferring payable or revenue.
+  behaviorRef: BHV-QUERY-INSPECTION
+  sourceObjects:
+  - objectRef: OBJ-INSPECTION
+    alias: s
+    primary: true
+  resultColumns:
+  - name: acceptedQuantity
+    label: acceptedQuantity
+    dataType: Integer
+    sourceExpression: s.acceptedQuantity
+    aggregateFunction: NONE
+  - name: rejectedQuantity
+    label: rejectedQuantity
+    dataType: Integer
+    sourceExpression: s.rejectedQuantity
+    aggregateFunction: NONE
+  version: '1.0'
+  measurementGrain: One source document
+- id: QR-INVOICE
+  name: Supplier invoice facts
+  alias: INVOICE
+  objectType: DETAIL_QUERY
+  description: Inspect source facts without inferring payable or revenue.
+  behaviorRef: BHV-QUERY-INVOICE
+  sourceObjects:
+  - objectRef: OBJ-INVOICE
+    alias: s
+    primary: true
+  resultColumns:
+  - name: invoiceAmount
+    label: invoiceAmount
+    dataType: Money
+    sourceExpression: s.invoiceAmount
+    aggregateFunction: NONE
+  version: '1.0'
+  measurementGrain: One source document
+- id: QR-PAYMENT
+  name: Payment facts
+  alias: PAYMENT
+  objectType: DETAIL_QUERY
+  description: Inspect source facts without inferring payable or revenue.
+  behaviorRef: BHV-QUERY-PAYMENT
+  sourceObjects:
+  - objectRef: OBJ-PAYMENT
+    alias: s
+    primary: true
+  resultColumns:
+  - name: cashAmount
+    label: cashAmount
+    dataType: Money
+    sourceExpression: s.cashAmount
+    aggregateFunction: NONE
+  version: '1.0'
+  measurementGrain: One source document

@@ -1,0 +1,59 @@
+{
+  "completeSnapshot": true,
+  "cutoff": "synthetic snapshot 1",
+  "commitmentId": "PO1",
+  "currency": "MYR",
+  "unit": "unit",
+  "rows": [
+    {
+      "objectRef": "OBJ-PO",
+      "id": "PO1",
+      "commitmentId": "PO1",
+      "evidenceRef": "synthetic:PO1",
+      "orderedQuantity": 100
+    },
+    {
+      "objectRef": "OBJ-RECEIPT",
+      "id": "R1",
+      "commitmentId": "PO1",
+      "evidenceRef": "synthetic:R1",
+      "receivedQuantity": 35
+    },
+    {
+      "objectRef": "OBJ-RECEIPT",
+      "id": "R2",
+      "commitmentId": "PO1",
+      "evidenceRef": "synthetic:R2",
+      "receivedQuantity": 25
+    },
+    {
+      "objectRef": "OBJ-INSPECTION",
+      "id": "I1",
+      "commitmentId": "PO1",
+      "evidenceRef": "synthetic:I1",
+      "acceptedQuantity": 50,
+      "rejectedQuantity": 10
+    },
+    {
+      "objectRef": "OBJ-INVOICE",
+      "id": "V1",
+      "commitmentId": "PO1",
+      "evidenceRef": "synthetic:V1",
+      "invoiceAmount": "1000"
+    },
+    {
+      "objectRef": "OBJ-PAYMENT",
+      "id": "P1",
+      "commitmentId": "PO1",
+      "evidenceRef": "synthetic:P1",
+      "cashAmount": "300"
+    },
+    {
+      "objectRef": "OBJ-PAYMENT",
+      "id": "P2",
+      "commitmentId": "PO1",
+      "evidenceRef": "synthetic:P2",
+      "cashAmount": "200"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "domain": "Procure to pay",
+  "nodes": [
+    {
+      "id": "OBJ-PO",
+      "kind": "aggregates"
+    },
+    {
+      "id": "OBJ-RECEIPT",
+      "kind": "aggregates"
+    },
+    {
+      "id": "OBJ-INSPECTION",
+      "kind": "aggregates"
+    },
+    {
+      "id": "OBJ-INVOICE",
+      "kind": "aggregates"
+    },
+    {
+      "id": "OBJ-PAYMENT",
+      "kind": "aggregates"
+    },
+    {
+      "id": "ASSOC-RECEIPT",
+      "kind": "aggregate_associations"
+    },
+    {
+      "id": "ASSOC-INSPECTION",
+      "kind": "aggregate_associations"
+    },
+    {
+      "id": "ASSOC-INVOICE",
+      "kind": "aggregate_associations"
+    },
+    {
+      "id": "ASSOC-PAYMENT",
+      "kind": "aggregate_associations"
+    },
+    {
+      "id": "BHV-PO",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-QUERY-PO",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-RECEIPT",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-QUERY-RECEIPT",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-INSPECTION",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-QUERY-INSPECTION",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-INVOICE",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-QUERY-INVOICE",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-PAYMENT",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-QUERY-PAYMENT",
+      "kind": "behaviors"
+    },
+    {
+      "id": "RULE-PO",
+      "kind": "rules"
+    },
+    {
+      "id": "RULE-RECEIPT",
+      "kind": "rules"
+    },
+    {
+      "id": "RULE-INSPECTION",
+      "kind": "rules"
+    },
+    {
+      "id": "RULE-INVOICE",
+      "kind": "rules"
+    },
+    {
+      "id": "RULE-PAYMENT",
+      "kind": "rules"
+    },
+    {
+      "id": "EVT-PO",
+      "kind": "events"
+    },
+    {
+      "id": "EVT-RECEIPT",
+      "kind": "events"
+    },
+    {
+      "id": "EVT-INSPECTION",
+      "kind": "events"
+    },
+    {
+      "id": "EVT-INVOICE",
+      "kind": "events"
+    },
+    {
+      "id": "EVT-PAYMENT",
+      "kind": "events"
+    },
+    {
+      "id": "SCN-RECEIPT",
+      "kind": "event_scenarios"
+    },
+    {
+      "id": "SCN-INSPECTION",
+      "kind": "event_scenarios"
+    },
+    {
+      "id": "SCN-INVOICE",
+      "kind": "event_scenarios"
+    },
+    {
+      "id": "SCN-PAYMENT",
+      "kind": "event_scenarios"
+    },
+    {
+      "id": "QR-PO",
+      "kind": "query_reports"
+    },
+    {
+      "id": "QR-RECEIPT",
+      "kind": "query_reports"
+    },
+    {
+      "id": "QR-INSPECTION",
+      "kind": "query_reports"
+    },
+    {
+      "id": "QR-INVOICE",
+      "kind": "query_reports"
+    },
+    {
+      "id": "QR-PAYMENT",
+      "kind": "query_reports"
+    }
+  ],
+  "capabilities": []
+}

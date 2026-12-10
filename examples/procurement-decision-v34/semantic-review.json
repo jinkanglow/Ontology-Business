@@ -1,0 +1,59 @@
+{
+  "sourceDigest": "192d8e0b3628423e632aca65b9bb7a44da8713ff4e05d9bf6fa0abf66c2e4965",
+  "mergedDigest": "bb713f4938b1582cdae41ef0dc1398d5eaf8d18044593a9e313a4799c7e91fe8",
+  "reviewer": "Package author; synthetic, not independent",
+  "basis": "Same product and period; no opening inventory or other stock movements; incremental expenses; no cash inference",
+  "evidenceFiles": {
+    "source.md": "3f5942e068fb618f72717cfb4570be8dd763026630681bd427d07c8fcddeaabf"
+  },
+  "vectors": [
+    {
+      "id": "A",
+      "reportId": "QR-OPTIONS",
+      "values": {
+        "quantity": 100,
+        "unitPrice": 10,
+        "consumed": 100,
+        "storageExpense": 0,
+        "financingExpense": 0
+      },
+      "expected": {
+        "acquisitionValue": 1000,
+        "closingStockAtCost": 0,
+        "comparablePeriodCost": 1000
+      }
+    },
+    {
+      "id": "B",
+      "reportId": "QR-OPTIONS",
+      "values": {
+        "quantity": 200,
+        "unitPrice": 9,
+        "consumed": 100,
+        "storageExpense": 80,
+        "financingExpense": 40
+      },
+      "expected": {
+        "acquisitionValue": 1800,
+        "closingStockAtCost": 900,
+        "comparablePeriodCost": 1020
+      }
+    },
+    {
+      "id": "break-even",
+      "reportId": "QR-OPTIONS",
+      "values": {
+        "quantity": 200,
+        "unitPrice": 9,
+        "consumed": 100,
+        "storageExpense": 60,
+        "financingExpense": 40
+      },
+      "expected": {
+        "acquisitionValue": 1800,
+        "closingStockAtCost": 900,
+        "comparablePeriodCost": 1000
+      }
+    }
+  ]
+}

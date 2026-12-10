@@ -1,0 +1,37 @@
+{
+  "sourceDigest": "192d8e0b3628423e632aca65b9bb7a44da8713ff4e05d9bf6fa0abf66c2e4965",
+  "mergedDigest": "bb713f4938b1582cdae41ef0dc1398d5eaf8d18044593a9e313a4799c7e91fe8",
+  "reviewer": "Package author (synthetic example, not independent)",
+  "scope": "Compare two unexecuted purchase alternatives only",
+  "evidenceBasis": "business-review.md; synthetic source packet; no execution evidence",
+  "minima": {
+    "aggregates": {
+      "minimum": 1,
+      "reason": "One alternative type"
+    },
+    "aggregate_associations": {
+      "minimum": 0,
+      "reason": "No second object type required"
+    },
+    "behaviors": {
+      "minimum": 1,
+      "reason": "One comparison query"
+    },
+    "rules": {
+      "minimum": 1,
+      "reason": "Comparable cost definition"
+    },
+    "events": {
+      "minimum": 0,
+      "reason": "No observed execution"
+    },
+    "event_scenarios": {
+      "minimum": 0,
+      "reason": "No execution workflow in scope"
+    },
+    "query_reports": {
+      "minimum": 1,
+      "reason": "One comparison report"
+    }
+  }
+}

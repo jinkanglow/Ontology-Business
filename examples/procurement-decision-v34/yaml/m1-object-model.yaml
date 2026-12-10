@@ -1,0 +1,29 @@
+model_type: OBJECT
+version: '2.1'
+domain: Purchase option evaluation
+aggregates:
+- id: OBJ-OPTION
+  name: Purchase option
+  alias: OPTION
+  description: Alternative, not an executed purchase. A is comparison baseline; incremental expenses for B only.
+  aggregateType: AGGREGATE_ROOT
+  attributes:
+  - name: quantity
+    label: quantity
+    type: Integer
+  - name: unitPrice
+    label: unitPrice
+    type: Decimal
+  - name: consumed
+    label: consumed
+    type: Integer
+  - name: storageExpense
+    label: storageExpense
+    type: Decimal
+  - name: financingExpense
+    label: financingExpense
+    type: Decimal
+  identityCriteria: Decision case and alternative identity; common product and period
+  contextName: Purchase evaluation
+aggregate_associations: []
+data_dictionaries: []

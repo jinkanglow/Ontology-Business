@@ -1,0 +1,225 @@
+{
+  "generatedAt": "2026-12-10 11:18:34",
+  "summary": {
+    "score": 52,
+    "errors": 0,
+    "warnings": 24,
+    "counts": {
+      "aggregates": 5,
+      "aggregate_associations": 4,
+      "data_dictionaries": 0,
+      "behaviors": 10,
+      "rules": 5,
+      "events": 5,
+      "event_scenarios": 4,
+      "query_reports": 5
+    },
+    "evidenceNodes": 5,
+    "capabilities": {
+      "total": 0,
+      "covered": 0
+    }
+  },
+  "items": [
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "aggregates=5 低于建议下限 15（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "aggregate_associations=4 低于建议下限 15（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "behaviors=10 低于建议下限 25（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "rules=5 低于建议下限 10（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "events=5 低于建议下限 8（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET_LOW",
+      "message": "query_reports=5 低于建议下限 10（模型可能过度简化）",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_SCN_SHORT",
+      "message": "场景 SCN-RECEIPT 只有 2 步，端到端感不足",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_SCN_NARROW",
+      "message": "场景 SCN-RECEIPT 只涉及 2 个对象，不构成跨对象流转",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_SCN_SHORT",
+      "message": "场景 SCN-INSPECTION 只有 2 步，端到端感不足",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_SCN_NARROW",
+      "message": "场景 SCN-INSPECTION 只涉及 2 个对象，不构成跨对象流转",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_SCN_SHORT",
+      "message": "场景 SCN-INVOICE 只有 2 步，端到端感不足",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_SCN_NARROW",
+      "message": "场景 SCN-INVOICE 只涉及 2 个对象，不构成跨对象流转",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_SCN_SHORT",
+      "message": "场景 SCN-PAYMENT 只有 2 步，端到端感不足",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_SCN_NARROW",
+      "message": "场景 SCN-PAYMENT 只涉及 2 个对象，不构成跨对象流转",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_RPT_TRIVIAL",
+      "message": "报表 QR-PO 单源对象且无聚合，近乎原始清单",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_RPT_TRIVIAL",
+      "message": "报表 QR-RECEIPT 单源对象且无聚合，近乎原始清单",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_RPT_TRIVIAL",
+      "message": "报表 QR-INSPECTION 单源对象且无聚合，近乎原始清单",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_RPT_TRIVIAL",
+      "message": "报表 QR-INVOICE 单源对象且无聚合，近乎原始清单",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "AP_RPT_TRIVIAL",
+      "message": "报表 QR-PAYMENT 单源对象且无聚合，近乎原始清单",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "COV_EVENT_NO_SUB",
+      "message": "事件 EVT-PO 没有订阅者",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "COV_EVENT_NO_SUB",
+      "message": "事件 EVT-RECEIPT 没有订阅者",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "COV_EVENT_NO_SUB",
+      "message": "事件 EVT-INSPECTION 没有订阅者",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "COV_EVENT_NO_SUB",
+      "message": "事件 EVT-INVOICE 没有订阅者",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "COV_EVENT_NO_SUB",
+      "message": "事件 EVT-PAYMENT 没有订阅者",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    },
+    {
+      "level": "info",
+      "code": "EVIDENCE",
+      "message": "5/5 个节点带文档证据锚点",
+      "where": "",
+      "ptr": "",
+      "refs": []
+    }
+  ]
+}

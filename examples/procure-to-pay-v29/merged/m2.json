@@ -1,0 +1,131 @@
+{
+  "model_type": "BEHAVIOR",
+  "version": "1.0",
+  "domain": "Procure to pay",
+  "behaviors": [
+    {
+      "id": "BHV-PO",
+      "name": "Record Purchase commitment",
+      "ownerEntity": "OBJ-PO",
+      "behaviorType": "COMMAND",
+      "triggerType": "EXTERNAL",
+      "operationSteps": "Record the evidenced Purchase commitment without inferring other obligations.",
+      "appliedRules": [
+        "RULE-PO"
+      ],
+      "producedEvents": [
+        "EVT-PO"
+      ]
+    },
+    {
+      "id": "BHV-QUERY-PO",
+      "name": "Inspect Purchase commitment",
+      "ownerEntity": "OBJ-PO",
+      "behaviorType": "QUERY",
+      "triggerType": "USER_ACTION",
+      "operationSteps": "Retrieve the recorded Purchase commitment facts.",
+      "queryReportRef": "QR-PO"
+    },
+    {
+      "id": "BHV-RECEIPT",
+      "name": "Record Goods receipt",
+      "ownerEntity": "OBJ-RECEIPT",
+      "behaviorType": "COMMAND",
+      "triggerType": "EXTERNAL",
+      "operationSteps": "Record the evidenced Goods receipt without inferring other obligations.",
+      "appliedRules": [
+        "RULE-RECEIPT"
+      ],
+      "producedEvents": [
+        "EVT-RECEIPT"
+      ]
+    },
+    {
+      "id": "BHV-QUERY-RECEIPT",
+      "name": "Inspect Goods receipt",
+      "ownerEntity": "OBJ-RECEIPT",
+      "behaviorType": "QUERY",
+      "triggerType": "USER_ACTION",
+      "operationSteps": "Retrieve the recorded Goods receipt facts.",
+      "queryReportRef": "QR-RECEIPT"
+    },
+    {
+      "id": "BHV-INSPECTION",
+      "name": "Record Inspection result",
+      "ownerEntity": "OBJ-INSPECTION",
+      "behaviorType": "COMMAND",
+      "triggerType": "EXTERNAL",
+      "operationSteps": "Record the evidenced Inspection result without inferring other obligations.",
+      "appliedRules": [
+        "RULE-INSPECTION"
+      ],
+      "producedEvents": [
+        "EVT-INSPECTION"
+      ]
+    },
+    {
+      "id": "BHV-QUERY-INSPECTION",
+      "name": "Inspect Inspection result",
+      "ownerEntity": "OBJ-INSPECTION",
+      "behaviorType": "QUERY",
+      "triggerType": "USER_ACTION",
+      "operationSteps": "Retrieve the recorded Inspection result facts.",
+      "queryReportRef": "QR-INSPECTION"
+    },
+    {
+      "id": "BHV-INVOICE",
+      "name": "Record Supplier invoice",
+      "ownerEntity": "OBJ-INVOICE",
+      "behaviorType": "COMMAND",
+      "triggerType": "EXTERNAL",
+      "operationSteps": "Record the evidenced Supplier invoice without inferring other obligations.",
+      "appliedRules": [
+        "RULE-INVOICE"
+      ],
+      "producedEvents": [
+        "EVT-INVOICE"
+      ]
+    },
+    {
+      "id": "BHV-QUERY-INVOICE",
+      "name": "Inspect Supplier invoice",
+      "ownerEntity": "OBJ-INVOICE",
+      "behaviorType": "QUERY",
+      "triggerType": "USER_ACTION",
+      "operationSteps": "Retrieve the recorded Supplier invoice facts.",
+      "queryReportRef": "QR-INVOICE"
+    },
+    {
+      "id": "BHV-PAYMENT",
+      "name": "Record Payment",
+      "ownerEntity": "OBJ-PAYMENT",
+      "behaviorType": "COMMAND",
+      "triggerType": "EXTERNAL",
+      "operationSteps": "Record the evidenced Payment without inferring other obligations.",
+      "appliedRules": [
+        "RULE-PAYMENT"
+      ],
+      "producedEvents": [
+        "EVT-PAYMENT"
+      ]
+    },
+    {
+      "id": "BHV-QUERY-PAYMENT",
+      "name": "Inspect Payment",
+      "ownerEntity": "OBJ-PAYMENT",
+      "behaviorType": "QUERY",
+      "triggerType": "USER_ACTION",
+      "operationSteps": "Retrieve the recorded Payment facts.",
+      "queryReportRef": "QR-PAYMENT"
+    },
+    {
+      "id": "BHV-QUERY-RECON",
+      "name": "Reconcile purchase facts",
+      "ownerEntity": "OBJ-PO",
+      "behaviorType": "QUERY",
+      "triggerType": "USER_ACTION",
+      "operationSteps": "Group each linked source by purchase commitment and cutoff before comparing totals; report missing links as unknown.",
+      "queryReportRef": "QR-RECON"
+    }
+  ]
+}

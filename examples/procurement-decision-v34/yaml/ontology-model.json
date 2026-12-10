@@ -1,0 +1,742 @@
+{
+  "meta": {
+    "title": "Purchase option evaluation · 本体知识网络",
+    "domain": "Purchase option evaluation",
+    "generatedAt": "2026-12-10 16:42:04",
+    "generator": "ontology_viewer.py",
+    "sourceFiles": [
+      "m1-object-model.yaml",
+      "m2-behavior-model.yaml",
+      "m3-rule-model.yaml",
+      "m4-scenario-model.yaml",
+      "m7-report-model.yaml",
+      "me-event-model.yaml"
+    ],
+    "counts": {
+      "aggregates": 1,
+      "associations": 0,
+      "dictionaries": 0,
+      "behaviors": 1,
+      "rules": 1,
+      "events": 0,
+      "scenarios": 0,
+      "reports": 1
+    }
+  },
+  "categories": [
+    {
+      "key": "object",
+      "name": "对象",
+      "color": "#3B6FE0"
+    },
+    {
+      "key": "behavior",
+      "name": "行为",
+      "color": "#E4573D"
+    },
+    {
+      "key": "rule",
+      "name": "规则",
+      "color": "#E8A33D"
+    },
+    {
+      "key": "event",
+      "name": "事件",
+      "color": "#8E5CD9"
+    },
+    {
+      "key": "scenario",
+      "name": "场景",
+      "color": "#17A673"
+    },
+    {
+      "key": "report",
+      "name": "报表",
+      "color": "#5B6472"
+    }
+  ],
+  "edgeTypes": [
+    {
+      "key": "assoc",
+      "name": "聚合关联",
+      "color": "#A8B7CE"
+    },
+    {
+      "key": "owner",
+      "name": "作用于对象",
+      "color": "#E4573D"
+    },
+    {
+      "key": "applies",
+      "name": "引用规则",
+      "color": "#E8A33D"
+    },
+    {
+      "key": "produces",
+      "name": "产生事件",
+      "color": "#8E5CD9"
+    },
+    {
+      "key": "consumes",
+      "name": "订阅事件",
+      "color": "#B995E6"
+    },
+    {
+      "key": "binds",
+      "name": "查询绑定",
+      "color": "#7FA6D9"
+    },
+    {
+      "key": "source",
+      "name": "数据来源",
+      "color": "#5B6472"
+    },
+    {
+      "key": "scope",
+      "name": "涉及对象",
+      "color": "#17A673"
+    },
+    {
+      "key": "step",
+      "name": "流程编排",
+      "color": "#17A673"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "OBJ-OPTION",
+      "name": "Purchase option",
+      "type": "object",
+      "category": 0,
+      "degree": 2,
+      "group": "",
+      "alias": "OPTION",
+      "summary": "Alternative, not an executed purchase. A is comparison baseline; incremental expenses for B only.",
+      "missing": false
+    },
+    {
+      "id": "BHV-EVALUATE",
+      "name": "Evaluate purchase alternatives",
+      "type": "behavior",
+      "category": 1,
+      "degree": 3,
+      "group": "查询",
+      "alias": "",
+      "summary": "Proposed comparison, not observed approval. Compare acquisition outlay, closing stock at cost and incremental period expense; require demand and payment terms b",
+      "missing": false
+    },
+    {
+      "id": "RULE-COST",
+      "name": "Comparable period cost",
+      "type": "rule",
+      "category": 2,
+      "degree": 1,
+      "group": "DERIVATION",
+      "alias": "",
+      "summary": "Analytical definition, not company accounting policy. Assumes consumed units valued at option unit cost.",
+      "missing": false
+    },
+    {
+      "id": "QR-OPTIONS",
+      "name": "Purchase alternative economics",
+      "type": "report",
+      "category": 5,
+      "degree": 2,
+      "group": "DETAIL_QUERY",
+      "alias": "OPTIONS",
+      "summary": "Compare alternatives without assuming execution.",
+      "missing": false
+    }
+  ],
+  "edges": [
+    {
+      "id": "BHV-EVALUATE|OBJ-OPTION|owner",
+      "source": "BHV-EVALUATE",
+      "target": "OBJ-OPTION",
+      "type": "owner",
+      "label": "作用于",
+      "weight": 1
+    },
+    {
+      "id": "BHV-EVALUATE|RULE-COST|applies",
+      "source": "BHV-EVALUATE",
+      "target": "RULE-COST",
+      "type": "applies",
+      "label": "引用规则",
+      "weight": 1
+    },
+    {
+      "id": "BHV-EVALUATE|QR-OPTIONS|binds",
+      "source": "BHV-EVALUATE",
+      "target": "QR-OPTIONS",
+      "type": "binds",
+      "label": "查询绑定",
+      "weight": 2
+    },
+    {
+      "id": "QR-OPTIONS|OBJ-OPTION|source",
+      "source": "QR-OPTIONS",
+      "target": "OBJ-OPTION",
+      "type": "source",
+      "label": "数据来源",
+      "weight": 1
+    }
+  ],
+  "scenarios": [],
+  "reports": [
+    {
+      "id": "QR-OPTIONS",
+      "name": "Purchase alternative economics",
+      "alias": "OPTIONS",
+      "objectType": "DETAIL_QUERY",
+      "description": "Compare alternatives without assuming execution.",
+      "behaviorId": "BHV-EVALUATE",
+      "behaviorName": "Evaluate purchase alternatives",
+      "sources": [
+        {
+          "id": "OBJ-OPTION",
+          "name": "Purchase option",
+          "alias": "opt",
+          "primary": true
+        }
+      ],
+      "joins": [],
+      "parameters": [],
+      "conditions": [],
+      "groupBy": [],
+      "having": [],
+      "columns": [
+        {
+          "name": "acquisitionValue",
+          "label": "acquisitionValue",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "opt.quantity * opt.unitPrice",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "closingStockAtCost",
+          "label": "closingStockAtCost",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "(opt.quantity - opt.consumed) * opt.unitPrice",
+          "sortable": false,
+          "nullable": false
+        },
+        {
+          "name": "comparablePeriodCost",
+          "label": "comparablePeriodCost",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "opt.consumed * opt.unitPrice + opt.storageExpense + opt.financingExpense",
+          "sortable": false,
+          "nullable": false
+        }
+      ],
+      "metrics": [
+        {
+          "key": "acquisitionValue",
+          "label": "acquisitionValue",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "opt.quantity * opt.unitPrice",
+          "mermaid": "graph TD\n  R0[\"报表 · Purchase alternative econo…\"]\n  R0 --> M0[\"指标 · acquisitionValue\"]\n  M0 --> F0[\"opt.quantity\"]\n  F0 --> O0[\"来源 · opt\"]\n  M0 --> F1[\"opt.unitPrice\"]\n  F1 --> O1[\"来源 · opt\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+        },
+        {
+          "key": "closingStockAtCost",
+          "label": "closingStockAtCost",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "(opt.quantity - opt.consumed) * opt.unitPrice",
+          "mermaid": "graph TD\n  R0[\"报表 · Purchase alternative econo…\"]\n  R0 --> M0[\"指标 · closingStockAtCost\"]\n  M0 --> F0[\"opt.quantity\"]\n  F0 --> O0[\"来源 · opt\"]\n  M0 --> F1[\"opt.consumed\"]\n  F1 --> O1[\"来源 · opt\"]\n  M0 --> F2[\"opt.unitPrice\"]\n  F2 --> O2[\"来源 · opt\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob\n  class F2 fd\n  class O2 ob"
+        },
+        {
+          "key": "comparablePeriodCost",
+          "label": "comparablePeriodCost",
+          "dataType": "Decimal",
+          "agg": "NONE",
+          "formula": "opt.consumed * opt.unitPrice + opt.storageExpense + opt.financingExpense",
+          "mermaid": "graph TD\n  R0[\"报表 · Purchase alternative econo…\"]\n  R0 --> M0[\"指标 · comparablePeriodCost\"]\n  M0 --> F0[\"opt.consumed\"]\n  F0 --> O0[\"来源 · opt\"]\n  M0 --> F1[\"opt.unitPrice\"]\n  F1 --> O1[\"来源 · opt\"]\n  M0 --> F2[\"opt.storageExpense\"]\n  F2 --> O2[\"来源 · opt\"]\n  M0 --> F3[\"opt.financingExpense\"]\n  F3 --> O3[\"来源 · opt\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob\n  class F2 fd\n  class O2 ob\n  class F3 fd\n  class O3 ob"
+        }
+      ],
+      "focus": [
+        "BHV-EVALUATE",
+        "OBJ-OPTION",
+        "QR-OPTIONS",
+        "RULE-COST"
+      ]
+    }
+  ],
+  "panels": {
+    "OBJ-OPTION": {
+      "kind": "object",
+      "badge": "对象",
+      "title": "Purchase option",
+      "subtitle": "OBJ-OPTION",
+      "chips": [],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "对象 ID",
+              "OBJ-OPTION"
+            ],
+            [
+              "别名",
+              "OPTION"
+            ],
+            [
+              "说明",
+              "Alternative, not an executed purchase. A is comparison baseline; incremental expenses for B only."
+            ],
+            [
+              "生命周期",
+              "—"
+            ],
+            [
+              "业务段",
+              "—"
+            ],
+            [
+              "关联边数",
+              "2"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "属性（5）",
+          "head": [
+            "字段",
+            "名称",
+            "类型",
+            "必填",
+            "唯一",
+            "说明"
+          ],
+          "rows": [
+            [
+              "quantity",
+              "quantity",
+              "Integer",
+              "",
+              "",
+              ""
+            ],
+            [
+              "unitPrice",
+              "unitPrice",
+              "Decimal",
+              "",
+              "",
+              ""
+            ],
+            [
+              "consumed",
+              "consumed",
+              "Integer",
+              "",
+              "",
+              ""
+            ],
+            [
+              "storageExpense",
+              "storageExpense",
+              "Decimal",
+              "",
+              "",
+              ""
+            ],
+            [
+              "financingExpense",
+              "financingExpense",
+              "Decimal",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "相关行为（1）",
+          "items": [
+            "BHV-EVALUATE Evaluate purchase alternatives"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "支撑报表（1）",
+          "items": [
+            "QR-OPTIONS Purchase alternative economics"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "identityCriteria",
+              "Decision case and alternative identity; common product and period"
+            ],
+            [
+              "contextName",
+              "Purchase evaluation"
+            ]
+          ]
+        }
+      ]
+    },
+    "BHV-EVALUATE": {
+      "kind": "behavior",
+      "badge": "行为",
+      "title": "Evaluate purchase alternatives",
+      "subtitle": "BHV-EVALUATE",
+      "chips": [
+        {
+          "label": "QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "USER_ACTION",
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "行为 ID",
+              "BHV-EVALUATE"
+            ],
+            [
+              "所属对象",
+              "OBJ-OPTION Purchase option"
+            ],
+            [
+              "行为类型",
+              "QUERY"
+            ],
+            [
+              "触发方式",
+              "USER_ACTION"
+            ],
+            [
+              "所属场景",
+              "—"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "操作步骤",
+          "text": "Proposed comparison, not observed approval. Compare acquisition outlay, closing stock at cost and incremental period expense; require demand and payment terms before lifetime or cash conclusions."
+        },
+        {
+          "type": "list",
+          "title": "引用规则（1）",
+          "items": [
+            "RULE-COST Comparable period cost"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "绑定报表",
+          "rows": [
+            [
+              "报表",
+              "QR-OPTIONS Purchase alternative economics"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ]
+          ]
+        }
+      ]
+    },
+    "RULE-COST": {
+      "kind": "rule",
+      "badge": "规则",
+      "title": "Comparable period cost",
+      "subtitle": "RULE-COST",
+      "chips": [
+        {
+          "label": "DERIVATION",
+          "kind": "stage"
+        },
+        {
+          "label": null,
+          "kind": "stage"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "基本信息",
+          "rows": [
+            [
+              "规则 ID",
+              "RULE-COST"
+            ],
+            [
+              "规则类型",
+              "DERIVATION"
+            ],
+            [
+              "输出类型",
+              "Decimal"
+            ],
+            [
+              "执行方式",
+              "—"
+            ],
+            [
+              "超时",
+              "—"
+            ],
+            [
+              "外部引擎",
+              "—"
+            ],
+            [
+              "版本",
+              "1.0"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "说明",
+          "text": "Analytical definition, not company accounting policy. Assumes consumed units valued at option unit cost."
+        },
+        {
+          "type": "text",
+          "title": "判定表达式",
+          "text": "consumed * unitPrice + storageExpense + financingExpense"
+        },
+        {
+          "type": "table",
+          "title": "输入参数（4）",
+          "head": [
+            "参数",
+            "类型",
+            "来源字段",
+            "必填",
+            "说明"
+          ],
+          "rows": [
+            [
+              "consumed",
+              "Integer",
+              "OBJ-OPTION.consumed",
+              "",
+              ""
+            ],
+            [
+              "unitPrice",
+              "Decimal",
+              "OBJ-OPTION.unitPrice",
+              "",
+              ""
+            ],
+            [
+              "storageExpense",
+              "Decimal",
+              "OBJ-OPTION.storageExpense",
+              "",
+              ""
+            ],
+            [
+              "financingExpense",
+              "Decimal",
+              "OBJ-OPTION.financingExpense",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "被以下行为引用（1）",
+          "items": [
+            "BHV-EVALUATE Evaluate purchase alternatives"
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "unknownInputHandling",
+              "Missing cost inputs block result; baseline zero means incremental comparison only."
+            ]
+          ]
+        }
+      ]
+    },
+    "QR-OPTIONS": {
+      "kind": "report",
+      "badge": "报表",
+      "title": "Purchase alternative economics",
+      "subtitle": "QR-OPTIONS",
+      "chips": [
+        {
+          "label": "DETAIL_QUERY",
+          "kind": "stage"
+        },
+        {
+          "label": "3 个指标",
+          "kind": "tag"
+        }
+      ],
+      "sections": [
+        {
+          "type": "kv",
+          "title": "报表概览",
+          "rows": [
+            [
+              "报表 ID",
+              "QR-OPTIONS"
+            ],
+            [
+              "报表类型",
+              "DETAIL_QUERY"
+            ],
+            [
+              "别名",
+              "OPTIONS"
+            ],
+            [
+              "查询行为",
+              "BHV-EVALUATE Evaluate purchase alternatives"
+            ],
+            [
+              "主数据源",
+              "Purchase option"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "title": "指标口径说明",
+          "text": "Compare alternatives without assuming execution."
+        },
+        {
+          "type": "metrics",
+          "title": "指标口径与归因树（三层：指标 → 口径/字段 → 来源对象）",
+          "items": [
+            {
+              "key": "acquisitionValue",
+              "label": "acquisitionValue",
+              "dataType": "Decimal",
+              "agg": "NONE",
+              "formula": "opt.quantity * opt.unitPrice",
+              "mermaid": "graph TD\n  R0[\"报表 · Purchase alternative econo…\"]\n  R0 --> M0[\"指标 · acquisitionValue\"]\n  M0 --> F0[\"opt.quantity\"]\n  F0 --> O0[\"来源 · opt\"]\n  M0 --> F1[\"opt.unitPrice\"]\n  F1 --> O1[\"来源 · opt\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob"
+            },
+            {
+              "key": "closingStockAtCost",
+              "label": "closingStockAtCost",
+              "dataType": "Decimal",
+              "agg": "NONE",
+              "formula": "(opt.quantity - opt.consumed) * opt.unitPrice",
+              "mermaid": "graph TD\n  R0[\"报表 · Purchase alternative econo…\"]\n  R0 --> M0[\"指标 · closingStockAtCost\"]\n  M0 --> F0[\"opt.quantity\"]\n  F0 --> O0[\"来源 · opt\"]\n  M0 --> F1[\"opt.consumed\"]\n  F1 --> O1[\"来源 · opt\"]\n  M0 --> F2[\"opt.unitPrice\"]\n  F2 --> O2[\"来源 · opt\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob\n  class F2 fd\n  class O2 ob"
+            },
+            {
+              "key": "comparablePeriodCost",
+              "label": "comparablePeriodCost",
+              "dataType": "Decimal",
+              "agg": "NONE",
+              "formula": "opt.consumed * opt.unitPrice + opt.storageExpense + opt.financingExpense",
+              "mermaid": "graph TD\n  R0[\"报表 · Purchase alternative econo…\"]\n  R0 --> M0[\"指标 · comparablePeriodCost\"]\n  M0 --> F0[\"opt.consumed\"]\n  F0 --> O0[\"来源 · opt\"]\n  M0 --> F1[\"opt.unitPrice\"]\n  F1 --> O1[\"来源 · opt\"]\n  M0 --> F2[\"opt.storageExpense\"]\n  F2 --> O2[\"来源 · opt\"]\n  M0 --> F3[\"opt.financingExpense\"]\n  F3 --> O3[\"来源 · opt\"]\n  classDef rp fill:#E6F6F2,stroke:#12805A,stroke-width:1.5px,color:#0F4C3A\n  classDef mt fill:#E8F0FE,stroke:#3A6FD8,stroke-width:1.5px,color:#1B3A6B\n  classDef ag fill:#FFF4E0,stroke:#D98A16,stroke-width:1.2px,color:#6B4400\n  classDef fd fill:#F4F6FA,stroke:#A7B0C0,stroke-width:1px,color:#334055\n  classDef ob fill:#F3EBFB,stroke:#7C4DBE,stroke-width:1.2px,color:#3F2363\n  class R0 rp\n  class M0 mt\n  class F0 fd\n  class O0 ob\n  class F1 fd\n  class O1 ob\n  class F2 fd\n  class O2 ob\n  class F3 fd\n  class O3 ob"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "title": "数据源（1）",
+          "head": [
+            "对象",
+            "别名",
+            "主源"
+          ],
+          "rows": [
+            [
+              "Purchase option",
+              "opt",
+              "是"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "title": "结果列（3）",
+          "head": [
+            "列",
+            "名称",
+            "类型",
+            "聚合",
+            "表达式"
+          ],
+          "rows": [
+            [
+              "acquisitionValue",
+              "acquisitionValue",
+              "Decimal",
+              "NONE",
+              "opt.quantity * opt.unitPrice"
+            ],
+            [
+              "closingStockAtCost",
+              "closingStockAtCost",
+              "Decimal",
+              "NONE",
+              "(opt.quantity - opt.consumed) * opt.unitPrice"
+            ],
+            [
+              "comparablePeriodCost",
+              "comparablePeriodCost",
+              "Decimal",
+              "NONE",
+              "opt.consumed * opt.unitPrice + opt.storageExpense + opt.financingExpense"
+            ]
+          ]
+        },
+        {
+          "type": "kv",
+          "title": "Business semantics",
+          "rows": [
+            [
+              "decisionPurpose",
+              "Compare unit discount with inventory and incremental expenses"
+            ],
+            [
+              "metricDefinition",
+              "Acquisition value is not cash paid; closing stock assumes no opening stock or adjustments; period cost is comparative, not total enterprise profit."
+            ],
+            [
+              "measurementGrain",
+              "One option per decision case, same product, period and currency"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 1,
+    "items": [
+      {
+        "level": "warn",
+        "code": "BUDGET",
+        "message": "场景数量 0 不在建议区间 4-8（硬上限 10）"
+      }
+    ]
+  }
+}

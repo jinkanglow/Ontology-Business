@@ -1,0 +1,42 @@
+{
+  "model": "RULE",
+  "collections": {
+    "rules": [
+      {
+        "id": "RULE-COST",
+        "name": "Comparable period cost",
+        "ruleType": "DERIVATION",
+        "description": "Analytical definition, not company accounting policy. Assumes consumed units valued at option unit cost.",
+        "inputParams": [
+          {
+            "name": "consumed",
+            "type": "Integer",
+            "sourceField": "OBJ-OPTION.consumed"
+          },
+          {
+            "name": "unitPrice",
+            "type": "Decimal",
+            "sourceField": "OBJ-OPTION.unitPrice"
+          },
+          {
+            "name": "storageExpense",
+            "type": "Decimal",
+            "sourceField": "OBJ-OPTION.storageExpense"
+          },
+          {
+            "name": "financingExpense",
+            "type": "Decimal",
+            "sourceField": "OBJ-OPTION.financingExpense"
+          }
+        ],
+        "outputType": "Decimal",
+        "expression": "consumed * unitPrice + storageExpense + financingExpense",
+        "reusedBy": [
+          "BHV-EVALUATE"
+        ],
+        "version": "1.0",
+        "unknownInputHandling": "Missing cost inputs block result; baseline zero means incremental comparison only."
+      }
+    ]
+  }
+}

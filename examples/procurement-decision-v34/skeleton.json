@@ -1,0 +1,21 @@
+{
+  "domain": "Purchase option evaluation",
+  "nodes": [
+    {
+      "id": "OBJ-OPTION",
+      "kind": "aggregates"
+    },
+    {
+      "id": "BHV-EVALUATE",
+      "kind": "behaviors"
+    },
+    {
+      "id": "RULE-COST",
+      "kind": "rules"
+    },
+    {
+      "id": "QR-OPTIONS",
+      "kind": "query_reports"
+    }
+  ]
+}

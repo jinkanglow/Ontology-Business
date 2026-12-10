@@ -1,0 +1,13 @@
+model_type: BEHAVIOR
+version: '1.0'
+domain: Purchase option evaluation
+behaviors:
+- id: BHV-EVALUATE
+  name: Evaluate purchase alternatives
+  ownerEntity: OBJ-OPTION
+  behaviorType: QUERY
+  triggerType: USER_ACTION
+  operationSteps: Proposed comparison, not observed approval. Compare acquisition outlay, closing stock at cost and incremental period expense; require demand and payment terms before lifetime or cash conclusions.
+  appliedRules:
+  - RULE-COST
+  queryReportRef: QR-OPTIONS

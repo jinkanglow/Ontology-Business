@@ -1,0 +1,20 @@
+{
+  "note": "节点级旁挂信息（能力归属/文档证据），不进入 YAML",
+  "nodes": {
+    "OBJ-PO": {
+      "_evidence": "v2.7 procure-to-pay source packet"
+    },
+    "OBJ-RECEIPT": {
+      "_evidence": "v2.7 procure-to-pay source packet"
+    },
+    "OBJ-INSPECTION": {
+      "_evidence": "v2.7 procure-to-pay source packet"
+    },
+    "OBJ-INVOICE": {
+      "_evidence": "v2.7 procure-to-pay source packet"
+    },
+    "OBJ-PAYMENT": {
+      "_evidence": "v2.7 procure-to-pay source packet"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "model_type": "RULE",
+  "version": "2.0",
+  "domain": "Procure to pay",
+  "rules": [
+    {
+      "id": "RULE-PO",
+      "name": "Preserve Purchase commitment distinction",
+      "ruleType": "VALIDATION",
+      "description": "Proposed model constraint, not asserted company policy.",
+      "inputParams": [
+        {
+          "name": "orderedQuantity",
+          "type": "Integer",
+          "sourceField": "OBJ-PO.orderedQuantity"
+        }
+      ],
+      "outputType": "Boolean",
+      "expression": "orderedQuantity is present",
+      "reusedBy": [
+        "BHV-PO"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "RULE-RECEIPT",
+      "name": "Preserve Goods receipt distinction",
+      "ruleType": "VALIDATION",
+      "description": "Proposed model constraint, not asserted company policy.",
+      "inputParams": [
+        {
+          "name": "receivedQuantity",
+          "type": "Integer",
+          "sourceField": "OBJ-RECEIPT.receivedQuantity"
+        }
+      ],
+      "outputType": "Boolean",
+      "expression": "receivedQuantity is present",
+      "reusedBy": [
+        "BHV-RECEIPT"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "RULE-INSPECTION",
+      "name": "Preserve Inspection result distinction",
+      "ruleType": "VALIDATION",
+      "description": "Proposed model constraint, not asserted company policy.",
+      "inputParams": [
+        {
+          "name": "acceptedQuantity",
+          "type": "Integer",
+          "sourceField": "OBJ-INSPECTION.acceptedQuantity"
+        }
+      ],
+      "outputType": "Boolean",
+      "expression": "acceptedQuantity is present",
+      "reusedBy": [
+        "BHV-INSPECTION"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "RULE-INVOICE",
+      "name": "Preserve Supplier invoice distinction",
+      "ruleType": "VALIDATION",
+      "description": "Proposed model constraint, not asserted company policy.",
+      "inputParams": [
+        {
+          "name": "invoiceAmount",
+          "type": "Money",
+          "sourceField": "OBJ-INVOICE.invoiceAmount"
+        }
+      ],
+      "outputType": "Boolean",
+      "expression": "invoiceAmount is present",
+      "reusedBy": [
+        "BHV-INVOICE"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "RULE-PAYMENT",
+      "name": "Preserve Payment distinction",
+      "ruleType": "VALIDATION",
+      "description": "Proposed model constraint, not asserted company policy.",
+      "inputParams": [
+        {
+          "name": "cashAmount",
+          "type": "Money",
+          "sourceField": "OBJ-PAYMENT.cashAmount"
+        }
+      ],
+      "outputType": "Boolean",
+      "expression": "cashAmount is present",
+      "reusedBy": [
+        "BHV-PAYMENT"
+      ],
+      "version": "1.0"
+    }
+  ]
+}

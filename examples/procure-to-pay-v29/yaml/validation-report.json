@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-10 11:21:40",
+    "sourceDir": "/mnt/data/ontology-business-map-v2.9/examples/procure-to-pay-v29/yaml",
+    "sourceFiles": [
+      "m1-object-model.yaml",
+      "m2-behavior-model.yaml",
+      "m3-rule-model.yaml",
+      "m4-scenario-model.yaml",
+      "m7-report-model.yaml",
+      "me-event-model.yaml"
+    ]
+  },
+  "summary": {
+    "errors": 0,
+    "warnings": 9,
+    "counts": {
+      "aggregates": 5,
+      "associations": 4,
+      "dictionaries": 0,
+      "behaviors": 11,
+      "rules": 5,
+      "events": 5,
+      "scenarios": 4,
+      "reports": 6
+    }
+  },
+  "items": [
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-PO 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-PO"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-RECEIPT 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-RECEIPT"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-INSPECTION 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-INSPECTION"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-INVOICE 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-INVOICE"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-PAYMENT 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-PAYMENT"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "M4_TRIGGER_EXTERNAL",
+      "message": "SCN-RECEIPT 的触发事件 EVT-PO 未在本场景步骤中产生（作为外部前置事件）",
+      "refs": [
+        "SCN-RECEIPT"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "M4_TRIGGER_EXTERNAL",
+      "message": "SCN-INSPECTION 的触发事件 EVT-PO 未在本场景步骤中产生（作为外部前置事件）",
+      "refs": [
+        "SCN-INSPECTION"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "M4_TRIGGER_EXTERNAL",
+      "message": "SCN-INVOICE 的触发事件 EVT-PO 未在本场景步骤中产生（作为外部前置事件）",
+      "refs": [
+        "SCN-INVOICE"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "M4_TRIGGER_EXTERNAL",
+      "message": "SCN-PAYMENT 的触发事件 EVT-PO 未在本场景步骤中产生（作为外部前置事件）",
+      "refs": [
+        "SCN-PAYMENT"
+      ]
+    }
+  ]
+}
