@@ -1,0 +1,101 @@
+{
+  "domain": "Trip economic reconciliation",
+  "nodes": [
+    {
+      "id": "OBJ-TRIP",
+      "kind": "aggregates"
+    },
+    {
+      "id": "OBJ-FEE",
+      "kind": "aggregates"
+    },
+    {
+      "id": "OBJ-PAY",
+      "kind": "aggregates"
+    },
+    {
+      "id": "OBJ-REFUND",
+      "kind": "aggregates"
+    },
+    {
+      "id": "OBJ-FUEL",
+      "kind": "aggregates"
+    },
+    {
+      "id": "ASSOC-FEE",
+      "kind": "aggregate_associations"
+    },
+    {
+      "id": "ASSOC-PAY",
+      "kind": "aggregate_associations"
+    },
+    {
+      "id": "ASSOC-REFUND",
+      "kind": "aggregate_associations"
+    },
+    {
+      "id": "ASSOC-FUEL",
+      "kind": "aggregate_associations"
+    },
+    {
+      "id": "BHV-TRIP",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-FEE",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-PAY",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-REFUND",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-FUEL",
+      "kind": "behaviors"
+    },
+    {
+      "id": "BHV-RECON",
+      "kind": "behaviors"
+    },
+    {
+      "id": "RULE-ORIGINAL",
+      "kind": "rules"
+    },
+    {
+      "id": "RULE-ALLOCATION",
+      "kind": "rules"
+    },
+    {
+      "id": "EVT-TRIP",
+      "kind": "events"
+    },
+    {
+      "id": "EVT-FEE",
+      "kind": "events"
+    },
+    {
+      "id": "EVT-PAY",
+      "kind": "events"
+    },
+    {
+      "id": "EVT-REFUND",
+      "kind": "events"
+    },
+    {
+      "id": "EVT-FUEL",
+      "kind": "events"
+    },
+    {
+      "id": "SCN-REVIEW",
+      "kind": "event_scenarios"
+    },
+    {
+      "id": "QR-RECON",
+      "kind": "query_reports"
+    }
+  ]
+}

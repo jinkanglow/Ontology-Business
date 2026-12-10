@@ -1,0 +1,28 @@
+{
+  "model": "SCENARIO",
+  "collections": {
+    "event_scenarios": [
+      {
+        "id": "SCN-REVIEW",
+        "name": "Proposed refund reconciliation review",
+        "description": "Proposed review workflow, not observed chronology or platform procedure. Missing allocation blocks final settlement conclusion.",
+        "sourceObjectRef": "OBJ-TRIP",
+        "targetObjectRefs": [
+          "OBJ-REFUND",
+          "OBJ-PAY",
+          "OBJ-FEE",
+          "OBJ-FUEL"
+        ],
+        "triggerEventRef": "EVT-REFUND",
+        "steps": [
+          {
+            "stepId": "S1",
+            "stepType": "BEHAVIOR_CALL",
+            "behaviorRef": "BHV-RECON",
+            "nextSteps": []
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "model": "OBJECT",
+  "collections": {
+    "aggregates": [
+      {
+        "id": "OBJ-TRIP",
+        "name": "Trip",
+        "alias": "TRIP",
+        "description": "Completed service and app closure are distinct from financial discharge.",
+        "aggregateType": "AGGREGATE_ROOT",
+        "attributes": [
+          {
+            "name": "fare",
+            "label": "fare",
+            "type": "Decimal"
+          },
+          {
+            "name": "closed",
+            "label": "closed",
+            "type": "Boolean"
+          },
+          {
+            "name": "serviceCompleted",
+            "label": "Service completed",
+            "type": "Boolean",
+            "description": "Operational fact; not acceptance or discharge."
+          }
+        ],
+        "identityCriteria": "Trip-linked source record; actual record identifiers unavailable.",
+        "contextName": "Service",
+        "_evidence": "source.md",
+        "businessMeaning": "Service completion and app closure are independent observations; contractual acceptance, financial discharge and dispute status are not supplied."
+      },
+      {
+        "id": "OBJ-FEE",
+        "name": "Original commission",
+        "alias": "FEE",
+        "description": "Original platform fee; later adjustments unknown.",
+        "aggregateType": "AGGREGATE_ROOT",
+        "attributes": [
+          {
+            "name": "commission",
+            "label": "commission",
+            "type": "Decimal"
+          }
+        ],
+        "identityCriteria": "Trip-linked source record; actual record identifiers unavailable.",
+        "contextName": "Economic reconciliation",
+        "_evidence": "source.md"
+      },
+      {
+        "id": "OBJ-PAY",
+        "name": "Driver payment",
+        "alias": "PAY",
+        "description": "Recorded cash paid, not entitlement.",
+        "aggregateType": "AGGREGATE_ROOT",
+        "attributes": [
+          {
+            "name": "paid",
+            "label": "paid",
+            "type": "Decimal"
+          },
+          {
+            "name": "paymentRecordId",
+            "label": "paymentRecordId",
+            "type": "String",
+            "description": "Identity of original cash record"
+          },
+          {
+            "name": "effectiveTime",
+            "label": "effectiveTime",
+            "type": "String"
+          },
+          {
+            "name": "recordedTime",
+            "label": "recordedTime",
+            "type": "String"
+          },
+          {
+            "name": "replacementForId",
+            "label": "replacementForId",
+            "type": "String"
+          }
+        ],
+        "identityCriteria": "One distinct payment record; replacement is another record, not an overwrite.",
+        "contextName": "Economic reconciliation",
+        "_evidence": "source.md",
+        "businessMeaning": "One positive cash movement; aggregate independently at cutoff."
+      },
+      {
+        "id": "OBJ-REFUND",
+        "name": "Passenger refund",
+        "alias": "REFUND",
+        "description": "Refund occurrence does not establish economic bearer.",
+        "aggregateType": "AGGREGATE_ROOT",
+        "attributes": [
+          {
+            "name": "refund",
+            "label": "refund",
+            "type": "Decimal"
+          }
+        ],
+        "identityCriteria": "Trip-linked source record; actual record identifiers unavailable.",
+        "contextName": "Economic reconciliation",
+        "_evidence": "source.md",
+        "businessMeaning": "Passenger refund is a fact; economic bearer and authorization are separate unknowns."
+      },
+      {
+        "id": "OBJ-FUEL",
+        "name": "Driver fuel cost",
+        "alias": "FUEL",
+        "description": "Fuel only; not total operating expense.",
+        "aggregateType": "AGGREGATE_ROOT",
+        "attributes": [
+          {
+            "name": "fuel",
+            "label": "fuel",
+            "type": "Decimal"
+          }
+        ],
+        "identityCriteria": "Trip-linked source record; actual record identifiers unavailable.",
+        "contextName": "Economic reconciliation",
+        "_evidence": "source.md"
+      },
+      {
+        "id": "OBJ-REVERSAL",
+        "name": "Cash reversal",
+        "alias": "REVERSAL",
+        "description": "Independent confirmed offset of a payment; not a clerical correction.",
+        "aggregateType": "AGGREGATE_ROOT",
+        "identityCriteria": "Distinct reversal record ID linked to original payment.",
+        "attributes": [
+          {
+            "name": "reversalId",
+            "label": "reversalId",
+            "type": "String"
+          },
+          {
+            "name": "originalPaymentId",
+            "label": "originalPaymentId",
+            "type": "String"
+          },
+          {
+            "name": "amount",
+            "label": "amount",
+            "type": "Decimal"
+          },
+          {
+            "name": "effectiveTime",
+            "label": "effectiveTime",
+            "type": "String"
+          },
+          {
+            "name": "recordedTime",
+            "label": "recordedTime",
+            "type": "String"
+          }
+        ],
+        "_evidence": "source.md"
+      }
+    ],
+    "aggregate_associations": [
+      {
+        "id": "ASSOC-FEE",
+        "sourceAggregate": "OBJ-FEE",
+        "targetAggregate": "OBJ-TRIP",
+        "cardinality": "MANY_TO_ONE",
+        "description": "Proposed trip linkage; verify source keys before aggregation."
+      },
+      {
+        "id": "ASSOC-PAY",
+        "sourceAggregate": "OBJ-PAY",
+        "targetAggregate": "OBJ-TRIP",
+        "cardinality": "MANY_TO_ONE",
+        "description": "Proposed trip linkage; verify source keys before aggregation."
+      },
+      {
+        "id": "ASSOC-REFUND",
+        "sourceAggregate": "OBJ-REFUND",
+        "targetAggregate": "OBJ-TRIP",
+        "cardinality": "MANY_TO_ONE",
+        "description": "Proposed trip linkage; verify source keys before aggregation."
+      },
+      {
+        "id": "ASSOC-FUEL",
+        "sourceAggregate": "OBJ-FUEL",
+        "targetAggregate": "OBJ-TRIP",
+        "cardinality": "MANY_TO_ONE",
+        "description": "Proposed trip linkage; verify source keys before aggregation."
+      },
+      {
+        "id": "ASSOC-REVERSAL",
+        "sourceAggregate": "OBJ-REVERSAL",
+        "targetAggregate": "OBJ-PAY",
+        "cardinality": "MANY_TO_ONE",
+        "description": "Original payment linkage; verify identity and cumulative reversal limit."
+      }
+    ],
+    "data_dictionaries": []
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "model_type": "RULE",
+  "version": "2.0",
+  "domain": "Trip economic reconciliation",
+  "rules": [
+    {
+      "id": "RULE-ORIGINAL",
+      "name": "Original driver entitlement",
+      "ruleType": "DERIVATION",
+      "description": "Before refund; assumes fare less original commission defines original driver entitlement.",
+      "inputParams": [
+        {
+          "name": "fare",
+          "type": "Decimal",
+          "sourceField": "OBJ-TRIP.fare"
+        },
+        {
+          "name": "commission",
+          "type": "Decimal",
+          "sourceField": "OBJ-FEE.commission"
+        }
+      ],
+      "outputType": "Decimal",
+      "expression": "fare - commission",
+      "reusedBy": [
+        "BHV-RECON"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "RULE-ALLOCATION",
+      "name": "Refund allocation evidence gate",
+      "ruleType": "VALIDATION",
+      "description": "Do not infer bearer from passenger refund or app closure.",
+      "inputParams": [
+        {
+          "name": "refund",
+          "type": "Decimal",
+          "sourceField": "OBJ-REFUND.refund"
+        }
+      ],
+      "outputType": "Boolean",
+      "expression": "Require verified refund allocation and commission adjustment terms before final entitlement calculation",
+      "reusedBy": [
+        "BHV-RECON"
+      ],
+      "version": "1.0",
+      "unknownInputHandling": "Final entitlement and outstanding settlement remain unknown."
+    }
+  ]
+}

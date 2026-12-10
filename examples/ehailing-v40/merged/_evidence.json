@@ -1,0 +1,23 @@
+{
+  "note": "节点级旁挂信息（能力归属/文档证据），不进入 YAML",
+  "nodes": {
+    "OBJ-TRIP": {
+      "_evidence": "source.md"
+    },
+    "OBJ-FEE": {
+      "_evidence": "source.md"
+    },
+    "OBJ-PAY": {
+      "_evidence": "source.md"
+    },
+    "OBJ-REFUND": {
+      "_evidence": "source.md"
+    },
+    "OBJ-FUEL": {
+      "_evidence": "source.md"
+    },
+    "OBJ-REVERSAL": {
+      "_evidence": "source.md"
+    }
+  }
+}

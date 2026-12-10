@@ -1,0 +1,45 @@
+{
+  "model": "SCENARIO",
+  "collections": {
+    "event_scenarios": [
+      {
+        "id": "SCN-REVIEW",
+        "name": "Proposed refund reconciliation review",
+        "description": "Proposed read-only review, not actual platform chronology. Sequential evidence checks do not authorize a refund or discharge an obligation.",
+        "sourceObjectRef": "OBJ-TRIP",
+        "targetObjectRefs": [
+          "OBJ-REFUND",
+          "OBJ-PAY",
+          "OBJ-FEE",
+          "OBJ-FUEL"
+        ],
+        "triggerEventRef": "EVT-REFUND",
+        "steps": [
+          {
+            "stepId": "S1",
+            "stepType": "RULE_EVALUATE",
+            "ruleRef": "RULE-ALLOCATION",
+            "nextSteps": [
+              "S2"
+            ]
+          },
+          {
+            "stepId": "S2",
+            "stepType": "RULE_EVALUATE",
+            "ruleRef": "RULE-DISCHARGE",
+            "nextSteps": [
+              "S3"
+            ]
+          },
+          {
+            "stepId": "S3",
+            "stepType": "BEHAVIOR_CALL",
+            "behaviorRef": "BHV-RECON",
+            "nextSteps": []
+          }
+        ],
+        "acceptanceCriteria": "Report original comparison and explicit evidence gaps; no final entitlement or discharge assertion without verified terms. Review completion is not settlement completion."
+      }
+    ]
+  }
+}

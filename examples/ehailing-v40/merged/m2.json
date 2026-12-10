@@ -1,0 +1,78 @@
+{
+  "model_type": "BEHAVIOR",
+  "version": "1.0",
+  "domain": "Trip economic reconciliation",
+  "behaviors": [
+    {
+      "id": "BHV-TRIP",
+      "name": "Record Trip",
+      "ownerEntity": "OBJ-TRIP",
+      "behaviorType": "COMMAND",
+      "triggerType": "EXTERNAL",
+      "operationSteps": "Capture source fact; preserve unknown allocation and timing.",
+      "producedEvents": [
+        "EVT-TRIP"
+      ]
+    },
+    {
+      "id": "BHV-FEE",
+      "name": "Record Original commission",
+      "ownerEntity": "OBJ-FEE",
+      "behaviorType": "COMMAND",
+      "triggerType": "EXTERNAL",
+      "operationSteps": "Capture source fact; preserve unknown allocation and timing.",
+      "producedEvents": [
+        "EVT-FEE"
+      ]
+    },
+    {
+      "id": "BHV-PAY",
+      "name": "Record Driver payment",
+      "ownerEntity": "OBJ-PAY",
+      "behaviorType": "COMMAND",
+      "triggerType": "EXTERNAL",
+      "operationSteps": "Capture source fact; preserve unknown allocation and timing.",
+      "producedEvents": [
+        "EVT-PAY"
+      ]
+    },
+    {
+      "id": "BHV-REFUND",
+      "name": "Record Passenger refund",
+      "ownerEntity": "OBJ-REFUND",
+      "behaviorType": "COMMAND",
+      "triggerType": "EXTERNAL",
+      "operationSteps": "Capture source fact; preserve unknown allocation and timing.",
+      "producedEvents": [
+        "EVT-REFUND"
+      ]
+    },
+    {
+      "id": "BHV-FUEL",
+      "name": "Record Driver fuel cost",
+      "ownerEntity": "OBJ-FUEL",
+      "behaviorType": "COMMAND",
+      "triggerType": "EXTERNAL",
+      "operationSteps": "Capture source fact; preserve unknown allocation and timing.",
+      "producedEvents": [
+        "EVT-FUEL"
+      ]
+    },
+    {
+      "id": "BHV-RECON",
+      "name": "Reconcile trip economics",
+      "ownerEntity": "OBJ-TRIP",
+      "behaviorType": "QUERY",
+      "triggerType": "USER_ACTION",
+      "operationSteps": "Aggregate each source independently at trip and currency grain. Compare original entitlement and paid cash; withhold final entitlement until allocation evidence is available. Separately assess service completion, contractual acceptance, financial discharge and dispute evidence. Do not infer responsibility transfer from payment routing. Review original payment and separately evidenced reversals at common cutoff; distinguish correction from cash movement; never infer recovery from review completion.",
+      "appliedRules": [
+        "RULE-ORIGINAL",
+        "RULE-ALLOCATION",
+        "RULE-DISCHARGE",
+        "RULE-RECOVERY"
+      ],
+      "queryReportRef": "QR-RECON",
+      "businessOutcome": "Original comparison available; final entitlement and discharge withheld when evidence is missing."
+    }
+  ]
+}

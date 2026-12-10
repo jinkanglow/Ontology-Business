@@ -1,0 +1,67 @@
+model_type: REPORT
+version: '1.0'
+domain: Trip economic reconciliation
+query_reports:
+- id: QR-RECON
+  name: Trip economic reconciliation
+  alias: RECON
+  objectType: DETAIL_QUERY
+  description: Original entitlement and cash measures; final entitlement is evidence blocked.
+  behaviorRef: BHV-RECON
+  sourceObjects:
+  - objectRef: OBJ-TRIP
+    alias: trip
+    primary: true
+  - objectRef: OBJ-FEE
+    alias: fee
+    primary: false
+  - objectRef: OBJ-PAY
+    alias: pay
+    primary: false
+  - objectRef: OBJ-REFUND
+    alias: refund
+    primary: false
+  - objectRef: OBJ-FUEL
+    alias: fuel
+    primary: false
+  - objectRef: OBJ-REVERSAL
+    alias: rev
+    primary: false
+  resultColumns:
+  - name: originalEntitlement
+    label: originalEntitlement
+    dataType: Decimal
+    sourceExpression: trip.fare - fee.commission
+    aggregateFunction: NONE
+  - name: originalUnpaidDifference
+    label: originalUnpaidDifference
+    dataType: Decimal
+    sourceExpression: trip.fare - fee.commission - (SUM(pay.paid) - SUM(rev.amount))
+    aggregateFunction: NONE
+  - name: cashLessFuel
+    label: cashLessFuel
+    dataType: Decimal
+    sourceExpression: SUM(pay.paid) - SUM(rev.amount) - fuel.fuel
+    aggregateFunction: NONE
+  - name: originalContributionAfterFuel
+    label: originalContributionAfterFuel
+    dataType: Decimal
+    sourceExpression: trip.fare - fee.commission - fuel.fuel
+    aggregateFunction: NONE
+  - name: refundAmount
+    label: refundAmount
+    dataType: Decimal
+    sourceExpression: refund.refund
+    aggregateFunction: NONE
+  - name: netCashAfterReversal
+    label: Net cash after confirmed reversal
+    dataType: Decimal
+    sourceExpression: SUM(pay.paid) - SUM(rev.amount)
+    aggregateFunction: NONE
+  version: '1.0'
+  metricDefinition: Original unpaid difference is not final collectible amount. Cash less fuel and original contribution are not net profit. Final entitlement unknown. Discharge, contractual acceptance
+    and dispute status unknown; no inferred dispute from missing evidence. Net cash after reversal requires complete linked cash movements at cutoff; missing reversal evidence is not zero. Corrections do
+    not constitute cash reversals. Payment and reversal are distinct records; independently sum each at effective cutoff; missing completeness is not zero. Original unpaid difference compares original conditional
+    entitlement with net cash, not legal liability.
+  measurementGrain: One trip, MYR; independently aggregate source records before joining; verify keys and cutoff.
+  decisionPurpose: Distinguish original entitlement, cash, refund and contribution.

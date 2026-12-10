@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-10 17:49:02",
+    "sourceDir": "/mnt/data/ontology-business-map-v4.0/examples/ehailing-v40/yaml",
+    "sourceFiles": [
+      "m1-object-model.yaml",
+      "m2-behavior-model.yaml",
+      "m3-rule-model.yaml",
+      "m4-scenario-model.yaml",
+      "m7-report-model.yaml",
+      "me-event-model.yaml"
+    ]
+  },
+  "summary": {
+    "errors": 0,
+    "warnings": 12,
+    "counts": {
+      "aggregates": 6,
+      "associations": 5,
+      "dictionaries": 0,
+      "behaviors": 6,
+      "rules": 4,
+      "events": 5,
+      "scenarios": 1,
+      "reports": 1
+    }
+  },
+  "items": [
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-TRIP 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-TRIP"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-FEE 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-FEE"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-PAY 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-PAY"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-REFUND 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-REFUND"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "ME_SUBSCRIBER",
+      "message": "EVT-FUEL 没有订阅者，事件将无消费方",
+      "refs": [
+        "EVT-FUEL"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "BUDGET",
+      "message": "场景数量 1 不在建议区间 4-8（硬上限 10）",
+      "refs": []
+    },
+    {
+      "level": "warn",
+      "code": "M4_TRIGGER_EXTERNAL",
+      "message": "SCN-REVIEW 的触发事件 EVT-REFUND 未在本场景步骤中产生（作为外部前置事件）",
+      "refs": [
+        "SCN-REVIEW"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "M4_TARGET_INDIRECT",
+      "message": "SCN-REVIEW 的目标对象 OBJ-REFUND 未直接出现在步骤行为中（作为结果对象）",
+      "refs": [
+        "SCN-REVIEW",
+        "OBJ-REFUND"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "M4_TARGET_INDIRECT",
+      "message": "SCN-REVIEW 的目标对象 OBJ-PAY 未直接出现在步骤行为中（作为结果对象）",
+      "refs": [
+        "SCN-REVIEW",
+        "OBJ-PAY"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "M4_TARGET_INDIRECT",
+      "message": "SCN-REVIEW 的目标对象 OBJ-FEE 未直接出现在步骤行为中（作为结果对象）",
+      "refs": [
+        "SCN-REVIEW",
+        "OBJ-FEE"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "M4_TARGET_INDIRECT",
+      "message": "SCN-REVIEW 的目标对象 OBJ-FUEL 未直接出现在步骤行为中（作为结果对象）",
+      "refs": [
+        "SCN-REVIEW",
+        "OBJ-FUEL"
+      ]
+    },
+    {
+      "level": "warn",
+      "code": "COVERAGE_OBJECT",
+      "message": "对象 OBJ-REVERSAL 没有直连行为（作为被引用主数据可接受）",
+      "refs": [
+        "OBJ-REVERSAL"
+      ]
+    }
+  ]
+}

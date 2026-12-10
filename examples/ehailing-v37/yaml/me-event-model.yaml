@@ -1,0 +1,67 @@
+model_type: EVENT
+version: '1.0'
+domain: Trip economic reconciliation
+events:
+- eventId: EVT-TRIP
+  eventName: Trip recorded
+  producerType: BEHAVIOR
+  producerBehaviorRef: BHV-TRIP
+  producerEntityRef: OBJ-TRIP
+  payload:
+  - name: fare
+    type: Decimal
+    sourceField: OBJ-TRIP.fare
+  - name: closed
+    type: Boolean
+    sourceField: OBJ-TRIP.closed
+  ordering: BEST_EFFORT
+  version: '1.0'
+  factMeaning: Completed service and app closure are distinct from financial discharge.
+- eventId: EVT-FEE
+  eventName: Original commission recorded
+  producerType: BEHAVIOR
+  producerBehaviorRef: BHV-FEE
+  producerEntityRef: OBJ-FEE
+  payload:
+  - name: commission
+    type: Decimal
+    sourceField: OBJ-FEE.commission
+  ordering: BEST_EFFORT
+  version: '1.0'
+  factMeaning: Original platform fee; later adjustments unknown.
+- eventId: EVT-PAY
+  eventName: Driver payment recorded
+  producerType: BEHAVIOR
+  producerBehaviorRef: BHV-PAY
+  producerEntityRef: OBJ-PAY
+  payload:
+  - name: paid
+    type: Decimal
+    sourceField: OBJ-PAY.paid
+  ordering: BEST_EFFORT
+  version: '1.0'
+  factMeaning: Recorded cash paid, not entitlement.
+- eventId: EVT-REFUND
+  eventName: Passenger refund recorded
+  producerType: BEHAVIOR
+  producerBehaviorRef: BHV-REFUND
+  producerEntityRef: OBJ-REFUND
+  payload:
+  - name: refund
+    type: Decimal
+    sourceField: OBJ-REFUND.refund
+  ordering: BEST_EFFORT
+  version: '1.0'
+  factMeaning: Refund occurrence does not establish economic bearer.
+- eventId: EVT-FUEL
+  eventName: Driver fuel cost recorded
+  producerType: BEHAVIOR
+  producerBehaviorRef: BHV-FUEL
+  producerEntityRef: OBJ-FUEL
+  payload:
+  - name: fuel
+    type: Decimal
+    sourceField: OBJ-FUEL.fuel
+  ordering: BEST_EFFORT
+  version: '1.0'
+  factMeaning: Fuel only; not total operating expense.
