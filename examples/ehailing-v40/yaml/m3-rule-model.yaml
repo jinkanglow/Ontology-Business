@@ -66,3 +66,111 @@ rules:
   - BHV-RECON
   version: '1.0'
   unknownInputHandling: Net cash and recovery remain unknown if adjustment completeness or linkage is missing; no inferred discharge.
+- id: RULE-CANCEL-FEE
+  name: Cancellation fee eligibility
+  ruleType: DERIVATION
+  description: Determine whether a cancellation fee applies based on initiator and elapsed wait time; do not infer liability without both inputs.
+  inputParams:
+  - name: cancelledBy
+    type: String
+    sourceField: OBJ-CANCELLATION.cancelledBy
+  - name: cancelledAt
+    type: DateTime
+    sourceField: OBJ-CANCELLATION.cancelledAt
+  outputType: Decimal
+  expression: If cancelledBy is RIDER and elapsed wait time exceeds platform threshold then apply configured flat fee; otherwise fee is zero; threshold and fee are platform-configured, not embedded in rule.
+  reusedBy:
+  - BHV-CANCEL-TRIP
+  - BHV-CANCEL-FEE-RECORD
+  version: '1.0'
+  unknownInputHandling: Fee remains unknown if either input is missing; do not default to zero.
+- id: RULE-PROMO-ELIGIBILITY
+  name: Promotion eligibility validation
+  ruleType: VALIDATION
+  description: Confirm promotion is unexpired, applicable to trip type, and not previously used by rider in the campaign window.
+  inputParams:
+  - name: expiryDate
+    type: Date
+    sourceField: OBJ-PROMO.expiryDate
+  - name: discountType
+    type: String
+    sourceField: OBJ-PROMO.discountType
+  - name: riderId
+    type: String
+    sourceField: OBJ-RIDER.riderId
+  outputType: Boolean
+  expression: expiryDate >= tripDate AND discountType IN allowed_types AND rider has not exceeded campaign redemption limit
+  reusedBy:
+  - BHV-APPLY-PROMO
+  - BHV-PROMO-VALIDATE
+  version: '1.0'
+  unknownInputHandling: Treat as ineligible if expiry or rider ID is unknown; do not apply discount.
+- id: RULE-SURGE-MULTIPLIER
+  name: Surge multiplier derivation
+  ruleType: DERIVATION
+  description: Derive fare multiplier from zone demand ratio; cap at platform maximum; multiplier of 1.0 means no surge.
+  inputParams:
+  - name: zoneId
+    type: String
+    sourceField: OBJ-SURGE.zoneId
+  - name: multiplier
+    type: Decimal
+    sourceField: OBJ-SURGE.multiplier
+  outputType: Decimal
+  expression: MIN(multiplier, platform_max_multiplier); multiplier must be >= 1.0
+  reusedBy:
+  - BHV-CALC-SURGE
+  - BHV-SURGE-VALIDATE
+  version: '1.0'
+  unknownInputHandling: Default to multiplier 1.0 only when zone demand data is explicitly confirmed absent; do not default during data gaps.
+- id: RULE-NET-DRIVER-PAYOUT
+  name: Net driver payout derivation
+  ruleType: DERIVATION
+  description: Compute net payout as sum of confirmed payments less confirmed reversals and adjustments; withhold when any component is incomplete.
+  inputParams:
+  - name: paid
+    type: Decimal
+    sourceField: OBJ-PAY.paid
+  - name: reversalAmount
+    type: Decimal
+    sourceField: OBJ-REVERSAL.amount
+  - name: adjustedAmount
+    type: Decimal
+    sourceField: OBJ-ADJUSTMENT.adjustedAmount
+  outputType: Decimal
+  expression: SUM(paid) - SUM(reversalAmount) - SUM(adjustedAmount)
+  reusedBy:
+  - BHV-DRIVER-PAYOUT
+  version: '1.0'
+  unknownInputHandling: Result is unknown if any reversal or adjustment record is incomplete; do not treat missing records as zero.
+- id: RULE-SETTLEMENT-THRESHOLD
+  name: Settlement minimum threshold
+  ruleType: VALIDATION
+  description: Batch settlement is only triggered when total disbursable amount meets or exceeds platform minimum; prevents micro-disbursement overhead.
+  inputParams:
+  - name: totalDisbursed
+    type: Decimal
+    sourceField: OBJ-SETTLEMENT.totalDisbursed
+  outputType: Boolean
+  expression: totalDisbursed >= platform_minimum_settlement_amount
+  reusedBy:
+  - BHV-SETTLE
+  version: '1.0'
+  unknownInputHandling: Do not trigger settlement if total is unknown or below threshold.
+- id: RULE-ADJUSTMENT-LIMIT
+  name: Fare adjustment amount limit
+  ruleType: VALIDATION
+  description: Post-trip adjustment must not exceed the original trip fare; prevents over-correction that would produce negative net fare.
+  inputParams:
+  - name: adjustedAmount
+    type: Decimal
+    sourceField: OBJ-ADJUSTMENT.adjustedAmount
+  - name: fare
+    type: Decimal
+    sourceField: OBJ-TRIP.fare
+  outputType: Boolean
+  expression: ABS(adjustedAmount) <= fare
+  reusedBy:
+  - BHV-ADJUSTMENT
+  version: '1.0'
+  unknownInputHandling: Reject adjustment if original fare is unknown; do not apply partial adjustments.

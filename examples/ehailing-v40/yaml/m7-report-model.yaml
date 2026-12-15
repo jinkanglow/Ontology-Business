@@ -27,6 +27,32 @@ query_reports:
   - objectRef: OBJ-REVERSAL
     alias: rev
     primary: false
+  joins:
+  - joinId: J1
+    joinType: LEFT
+    leftObjectRef: OBJ-TRIP
+    rightObjectRef: OBJ-FEE
+    associationRef: ASSOC-FEE
+  - joinId: J2
+    joinType: LEFT
+    leftObjectRef: OBJ-TRIP
+    rightObjectRef: OBJ-PAY
+    associationRef: ASSOC-PAY
+  - joinId: J3
+    joinType: LEFT
+    leftObjectRef: OBJ-TRIP
+    rightObjectRef: OBJ-REFUND
+    associationRef: ASSOC-REFUND
+  - joinId: J4
+    joinType: LEFT
+    leftObjectRef: OBJ-TRIP
+    rightObjectRef: OBJ-FUEL
+    associationRef: ASSOC-FUEL
+  - joinId: J5
+    joinType: LEFT
+    leftObjectRef: OBJ-PAY
+    rightObjectRef: OBJ-REVERSAL
+    associationRef: ASSOC-REVERSAL
   resultColumns:
   - name: originalEntitlement
     label: originalEntitlement
@@ -37,12 +63,12 @@ query_reports:
     label: originalUnpaidDifference
     dataType: Decimal
     sourceExpression: trip.fare - fee.commission - (SUM(pay.paid) - SUM(rev.amount))
-    aggregateFunction: NONE
+    aggregateFunction: SUM
   - name: cashLessFuel
     label: cashLessFuel
     dataType: Decimal
     sourceExpression: SUM(pay.paid) - SUM(rev.amount) - fuel.fuel
-    aggregateFunction: NONE
+    aggregateFunction: SUM
   - name: originalContributionAfterFuel
     label: originalContributionAfterFuel
     dataType: Decimal
@@ -57,7 +83,7 @@ query_reports:
     label: Net cash after confirmed reversal
     dataType: Decimal
     sourceExpression: SUM(pay.paid) - SUM(rev.amount)
-    aggregateFunction: NONE
+    aggregateFunction: SUM
   version: '1.0'
   metricDefinition: Original unpaid difference is not final collectible amount. Cash less fuel and original contribution are not net profit. Final entitlement unknown. Discharge, contractual acceptance
     and dispute status unknown; no inferred dispute from missing evidence. Net cash after reversal requires complete linked cash movements at cutoff; missing reversal evidence is not zero. Corrections do
@@ -65,3 +91,441 @@ query_reports:
     entitlement with net cash, not legal liability.
   measurementGrain: One trip, MYR; independently aggregate source records before joining; verify keys and cutoff.
   decisionPurpose: Distinguish original entitlement, cash, refund and contribution.
+- id: QR-DRIVER-EARNINGS
+  name: Driver earnings summary
+  alias: DRIVER-EARNINGS
+  objectType: STATISTICAL_QUERY
+  description: Aggregated driver earnings over a period; net of reversals and adjustments; excludes fuel and promo costs.
+  behaviorRef: BHV-DRIVER-PAYOUT
+  sourceObjects:
+  - objectRef: OBJ-DRIVER
+    alias: driver
+    primary: true
+  - objectRef: OBJ-PAY
+    alias: pay
+    primary: false
+  - objectRef: OBJ-REVERSAL
+    alias: rev
+    primary: false
+  - objectRef: OBJ-ADJUSTMENT
+    alias: adj
+    primary: false
+  joins:
+  - joinId: J1
+    joinType: LEFT
+    leftObjectRef: OBJ-DRIVER
+    rightObjectRef: OBJ-PAY
+    associationRef: ASSOC-DRIVER-TRIP
+  - joinId: J2
+    joinType: LEFT
+    leftObjectRef: OBJ-PAY
+    rightObjectRef: OBJ-REVERSAL
+    associationRef: ASSOC-REVERSAL
+  - joinId: J3
+    joinType: LEFT
+    leftObjectRef: OBJ-PAY
+    rightObjectRef: OBJ-ADJUSTMENT
+    associationRef: ASSOC-ADJUSTMENT-TRIP
+  resultColumns:
+  - name: driverId
+    label: driverId
+    dataType: String
+    sourceExpression: driver.driverId
+    aggregateFunction: NONE
+  - name: grossEarnings
+    label: Gross earnings
+    dataType: Decimal
+    sourceExpression: SUM(pay.paid)
+    aggregateFunction: SUM
+  - name: totalReversals
+    label: Total reversals
+    dataType: Decimal
+    sourceExpression: SUM(rev.amount)
+    aggregateFunction: SUM
+  - name: totalAdjustments
+    label: Total adjustments
+    dataType: Decimal
+    sourceExpression: SUM(adj.adjustedAmount)
+    aggregateFunction: SUM
+  - name: netEarnings
+    label: Net earnings
+    dataType: Decimal
+    sourceExpression: SUM(pay.paid) - SUM(rev.amount) - SUM(adj.adjustedAmount)
+    aggregateFunction: SUM
+  version: '1.0'
+  metricDefinition: Net earnings excludes fuel and promotion costs; it is not take-home pay. Reversals and adjustments must be complete at cutoff; incomplete records are not zero.
+  measurementGrain: Per driver, per period, MYR.
+  decisionPurpose: Assess driver earnings for payout and performance review.
+- id: QR-TRIP-SUMMARY
+  name: Trip volume and fare summary
+  alias: TRIP-SUMMARY
+  objectType: STATISTICAL_QUERY
+  description: Aggregate trip counts and fare totals by period and zone; excludes cancelled trips unless explicitly included.
+  behaviorRef: BHV-RECEIPT
+  sourceObjects:
+  - objectRef: OBJ-TRIP
+    alias: trip
+    primary: true
+  - objectRef: OBJ-SURGE
+    alias: surge
+    primary: false
+  joins:
+  - joinId: J1
+    joinType: LEFT
+    leftObjectRef: OBJ-TRIP
+    rightObjectRef: OBJ-SURGE
+    associationRef: ASSOC-SURGE-TRIP
+  resultColumns:
+  - name: tripCount
+    label: Trip count
+    dataType: Integer
+    sourceExpression: COUNT(trip)
+    aggregateFunction: COUNT
+  - name: totalFare
+    label: Total fare
+    dataType: Decimal
+    sourceExpression: SUM(trip.fare)
+    aggregateFunction: SUM
+  - name: avgFare
+    label: Average fare
+    dataType: Decimal
+    sourceExpression: AVG(trip.fare)
+    aggregateFunction: AVG
+  - name: surgeCount
+    label: Surge trip count
+    dataType: Integer
+    sourceExpression: COUNT_DISTINCT(surge.surgeId)
+    aggregateFunction: COUNT_DISTINCT
+  version: '1.0'
+  metricDefinition: Fare totals are gross before commission and promo; cancellations excluded by default filter; surge count is distinct surge events, not trips.
+  measurementGrain: Per period, per zone; MYR.
+  decisionPurpose: Monitor trip volume and fare trends for operational review.
+- id: QR-PROMO-IMPACT
+  name: Promotion impact on revenue
+  alias: PROMO-IMPACT
+  objectType: STATISTICAL_QUERY
+  description: Measure total discount given per promotion campaign and its effect on net fare collected.
+  behaviorRef: BHV-APPLY-PROMO
+  sourceObjects:
+  - objectRef: OBJ-PROMO
+    alias: promo
+    primary: true
+  - objectRef: OBJ-TRIP
+    alias: trip
+    primary: false
+  joins:
+  - joinId: J1
+    joinType: LEFT
+    leftObjectRef: OBJ-PROMO
+    rightObjectRef: OBJ-TRIP
+    associationRef: ASSOC-PROMO-TRIP
+  resultColumns:
+  - name: promoId
+    label: promoId
+    dataType: String
+    sourceExpression: promo.promoId
+    aggregateFunction: NONE
+  - name: totalDiscount
+    label: Total discount granted
+    dataType: Decimal
+    sourceExpression: SUM(promo.discountAmount)
+    aggregateFunction: SUM
+  - name: affectedTripCount
+    label: Trips with promo
+    dataType: Integer
+    sourceExpression: COUNT(trip)
+    aggregateFunction: COUNT
+  - name: avgDiscountPerTrip
+    label: Average discount per trip
+    dataType: Decimal
+    sourceExpression: AVG(promo.discountAmount)
+    aggregateFunction: AVG
+  version: '1.0'
+  metricDefinition: Discount amounts are those recorded at application; they are not guaranteed to equal fare reduction without verified allocation terms.
+  measurementGrain: Per promotion campaign, per period.
+  decisionPurpose: Evaluate promotion cost and reach for campaign review.
+- id: QR-CANCEL-ANALYSIS
+  name: Cancellation rate and fee analysis
+  alias: CANCEL-ANALYSIS
+  objectType: STATISTICAL_QUERY
+  description: Measure cancellation frequency by initiator and fee recovery rate; identifies patterns in rider vs driver cancellations.
+  behaviorRef: BHV-CANCEL-TRIP
+  sourceObjects:
+  - objectRef: OBJ-CANCELLATION
+    alias: cancel
+    primary: true
+  - objectRef: OBJ-TRIP
+    alias: trip
+    primary: false
+  joins:
+  - joinId: J1
+    joinType: LEFT
+    leftObjectRef: OBJ-CANCELLATION
+    rightObjectRef: OBJ-TRIP
+    associationRef: ASSOC-CANCEL-TRIP
+  resultColumns:
+  - name: totalCancellations
+    label: Total cancellations
+    dataType: Integer
+    sourceExpression: COUNT(cancel)
+    aggregateFunction: COUNT
+  - name: riderCancellations
+    label: Rider-initiated cancellations
+    dataType: Integer
+    sourceExpression: COUNT(cancel) WHERE cancelledBy = RIDER
+    aggregateFunction: COUNT
+  - name: driverCancellations
+    label: Driver-initiated cancellations
+    dataType: Integer
+    sourceExpression: COUNT(cancel) WHERE cancelledBy = DRIVER
+    aggregateFunction: COUNT
+  - name: totalFeesCharged
+    label: Total cancellation fees charged
+    dataType: Decimal
+    sourceExpression: SUM(cancel.cancellationFee)
+    aggregateFunction: SUM
+  version: '1.0'
+  metricDefinition: Fee totals are those recorded at charge; collection success is not confirmed here. Cancellation rate is not computed without total trip count denominator.
+  measurementGrain: Per period; counts by initiator type.
+  decisionPurpose: Monitor cancellation patterns and fee recovery for policy review.
+- id: QR-SURGE-REVENUE
+  name: Surge pricing revenue breakdown
+  alias: SURGE-REVENUE
+  objectType: STATISTICAL_QUERY
+  description: Quantify additional fare collected from surge pricing by zone and period; isolate surge premium from base fare.
+  behaviorRef: BHV-CALC-SURGE
+  sourceObjects:
+  - objectRef: OBJ-SURGE
+    alias: surge
+    primary: true
+  - objectRef: OBJ-TRIP
+    alias: trip
+    primary: false
+  joins:
+  - joinId: J1
+    joinType: LEFT
+    leftObjectRef: OBJ-TRIP
+    rightObjectRef: OBJ-SURGE
+    associationRef: ASSOC-SURGE-TRIP
+  resultColumns:
+  - name: zoneId
+    label: Zone
+    dataType: String
+    sourceExpression: surge.zoneId
+    aggregateFunction: NONE
+  - name: avgMultiplier
+    label: Average surge multiplier
+    dataType: Decimal
+    sourceExpression: AVG(surge.multiplier)
+    aggregateFunction: AVG
+  - name: maxMultiplier
+    label: Peak surge multiplier
+    dataType: Decimal
+    sourceExpression: MAX(surge.multiplier)
+    aggregateFunction: MAX
+  - name: surgeAffectedTrips
+    label: Surge-affected trip count
+    dataType: Integer
+    sourceExpression: COUNT(trip)
+    aggregateFunction: COUNT
+  version: '1.0'
+  metricDefinition: Surge premium is not separately stored; it is implied by multiplier applied to base fare. This report describes surge events, not guaranteed revenue uplift.
+  measurementGrain: Per zone, per period.
+  decisionPurpose: Review surge effectiveness and zone demand patterns.
+- id: QR-SETTLEMENT-STATUS
+  name: Settlement batch status
+  alias: SETTLEMENT-STATUS
+  objectType: LIST_QUERY
+  description: List settlement batches by status within a period; identify pending and failed batches for follow-up.
+  behaviorRef: BHV-SETTLE
+  sourceObjects:
+  - objectRef: OBJ-SETTLEMENT
+    alias: settlement
+    primary: true
+  - objectRef: OBJ-PAY
+    alias: pay
+    primary: false
+  joins:
+  - joinId: J1
+    joinType: LEFT
+    leftObjectRef: OBJ-PAY
+    rightObjectRef: OBJ-SETTLEMENT
+    associationRef: ASSOC-SETTLEMENT-PAY
+  resultColumns:
+  - name: settlementId
+    label: settlementId
+    dataType: String
+    sourceExpression: settlement.settlementId
+    aggregateFunction: NONE
+  - name: status
+    label: Status
+    dataType: String
+    sourceExpression: settlement.status
+    aggregateFunction: NONE
+  - name: totalDisbursed
+    label: Total disbursed
+    dataType: Decimal
+    sourceExpression: settlement.totalDisbursed
+    aggregateFunction: NONE
+  - name: paymentCount
+    label: Payment count in batch
+    dataType: Integer
+    sourceExpression: COUNT(pay)
+    aggregateFunction: COUNT
+  version: '1.0'
+  metricDefinition: PENDING status does not confirm disbursement; PROCESSED status confirms batch was submitted, not that bank transfer succeeded.
+  measurementGrain: Per batch, per period.
+  decisionPurpose: Monitor settlement pipeline and identify actionable failures.
+- id: QR-REFUND-ANALYSIS
+  name: Refund pattern analysis
+  alias: REFUND-ANALYSIS
+  objectType: STATISTICAL_QUERY
+  description: Aggregate refund volumes and frequency; bearer unknown unless allocation evidence is provided.
+  behaviorRef: BHV-REFUND
+  sourceObjects:
+  - objectRef: OBJ-REFUND
+    alias: refund
+    primary: true
+  - objectRef: OBJ-TRIP
+    alias: trip
+    primary: false
+  joins:
+  - joinId: J1
+    joinType: LEFT
+    leftObjectRef: OBJ-REFUND
+    rightObjectRef: OBJ-TRIP
+    associationRef: ASSOC-REFUND
+  resultColumns:
+  - name: totalRefunds
+    label: Total refund amount
+    dataType: Decimal
+    sourceExpression: SUM(refund.refund)
+    aggregateFunction: SUM
+  - name: refundCount
+    label: Refund count
+    dataType: Integer
+    sourceExpression: COUNT(refund)
+    aggregateFunction: COUNT
+  - name: avgRefundAmount
+    label: Average refund amount
+    dataType: Decimal
+    sourceExpression: AVG(refund.refund)
+    aggregateFunction: AVG
+  version: '1.0'
+  metricDefinition: Refund totals are gross occurrences; economic bearer is unknown without allocation terms. Do not infer platform liability from refund volume.
+  measurementGrain: Per period, MYR.
+  decisionPurpose: Review refund exposure and frequency for policy and cost assessment.
+- id: QR-ADJUSTMENT-LOG
+  name: Fare adjustment audit log
+  alias: ADJUSTMENT-LOG
+  objectType: LIST_QUERY
+  description: Chronological log of all fare adjustments by trip; supports audit and dispute investigation.
+  behaviorRef: BHV-ADJUSTMENT
+  sourceObjects:
+  - objectRef: OBJ-ADJUSTMENT
+    alias: adj
+    primary: true
+  - objectRef: OBJ-TRIP
+    alias: trip
+    primary: false
+  joins:
+  - joinId: J1
+    joinType: LEFT
+    leftObjectRef: OBJ-ADJUSTMENT
+    rightObjectRef: OBJ-TRIP
+    associationRef: ASSOC-ADJUSTMENT-TRIP
+  resultColumns:
+  - name: adjustmentId
+    label: adjustmentId
+    dataType: String
+    sourceExpression: adj.adjustmentId
+    aggregateFunction: NONE
+  - name: adjustedAmount
+    label: Adjusted amount
+    dataType: Decimal
+    sourceExpression: adj.adjustedAmount
+    aggregateFunction: NONE
+  - name: reason
+    label: Reason
+    dataType: String
+    sourceExpression: adj.reason
+    aggregateFunction: NONE
+  - name: appliedAt
+    label: Applied at
+    dataType: DateTime
+    sourceExpression: adj.appliedAt
+    aggregateFunction: NONE
+  - name: tripFare
+    label: Original trip fare
+    dataType: Decimal
+    sourceExpression: trip.fare
+    aggregateFunction: NONE
+  version: '1.0'
+  metricDefinition: Adjustment records are independent facts; original fare is preserved in OBJ-TRIP and is not overwritten. Adjustment amounts may be positive or negative.
+  measurementGrain: Per adjustment record; ordered by appliedAt.
+  decisionPurpose: Audit trail for fare corrections; supports dispute and compliance review.
+- id: QR-NET-PAYOUT
+  name: Net driver payout calculation
+  alias: NET-PAYOUT
+  objectType: DETAIL_QUERY
+  description: Per-driver net payout computed as gross payments less confirmed reversals and adjustments; withheld when any input is incomplete.
+  behaviorRef: BHV-DRIVER-PAYOUT
+  sourceObjects:
+  - objectRef: OBJ-DRIVER
+    alias: driver
+    primary: true
+  - objectRef: OBJ-PAY
+    alias: pay
+    primary: false
+  - objectRef: OBJ-REVERSAL
+    alias: rev
+    primary: false
+  - objectRef: OBJ-ADJUSTMENT
+    alias: adj
+    primary: false
+  joins:
+  - joinId: J1
+    joinType: LEFT
+    leftObjectRef: OBJ-DRIVER
+    rightObjectRef: OBJ-PAY
+    associationRef: ASSOC-DRIVER-TRIP
+  - joinId: J2
+    joinType: LEFT
+    leftObjectRef: OBJ-PAY
+    rightObjectRef: OBJ-REVERSAL
+    associationRef: ASSOC-REVERSAL
+  - joinId: J3
+    joinType: LEFT
+    leftObjectRef: OBJ-PAY
+    rightObjectRef: OBJ-ADJUSTMENT
+    associationRef: ASSOC-ADJUSTMENT-TRIP
+  resultColumns:
+  - name: driverId
+    label: driverId
+    dataType: String
+    sourceExpression: driver.driverId
+    aggregateFunction: NONE
+  - name: grossPaid
+    label: Gross paid
+    dataType: Decimal
+    sourceExpression: SUM(pay.paid)
+    aggregateFunction: SUM
+  - name: totalReversals
+    label: Total reversals
+    dataType: Decimal
+    sourceExpression: SUM(rev.amount)
+    aggregateFunction: SUM
+  - name: totalAdjustments
+    label: Total adjustments
+    dataType: Decimal
+    sourceExpression: SUM(adj.adjustedAmount)
+    aggregateFunction: SUM
+  - name: netPayout
+    label: Net payout
+    dataType: Decimal
+    sourceExpression: SUM(pay.paid) - SUM(rev.amount) - SUM(adj.adjustedAmount)
+    aggregateFunction: SUM
+  version: '1.0'
+  metricDefinition: Net payout is an estimate; it is not authoritative until settlement batch is PROCESSED and bank transfer is confirmed. Missing reversal or adjustment records are not zero.
+  measurementGrain: Per driver, per settlement period, MYR.
+  decisionPurpose: Determine driver disbursement amount; input to settlement batch creation.

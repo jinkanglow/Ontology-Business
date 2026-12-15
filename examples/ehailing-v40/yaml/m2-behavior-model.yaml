@@ -57,3 +57,168 @@ behaviors:
   - RULE-RECOVERY
   queryReportRef: QR-RECON
   businessOutcome: Original comparison available; final entitlement and discharge withheld when evidence is missing.
+- id: BHV-MATCH-DRIVER
+  name: Match driver to trip
+  ownerEntity: OBJ-DRIVER
+  behaviorType: COMMAND
+  triggerType: SYSTEM
+  operationSteps: Assign available driver to open trip request; record assignment fact without implying acceptance.
+  producedEvents:
+  - EVT-TRIP
+  businessOutcome: Driver-trip linkage recorded; driver acceptance is a separate event.
+- id: BHV-ACCEPT-TRIP
+  name: Record driver trip acceptance
+  ownerEntity: OBJ-TRIP
+  behaviorType: COMMAND
+  triggerType: EXTERNAL
+  operationSteps: Record driver acceptance of matched trip; preserve timestamp as acceptance fact.
+  businessOutcome: Acceptance fact recorded; service obligation begins at acceptance, not at match.
+- id: BHV-START-TRIP
+  name: Record trip start
+  ownerEntity: OBJ-TRIP
+  behaviorType: COMMAND
+  triggerType: EXTERNAL
+  operationSteps: Capture GPS-triggered or driver-confirmed start event; record as operational fact.
+  businessOutcome: Trip start is a service fact; fare computation begins independently.
+- id: BHV-END-TRIP
+  name: Record trip end
+  ownerEntity: OBJ-TRIP
+  behaviorType: COMMAND
+  triggerType: EXTERNAL
+  operationSteps: Capture GPS-triggered or driver-confirmed end event; set serviceCompleted flag; do not set financial discharge.
+  producedEvents:
+  - EVT-TRIP
+  businessOutcome: Service completion recorded; financial settlement is not implied.
+- id: BHV-CANCEL-TRIP
+  name: Record trip cancellation
+  ownerEntity: OBJ-CANCELLATION
+  behaviorType: COMMAND
+  triggerType: USER_ACTION
+  operationSteps: Record cancellation initiator and timestamp; evaluate cancellation fee eligibility via rule; do not assume fee liability without rule result.
+  appliedRules:
+  - RULE-CANCEL-FEE
+  producedEvents:
+  - EVT-CANCEL
+  businessOutcome: Cancellation fact and fee eligibility recorded; collection is a separate step.
+- id: BHV-APPLY-PROMO
+  name: Apply promotion discount
+  ownerEntity: OBJ-PROMO
+  behaviorType: COMMAND
+  triggerType: USER_ACTION
+  operationSteps: Validate promotion eligibility via rule; apply discount to effective fare; preserve original fare and commission in source records.
+  appliedRules:
+  - RULE-PROMO-ELIGIBILITY
+  businessOutcome: Discount applied and recorded; original fare is not overwritten.
+- id: BHV-CALC-SURGE
+  name: Calculate surge multiplier
+  ownerEntity: OBJ-SURGE
+  behaviorType: COMMAND
+  triggerType: SYSTEM
+  operationSteps: Evaluate zone demand at booking time; derive multiplier; record surge event; apply to fare at trip creation.
+  appliedRules:
+  - RULE-SURGE-MULTIPLIER
+  producedEvents:
+  - EVT-TRIP
+  businessOutcome: Surge multiplier is locked at booking; retroactive changes require new adjustment record.
+- id: BHV-CANCEL-FEE-RECORD
+  name: Record cancellation fee charge
+  ownerEntity: OBJ-CANCELLATION
+  behaviorType: COMMAND
+  triggerType: SYSTEM
+  operationSteps: After rule confirms fee eligibility, create cancellation fee charge record; link to cancellation and rider.
+  producedEvents:
+  - EVT-CANCEL
+  businessOutcome: Fee charge is a separate record; it does not alter trip fare.
+- id: BHV-ADJUSTMENT
+  name: Record fare adjustment
+  ownerEntity: OBJ-ADJUSTMENT
+  behaviorType: COMMAND
+  triggerType: USER_ACTION
+  operationSteps: Capture post-trip adjustment amount and reason; validate against RULE-ADJUSTMENT-LIMIT; preserve original fare record.
+  appliedRules:
+  - RULE-ADJUSTMENT-LIMIT
+  producedEvents:
+  - EVT-ADJUSTMENT
+  businessOutcome: Adjustment is an independent fact; original fare source record is not overwritten.
+- id: BHV-SETTLE
+  name: Trigger settlement batch
+  ownerEntity: OBJ-SETTLEMENT
+  behaviorType: COMMAND
+  triggerType: SYSTEM
+  operationSteps: Group eligible driver payments within period; evaluate minimum threshold via rule; mark batch as PENDING; disbursement is a downstream step.
+  appliedRules:
+  - RULE-SETTLEMENT-THRESHOLD
+  producedEvents:
+  - EVT-SETTLE
+  businessOutcome: Settlement batch created; individual trip entitlements are not altered by batching.
+- id: BHV-WALLET-CREDIT
+  name: Credit driver wallet
+  ownerEntity: OBJ-WALLET
+  behaviorType: COMMAND
+  triggerType: EVENT
+  operationSteps: On confirmed driver payment event, increment wallet balance; record effective time; do not infer disbursement.
+  businessOutcome: Wallet balance updated; balance is not a disbursement confirmation.
+- id: BHV-WALLET-DEBIT
+  name: Debit driver wallet for payout
+  ownerEntity: OBJ-WALLET
+  behaviorType: COMMAND
+  triggerType: EVENT
+  operationSteps: On settlement batch processed event, decrement wallet balance by disbursed amount; record debit fact.
+  businessOutcome: Wallet debit recorded; external bank transfer evidence is a separate fact.
+- id: BHV-VERIFY-PAYMENT
+  name: Verify payment record completeness
+  ownerEntity: OBJ-PAY
+  behaviorType: QUERY
+  triggerType: USER_ACTION
+  operationSteps: Check payment record has effective time, recorded time and payment record ID; flag incomplete records without inferring zero payment.
+  businessOutcome: Completeness flag returned; missing fields remain unknown, not zero.
+- id: BHV-DISPUTE
+  name: Record payment dispute
+  ownerEntity: OBJ-TRIP
+  behaviorType: COMMAND
+  triggerType: USER_ACTION
+  operationSteps: Capture dispute initiator, reason and timestamp; freeze reconciliation pending resolution; do not infer liability from dispute filing.
+  businessOutcome: Dispute fact recorded; discharge status remains unknown during dispute.
+- id: BHV-RESOLVE-DISPUTE
+  name: Record dispute resolution
+  ownerEntity: OBJ-TRIP
+  behaviorType: COMMAND
+  triggerType: USER_ACTION
+  operationSteps: Capture resolution outcome and authority; unfreeze reconciliation; update discharge status based on resolution terms only.
+  businessOutcome: Resolution fact recorded; discharge is updated only when evidence meets RULE-DISCHARGE criteria.
+- id: BHV-RECEIPT
+  name: Generate trip receipt
+  ownerEntity: OBJ-TRIP
+  behaviorType: QUERY
+  triggerType: USER_ACTION
+  operationSteps: Compile trip fare, promo, surge, payment summary into receipt view; mark estimates clearly; do not assert final entitlement.
+  queryReportRef: QR-TRIP-SUMMARY
+  businessOutcome: Receipt generated for rider; it is a summary view, not an authoritative ledger entry.
+- id: BHV-DRIVER-PAYOUT
+  name: Calculate net driver payout
+  ownerEntity: OBJ-DRIVER
+  behaviorType: QUERY
+  triggerType: USER_ACTION
+  operationSteps: Apply RULE-NET-DRIVER-PAYOUT to aggregate confirmed payments less reversals and adjustments; withhold result when any input is incomplete.
+  appliedRules:
+  - RULE-NET-DRIVER-PAYOUT
+  queryReportRef: QR-NET-PAYOUT
+  businessOutcome: Net payout estimate returned; final amount requires complete settlement evidence.
+- id: BHV-PROMO-VALIDATE
+  name: Validate promotion eligibility
+  ownerEntity: OBJ-PROMO
+  behaviorType: QUERY
+  triggerType: USER_ACTION
+  operationSteps: Check promo expiry, rider eligibility, and trip type against RULE-PROMO-ELIGIBILITY; return eligible or ineligible without modifying promo record.
+  appliedRules:
+  - RULE-PROMO-ELIGIBILITY
+  businessOutcome: Eligibility decision returned; promo is not applied until BHV-APPLY-PROMO is called.
+- id: BHV-SURGE-VALIDATE
+  name: Validate surge conditions
+  ownerEntity: OBJ-SURGE
+  behaviorType: QUERY
+  triggerType: SYSTEM
+  operationSteps: Evaluate zone demand metrics against RULE-SURGE-MULTIPLIER thresholds; return multiplier candidate without committing surge record.
+  appliedRules:
+  - RULE-SURGE-MULTIPLIER
+  businessOutcome: Surge multiplier candidate returned; committed on trip creation via BHV-CALC-SURGE.

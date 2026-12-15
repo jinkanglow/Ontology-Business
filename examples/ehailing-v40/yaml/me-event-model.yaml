@@ -68,3 +68,57 @@ events:
   ordering: BEST_EFFORT
   version: '1.0'
   factMeaning: Fuel only; not total operating expense.
+- eventId: EVT-CANCEL
+  eventName: Trip cancellation recorded
+  producerType: BEHAVIOR
+  producerBehaviorRef: BHV-CANCEL-TRIP
+  producerEntityRef: OBJ-CANCELLATION
+  payload:
+  - name: cancelledBy
+    type: String
+    sourceField: OBJ-CANCELLATION.cancelledBy
+  - name: cancelledAt
+    type: DateTime
+    sourceField: OBJ-CANCELLATION.cancelledAt
+  - name: cancellationFee
+    type: Decimal
+    sourceField: OBJ-CANCELLATION.cancellationFee
+  ordering: BEST_EFFORT
+  version: '1.0'
+  factMeaning: Cancellation initiator and timestamp are facts; fee liability requires rule evaluation.
+- eventId: EVT-ADJUSTMENT
+  eventName: Fare adjustment recorded
+  producerType: BEHAVIOR
+  producerBehaviorRef: BHV-ADJUSTMENT
+  producerEntityRef: OBJ-ADJUSTMENT
+  payload:
+  - name: adjustedAmount
+    type: Decimal
+    sourceField: OBJ-ADJUSTMENT.adjustedAmount
+  - name: reason
+    type: String
+    sourceField: OBJ-ADJUSTMENT.reason
+  - name: appliedAt
+    type: DateTime
+    sourceField: OBJ-ADJUSTMENT.appliedAt
+  ordering: BEST_EFFORT
+  version: '1.0'
+  factMeaning: Adjustment amount and reason are facts; original fare record is not overwritten.
+- eventId: EVT-SETTLE
+  eventName: Settlement batch triggered
+  producerType: BEHAVIOR
+  producerBehaviorRef: BHV-SETTLE
+  producerEntityRef: OBJ-SETTLEMENT
+  payload:
+  - name: settlementId
+    type: String
+    sourceField: OBJ-SETTLEMENT.settlementId
+  - name: totalDisbursed
+    type: Decimal
+    sourceField: OBJ-SETTLEMENT.totalDisbursed
+  - name: status
+    type: String
+    sourceField: OBJ-SETTLEMENT.status
+  ordering: AT_LEAST_ONCE
+  version: '1.0'
+  factMeaning: Settlement batch creation is a fact; disbursement to external bank is a downstream fact not captured here.

@@ -47,10 +47,10 @@ aggregates:
     description: Identity of original cash record
   - name: effectiveTime
     label: effectiveTime
-    type: String
+    type: DateTime
   - name: recordedTime
     label: recordedTime
-    type: String
+    type: DateTime
   - name: replacementForId
     label: replacementForId
     type: String
@@ -97,11 +97,197 @@ aggregates:
     type: Decimal
   - name: effectiveTime
     label: effectiveTime
-    type: String
+    type: DateTime
   - name: recordedTime
     label: recordedTime
-    type: String
+    type: DateTime
   identityCriteria: Distinct reversal record ID linked to original payment.
+- id: OBJ-DRIVER
+  name: Driver
+  alias: DRIVER
+  description: Driver profile and registration status at time of trip.
+  aggregateType: AGGREGATE_ROOT
+  attributes:
+  - name: driverId
+    label: driverId
+    type: String
+  - name: registrationStatus
+    label: registrationStatus
+    type: String
+    description: Verified, suspended, or pending; not inferred from trip activity.
+  - name: vehicleClass
+    label: vehicleClass
+    type: String
+  identityCriteria: Unique driver identifier from platform registration.
+  businessMeaning: Driver identity and registration are facts; earnings and performance are derived separately.
+  contextName: Driver management
+- id: OBJ-RIDER
+  name: Rider
+  alias: RIDER
+  description: Passenger profile at time of booking; not updated retroactively.
+  aggregateType: AGGREGATE_ROOT
+  attributes:
+  - name: riderId
+    label: riderId
+    type: String
+  - name: accountStatus
+    label: accountStatus
+    type: String
+  identityCriteria: Unique rider identifier from platform registration.
+  businessMeaning: Rider identity is a fact; refund eligibility is determined by rule, not account status alone.
+  contextName: Rider management
+- id: OBJ-VEHICLE
+  name: Vehicle
+  alias: VEHICLE
+  description: Vehicle registration linked to driver; class determines surge eligibility.
+  aggregateType: AGGREGATE_ROOT
+  attributes:
+  - name: vehicleId
+    label: vehicleId
+    type: String
+  - name: vehicleClass
+    label: vehicleClass
+    type: String
+  - name: registrationExpiry
+    label: registrationExpiry
+    type: Date
+  identityCriteria: Unique vehicle registration plate or platform ID.
+  contextName: Driver management
+- id: OBJ-PROMO
+  name: Promotion
+  alias: PROMO
+  description: Discount or incentive applied to trip fare; does not modify fare source record.
+  aggregateType: AGGREGATE_ROOT
+  attributes:
+  - name: promoId
+    label: promoId
+    type: String
+  - name: discountAmount
+    label: discountAmount
+    type: Decimal
+  - name: discountType
+    label: discountType
+    type: String
+    description: FLAT or PERCENT; affects fare vs. commission allocation.
+  - name: expiryDate
+    label: expiryDate
+    type: Date
+  identityCriteria: Unique promotion code or campaign ID per trip application.
+  businessMeaning: Promotion reduces effective fare; economic bearer of discount is unknown without allocation terms.
+  contextName: Economic reconciliation
+- id: OBJ-SURGE
+  name: Surge pricing event
+  alias: SURGE
+  description: Demand-driven fare multiplier applied at trip creation; not adjusted retroactively.
+  aggregateType: AGGREGATE_ROOT
+  attributes:
+  - name: surgeId
+    label: surgeId
+    type: String
+  - name: multiplier
+    label: multiplier
+    type: Decimal
+  - name: zoneId
+    label: zoneId
+    type: String
+  - name: effectiveFrom
+    label: effectiveFrom
+    type: DateTime
+  - name: effectiveTo
+    label: effectiveTo
+    type: DateTime
+  identityCriteria: Surge event ID linked to zone and time window.
+  businessMeaning: Multiplier is a fact at booking time; retroactive adjustment requires separate record.
+  contextName: Pricing
+- id: OBJ-CANCELLATION
+  name: Trip cancellation
+  alias: CANCELLATION
+  description: Cancellation fact record; cancellation fee eligibility is determined by rule.
+  aggregateType: AGGREGATE_ROOT
+  attributes:
+  - name: cancellationId
+    label: cancellationId
+    type: String
+  - name: cancelledBy
+    label: cancelledBy
+    type: String
+    description: DRIVER or RIDER; determines fee applicability.
+  - name: cancelledAt
+    label: cancelledAt
+    type: DateTime
+  - name: cancellationFee
+    label: cancellationFee
+    type: Decimal
+  identityCriteria: Unique cancellation record ID per trip.
+  businessMeaning: Cancellation initiator is a fact; fee liability requires rule evaluation.
+  contextName: Service
+- id: OBJ-SETTLEMENT
+  name: Settlement batch
+  alias: SETTLEMENT
+  description: Periodic batch grouping of driver payments for disbursement; not a real-time record.
+  aggregateType: AGGREGATE_ROOT
+  attributes:
+  - name: settlementId
+    label: settlementId
+    type: String
+  - name: periodStart
+    label: periodStart
+    type: DateTime
+  - name: periodEnd
+    label: periodEnd
+    type: DateTime
+  - name: totalDisbursed
+    label: totalDisbursed
+    type: Decimal
+  - name: status
+    label: status
+    type: String
+    description: PENDING, PROCESSED, or FAILED.
+  identityCriteria: Unique settlement batch ID per period and currency.
+  businessMeaning: Settlement batch groups payments; individual trip entitlement is not altered by batch status.
+  contextName: Economic reconciliation
+- id: OBJ-ADJUSTMENT
+  name: Fare adjustment
+  alias: ADJUSTMENT
+  description: Post-trip fare correction applied by platform; not an overwrite of original fare.
+  aggregateType: AGGREGATE_ROOT
+  attributes:
+  - name: adjustmentId
+    label: adjustmentId
+    type: String
+  - name: adjustedAmount
+    label: adjustedAmount
+    type: Decimal
+  - name: reason
+    label: reason
+    type: String
+  - name: appliedAt
+    label: appliedAt
+    type: DateTime
+  identityCriteria: Unique adjustment record ID; original fare record is preserved.
+  businessMeaning: Adjustment is a separate fact; original fare and commission remain in source records.
+  contextName: Economic reconciliation
+- id: OBJ-WALLET
+  name: Driver wallet
+  alias: WALLET
+  description: Running balance account for driver earnings pending disbursement.
+  aggregateType: AGGREGATE_ROOT
+  attributes:
+  - name: walletId
+    label: walletId
+    type: String
+  - name: balance
+    label: balance
+    type: Decimal
+  - name: currency
+    label: currency
+    type: String
+  - name: lastUpdated
+    label: lastUpdated
+    type: DateTime
+  identityCriteria: One wallet per driver per currency.
+  businessMeaning: Wallet balance reflects accumulated unpaid earnings; it is not the definitive settlement record.
+  contextName: Driver management
 aggregate_associations:
 - id: ASSOC-FEE
   sourceAggregate: OBJ-FEE
@@ -128,4 +314,54 @@ aggregate_associations:
   targetAggregate: OBJ-PAY
   cardinality: MANY_TO_ONE
   description: Original payment linkage; verify identity and cumulative reversal limit.
+- id: ASSOC-DRIVER-TRIP
+  sourceAggregate: OBJ-TRIP
+  targetAggregate: OBJ-DRIVER
+  cardinality: MANY_TO_ONE
+  description: Trip is served by one driver; driver may serve many trips.
+- id: ASSOC-RIDER-TRIP
+  sourceAggregate: OBJ-TRIP
+  targetAggregate: OBJ-RIDER
+  cardinality: MANY_TO_ONE
+  description: Trip is booked by one rider; rider may book many trips.
+- id: ASSOC-VEHICLE-TRIP
+  sourceAggregate: OBJ-TRIP
+  targetAggregate: OBJ-VEHICLE
+  cardinality: MANY_TO_ONE
+  description: Trip is conducted in one vehicle; vehicle may serve many trips.
+- id: ASSOC-PROMO-TRIP
+  sourceAggregate: OBJ-PROMO
+  targetAggregate: OBJ-TRIP
+  cardinality: MANY_TO_ONE
+  description: Promotion applied to trip; one promotion per trip application.
+- id: ASSOC-SURGE-TRIP
+  sourceAggregate: OBJ-TRIP
+  targetAggregate: OBJ-SURGE
+  cardinality: MANY_TO_ONE
+  description: Trip fare may include surge multiplier at booking time.
+- id: ASSOC-CANCEL-TRIP
+  sourceAggregate: OBJ-CANCELLATION
+  targetAggregate: OBJ-TRIP
+  cardinality: ONE_TO_ONE
+  description: At most one cancellation record per trip.
+- id: ASSOC-SETTLEMENT-PAY
+  sourceAggregate: OBJ-PAY
+  targetAggregate: OBJ-SETTLEMENT
+  cardinality: MANY_TO_ONE
+  description: Payment is included in one settlement batch; batch may contain many payments.
+- id: ASSOC-ADJUSTMENT-TRIP
+  sourceAggregate: OBJ-ADJUSTMENT
+  targetAggregate: OBJ-TRIP
+  cardinality: MANY_TO_ONE
+  description: Adjustments linked to trip; multiple adjustments possible per trip.
+- id: ASSOC-WALLET-DRIVER
+  sourceAggregate: OBJ-WALLET
+  targetAggregate: OBJ-DRIVER
+  cardinality: MANY_TO_ONE
+  description: Wallet belongs to one driver; driver may have wallets in multiple currencies.
+- id: ASSOC-ADJUSTMENT-FEE
+  sourceAggregate: OBJ-ADJUSTMENT
+  targetAggregate: OBJ-FEE
+  cardinality: MANY_TO_ONE
+  description: Adjustment may reference original commission record for context.
 data_dictionaries: []

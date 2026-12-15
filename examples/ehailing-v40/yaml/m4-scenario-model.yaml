@@ -22,15 +22,98 @@ event_scenarios:
     stepType: RULE_EVALUATE
     ruleRef: RULE-DISCHARGE
     nextSteps:
-    - S4
-  - stepId: S4
+    - S3
+  - stepId: S3
     stepType: RULE_EVALUATE
     ruleRef: RULE-RECOVERY
+    nextSteps:
+    - S4
+  - stepId: S4
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-RECON
+    nextSteps: []
+  acceptanceCriteria: Report original comparison and explicit evidence gaps; no final entitlement or discharge assertion without verified terms. Review completion is not settlement completion. Preserve
+    original facts and report recovery evidence gaps.
+- id: SCN-NORMAL-TRIP
+  name: Normal trip payment flow
+  description: End-to-end flow for a completed trip with successful driver payment and no refund or cancellation. Validates that all economic facts are recorded before reconciliation.
+  sourceObjectRef: OBJ-TRIP
+  targetObjectRefs:
+  - OBJ-FEE
+  - OBJ-PAY
+  - OBJ-FUEL
+  triggerEventRef: EVT-TRIP
+  steps:
+  - stepId: S1
+    stepType: RULE_EVALUATE
+    ruleRef: RULE-ORIGINAL
+    nextSteps:
+    - S2
+  - stepId: S2
+    stepType: RULE_EVALUATE
+    ruleRef: RULE-DISCHARGE
+    nextSteps:
+    - S3
+  - stepId: S3
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-RECON
+    nextSteps:
+    - S4
+  - stepId: S4
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-WALLET-CREDIT
+    nextSteps: []
+  acceptanceCriteria: Original entitlement computed; discharge evidence evaluated; reconciliation report produced; wallet credit triggered only on confirmed payment. No final entitlement asserted when discharge evidence is incomplete.
+- id: SCN-CANCELLED-TRIP
+  name: Cancelled trip with fee recovery
+  description: Flow for a rider-initiated cancellation after driver wait threshold. Records cancellation fact, evaluates fee eligibility, and captures any fee charge; does not alter trip fare.
+  sourceObjectRef: OBJ-CANCELLATION
+  targetObjectRefs:
+  - OBJ-TRIP
+  - OBJ-RIDER
+  triggerEventRef: EVT-CANCEL
+  steps:
+  - stepId: S1
+    stepType: RULE_EVALUATE
+    ruleRef: RULE-CANCEL-FEE
+    nextSteps:
+    - S2
+  - stepId: S2
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-CANCEL-FEE-RECORD
     nextSteps:
     - S3
   - stepId: S3
     stepType: BEHAVIOR_CALL
     behaviorRef: BHV-RECON
     nextSteps: []
-  acceptanceCriteria: Report original comparison and explicit evidence gaps; no final entitlement or discharge assertion without verified terms. Review completion is not settlement completion. Preserve
-    original facts and report recovery evidence gaps.
+  acceptanceCriteria: Cancellation fee eligibility evaluated by rule; fee charge recorded as independent fact; original trip record preserved; reconciliation reflects cancellation without overwriting prior entries.
+- id: SCN-DISPUTED-PAYMENT
+  name: Disputed payment resolution
+  description: Flow initiated when a driver disputes a payment record. Freezes reconciliation during review; updates discharge status only on resolution with verified evidence.
+  sourceObjectRef: OBJ-TRIP
+  targetObjectRefs:
+  - OBJ-PAY
+  - OBJ-REVERSAL
+  triggerEventRef: EVT-PAY
+  steps:
+  - stepId: S1
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-DISPUTE
+    nextSteps:
+    - S2
+  - stepId: S2
+    stepType: RULE_EVALUATE
+    ruleRef: RULE-RECOVERY
+    nextSteps:
+    - S3
+  - stepId: S3
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-RESOLVE-DISPUTE
+    nextSteps:
+    - S4
+  - stepId: S4
+    stepType: BEHAVIOR_CALL
+    behaviorRef: BHV-RECON
+    nextSteps: []
+  acceptanceCriteria: Dispute fact recorded without inferring liability; recovery evidence evaluated independently; discharge updated only when resolution provides verified terms; reconciliation re-run after resolution.
